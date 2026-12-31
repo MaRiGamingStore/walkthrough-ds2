@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DS2: SotFS Wiki, Walkthrough & Live Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-obsidian: #0b0c10; --gold: #d4af37; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 6%, rgba(234, 88, 12, 0.07) 0%, transparent 40%),
+        linear-gradient(180deg, #0b0c10 0%, #07080c 100%);
+      background-attachment: fixed;
+    }
+    .font-souls { font-family: 'Cinzel', serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1117; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(234, 88, 12, 0.16));
+      border-color: rgba(212, 175, 55, 0.78);
+      color: #fde68a;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+    .mob-nav-btn.active { color: #fde68a; }
+    .mob-nav-btn.active .mob-icon-wrap {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+    .platform-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(180, 83, 9, 0.3));
+      border-color: #d4af37;
+      color: #fef08a;
+    }
+    .sub-check:checked + span { text-decoration: line-through; color: #64748b; }
+    .area-card.all-done { border-color: rgba(212, 175, 55, 0.55) !important; box-shadow: 0 0 26px rgba(212, 175, 55, 0.08); }
+    .banner-svg-img { transition: transform 0.4s ease; }
+    .area-card:hover .banner-svg-img { transform: scale(1.025); }
+    @keyframes emberPulse { 0%, 100% { opacity: 0.85; transform: translateY(0px); } 50% { opacity: 1; transform: translateY(-2px); } }
+    .ember-logo { animation: emberPulse 3.6s ease-in-out infinite; }
+    @keyframes botFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    .bot-float { animation: botFloat 3.2s ease-in-out infinite; }
+    .safe-pb { padding-bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200 safe-pb md:pb-12">
+
+  <header class="sticky top-0 z-50 border-b border-amber-500/20 bg-[#0b0c10]/94 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-3 py-2.5 sm:px-5">
+      <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="ember-logo flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-600/30 via-orange-700/30 to-slate-950 shadow-lg">
+              <svg class="h-5 w-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L14.5 9L12 12L9.5 9L12 2Z" fill="currentColor" />
+                <path d="M5 19H19M7 19L12 12L17 19M12 12V22" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-souls text-sm font-bold tracking-wide text-amber-200 sm:text-lg">
+                DS2: SotFS <span class="text-slate-100">Wiki & Guide</span>
+              </h1>
+              <p class="text-[11px] text-slate-400">
+                GitHub Pages • <span id="header-platform-label" class="font-semibold text-amber-300">PS3 / Xbox 360</span> • <span id="sync-status-label" class="text-slate-400">Lokal</span>
+              </p>
+            </div>
+          </div>
+
+          <button id="open-sidebar-btn" class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-200 active:scale-95 lg:hidden">
+            Area
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/90 p-1 lg:flex">
+          <button data-platform="ps3" class="platform-btn rounded-lg border border-transparent px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">PS3 / X360 (Orig)</button>
+          <button data-platform="pc" class="platform-btn rounded-lg border border-transparent px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">PC / PS4 / XOne</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="min-w-[120px] flex-1 sm:w-40 sm:flex-none">
+            <div class="mb-0.5 flex justify-between text-[10px] font-semibold">
+              <span class="text-slate-400">Progres</span>
+              <span id="overall-progress-text" class="text-amber-300">0%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="overall-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-300 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <button id="google-auth-btn" type="button" class="rounded-xl border border-sky-500/50 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25 active:scale-95">
+            Login Google
+          </button>
+          <button id="resume-btn" class="rounded-xl border border-amber-500/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-amber-500/25 active:scale-95">Lanjutkan</button>
+          <button id="export-btn" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300">Export</button>
+          <label class="cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-sky-500/50 hover:text-sky-300">
+            Import
+            <input id="import-input" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="reset-btn" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-red-500/60 hover:text-red-300">Reset</button>
+        </div>
+      </div>
+
+      <nav class="mt-2.5 hidden gap-1.5 md:flex">
+        <button data-tab="walkthrough" class="tab-btn active rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">1. Walkthrough (21 Area)</button>
+        <button data-tab="weapons" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">2. Weapons & Infusion</button>
+        <button data-tab="gear" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">3. Armor, Shields & Rings</button>
+        <button data-tab="spells" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">4. Spells, Hexes & Buffs</button>
+        <button data-tab="mechanics" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">5. Stats & Guide</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-amber-500/20 bg-[#0b0c10]/96 px-1 py-1.5 backdrop-blur-md md:hidden" style="padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));">
+    <button data-tab="walkthrough" class="mob-nav-btn active flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400"><span>Rute</span></button>
+    <button data-tab="weapons" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400"><span>Senjata</span></button>
+    <button data-tab="gear" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400"><span>Gear</span></button>
+    <button data-tab="spells" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400"><span>Spell</span></button>
+    <button data-tab="mechanics" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400"><span>Guide</span></button>
+  </nav>
+
+  <div id="sidebar-overlay" class="fixed inset-0 z-[55] hidden bg-black/75 backdrop-blur-sm lg:hidden"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-[120] hidden -translate-x-1/2 rounded-xl border border-amber-500/50 bg-slate-950/95 px-4 py-2.5 text-xs font-semibold text-amber-200 shadow-2xl md:bottom-6 md:left-auto md:right-6 md:translate-x-0"></div>
+
+  <div class="mx-auto max-w-[1440px] px-3 py-4 sm:px-5">
+    <section id="tab-walkthrough" class="tab-panel">
+      <div class="flex flex-col gap-5 lg:flex-row">
+        <aside id="area-sidebar" class="fixed inset-y-0 left-0 z-[60] hidden w-72 shrink-0 flex-col overflow-hidden border-r border-slate-800 bg-[#0b0c10] lg:sticky lg:top-[126px] lg:z-10 lg:flex lg:h-[calc(100vh-146px)] lg:w-64 lg:rounded-2xl lg:border lg:bg-slate-950/80">
+          <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <span class="font-souls text-sm font-bold text-amber-200">Lompat ke Area</span>
+            <button id="close-sidebar-btn" class="rounded-lg border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-300 lg:hidden">Tutup</button>
+          </div>
+          <div class="flex-1 overflow-y-auto p-2.5 space-y-1" id="sidebar-links"></div>
+        </aside>
+        <div class="min-w-0 flex-1 space-y-5">
+          <div id="platform-overview-box" class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-950/25 via-slate-900/90 to-slate-950 p-4 shadow-xl"></div>
+          <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <input id="wt-search" type="text" placeholder="Cari area, kunci, bos, item..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:max-w-lg" />
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button data-wt-filter="all" class="wt-filter-btn rounded-xl border border-amber-500/50 bg-amber-500/20 px-3.5 py-2 font-semibold text-amber-200">Semua</button>
+              <button data-wt-filter="todo" class="wt-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 font-medium text-slate-300 hover:text-white">Belum Kelar</button>
+              <button data-wt-filter="done" class="wt-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 font-medium text-slate-300 hover:text-white">Selesai</button>
+            </div>
+          </div>
+          <div id="walkthrough-container" class="space-y-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-weapons" class="tab-panel hidden space-y-6">
+      <div class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-950/25 via-slate-900/90 to-slate-950 p-4 sm:p-5 shadow-xl">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="font-souls text-xl font-bold text-amber-200">Kalkulator Infusion & Buff Senjata</h2></div>
+          <span id="calc-dull-ember-badge" class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[11px] font-semibold text-amber-200"></span>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <input id="inf-base-dmg" type="number" value="230" min="40" max="700" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+            <select id="inf-type" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"></select>
+            <select id="inf-buff" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
+              <option value="none">Tanpa Buff</option>
+              <option value="dark">Dark Weapon (+50 Dark, +30%)</option>
+              <option value="cmw">Crystal Magic Weapon (+50 Magic, +30%)</option>
+              <option value="slb">Sunlight Blade (+50 Lightning, +30%)</option>
+              <option value="flame">Flame Weapon (+50 Fire, +15%)</option>
+              <option value="resonant">Resonant Weapon (+50 Dark, +35%)</option>
+            </select>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 lg:col-span-2" id="inf-result"></div>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85">
+        <div class="flex flex-wrap gap-2 border-b border-slate-800 p-3">
+          <input id="wpn-search" type="text" placeholder="Cari senjata..." class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white" />
+          <select id="wpn-filter" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white">
+            <option value="all">Semua Kategori</option>
+            <option value="Straight Sword">Straight Sword</option>
+            <option value="Thrusting Sword">Thrusting Sword</option>
+            <option value="Hammer">Hammer</option>
+            <option value="Greatsword">Greatsword</option>
+            <option value="Katana">Katana</option>
+            <option value="Twinblade">Twinblade</option>
+            <option value="Staff / Chime">Staff / Chime</option>
+          </select>
+        </div>
+        <table class="w-full min-w-[820px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase text-amber-300">
+            <tr><th class="px-4 py-3">Senjata</th><th class="px-4 py-3">Kategori</th><th class="px-4 py-3">Dmg</th><th class="px-4 py-3">Scaling</th><th class="px-4 py-3">Syarat</th><th class="px-4 py-3">Lokasi</th></tr>
+          </thead>
+          <tbody id="weapons-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+      <div id="infusion-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="tab-gear" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+        <input id="gear-search" type="text" placeholder="Cari gear..." class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+        <select id="gear-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white">
+          <option value="all">Semua</option><option value="Armor">Armor</option><option value="Shield">Shield</option><option value="Ring">Ring</option>
+        </select>
+      </div>
+      <div id="armor-sec"><div id="armor-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div></div>
+      <div id="rings-sec"><div id="rings-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div></div>
+    </section>
+
+    <section id="tab-spells" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
+        <span class="text-xs text-slate-300">Total: <strong id="spell-count-label" class="text-amber-300"></strong></span>
+        <input id="spell-search" type="text" placeholder="Cari spell..." class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+      </div>
+      <div id="spell-filter-btns" class="flex flex-wrap gap-1.5 text-xs">
+        <button data-spell-filter="all" class="spell-filter-btn rounded-xl border border-amber-500/60 bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-200">Semua</button>
+        <button data-spell-filter="Sorcery" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-300">Sorcery</button>
+        <button data-spell-filter="Miracle" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-300">Miracle</button>
+        <button data-spell-filter="Hex" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-300">Hex</button>
+        <button data-spell-filter="Pyromancy" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-300">Pyromancy</button>
+        <button data-spell-filter="Buff" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-300">Buff</button>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85">
+        <table class="w-full min-w-[820px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase text-amber-300">
+            <tr><th class="px-4 py-3">Spell</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Syarat</th><th class="px-4 py-3">Slot/Cast</th><th class="px-4 py-3">Efek</th><th class="px-4 py-3">Lokasi</th></tr>
+          </thead>
+          <tbody id="spells-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-mechanics" class="tab-panel hidden space-y-6">
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85">
+        <table class="w-full min-w-[600px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase text-sky-300">
+            <tr><th class="px-4 py-3">Stat</th><th class="px-4 py-3">Fungsi</th><th class="px-4 py-3">Soft Cap</th><th class="px-4 py-3">Tips</th></tr>
+          </thead>
+          <tbody id="stats-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+      <div id="elements-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+  </div>
+
+  <!-- Soft Robot FAB + Bubble Teks Rotasi Tiap 5 Menit -->
+  <div class="fixed bottom-[76px] right-4 z-[70] flex flex-col items-end gap-2 md:bottom-6 md:right-6">
+    <div id="bot-bubble" class="hidden max-w-[260px] rounded-2xl border border-emerald-400/40 bg-[#0d141b]/95 px-3.5 py-2.5 text-[11px] leading-relaxed text-emerald-100 shadow-2xl backdrop-blur-md transition-all">
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Milena • Co-pilot</span>
+        <button id="bot-bubble-close" type="button" class="text-[10px] text-slate-400 hover:text-white" aria-label="Tutup pesan">✕</button>
+      </div>
+      <p id="bot-bubble-text"></p>
+    </div>
+
+    <button id="ai-fab" type="button" class="bot-float group flex items-center gap-2.5 rounded-full border border-emerald-300/50 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 px-3.5 py-2.5 text-xs font-bold text-white shadow-2xl transition hover:scale-[1.03] active:scale-95" aria-label="Buka Milena AI Assistant">
+      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
+        <svg class="h-5 w-5 text-emerald-100" viewBox="0 0 28 28" fill="none">
+          <path d="M14 3.5V7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="14" cy="3" r="1.8" fill="#fde68a" />
+          <rect x="5" y="7.5" width="18" height="14" rx="6.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2" />
+          <circle cx="10.8" cy="14.5" r="1.7" fill="#ffffff" />
+          <circle cx="17.2" cy="14.5" r="1.7" fill="#ffffff" />
+          <path d="M11.2 18.2C12.3 19.2 15.7 19.2 16.8 18.2" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="pr-0.5">Milena AI</span>
+    </button>
+  </div>
+
+  <div id="ai-panel" class="fixed bottom-[148px] right-3 z-[75] hidden w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-emerald-500/40 bg-[#0d1117]/98 shadow-2xl md:bottom-[94px] md:right-6">
+    <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-3">
+      <div>
+        <h2 class="font-souls text-sm font-bold text-emerald-200">Milena • Live Assistant</h2>
+        <p class="text-[10px] text-slate-300"><strong id="ai-platform-badge" class="text-amber-300">PS3 / X360</strong> • <strong id="ai-area-badge" class="text-sky-300">Things Betwixt</strong></p>
+      </div>
+      <div class="flex gap-1.5">
+        <button id="ai-clear-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-300">Hapus</button>
+        <button id="ai-close-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-200">Tutup</button>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 border-b border-slate-800/80 bg-slate-950/90 px-3 py-2">
+      <input id="byok-input" type="password" placeholder="Opsional BYOK Gemini Key (lokal)" class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-white" />
+      <button id="byok-save-btn" type="button" class="rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-200">Simpan</button>
+    </div>
+    <div id="ai-messages" class="max-h-[45vh] min-h-[220px] space-y-2.5 overflow-y-auto p-3.5 text-xs"></div>
+    <form id="ai-form" class="flex gap-2 border-t border-slate-800 bg-slate-900 p-2.5">
+      <input id="ai-input" type="text" required placeholder="Tanya rute, quest, item, boss..." class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white" />
+      <button id="ai-send-btn" type="submit" class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white">Kirim</button>
+    </form>
+  </div>
+
+  <div id="reset-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6">
+      <h3 class="font-souls text-lg font-bold text-amber-200">Reset Semua Progres?</h3>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancel-reset" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs text-slate-200">Batal</button>
+        <button id="confirm-reset" class="rounded-lg bg-red-600 px-3.5 py-2 text-xs font-semibold text-white">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI: PROXY CLOUDFLARE + FIREBASE GOOGLE SYNC
+    // =========================================================================
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    const GEMINI_PROXY_URL = 'https://ds2-gemini-proxy.marigamingstore.workers.dev/';
+    const BYOK_STORAGE_KEY = 'ds2_sotfs_byok_gemini_key_v1';
+
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyCA_y5aGzxSdCmQIlRk64w2c4evwpqP4Zw',
+      authDomain: 'ds2-project-696e5.firebaseapp.com',
+      projectId: 'ds2-project-696e5',
+      storageBucket: 'ds2-project-696e5.firebasestorage.app',
+      messagingSenderId: '22987883039',
+      appId: '1:22987883039:web:a291a09baa84fe2ee58b2a',
+      measurementId: 'G-DVTW9VMKCE'
+    };
+
+    const TRAVELER_LINES = [
+      'Yo Traveler, kenalin gue Milena. Nyasar di Drangleic? Co-pilot lu standby di sini.',
+      'Traveler, lupa arah abis ngobrol sama NPC atau nemu kunci misterius? Lempar aja ke gue.',
+      'Santai Traveler, gak usah panik liat Soul Memory naik—tanya aja strategi aman buat area ini.',
+      'Traveler, bingung infuse senjata apa biar buff gak mubazir? Gue bantu hitungin.',
+      'Pintu ketutup, fog wall serem, atau lever gak ketemu? Sini Traveler, kita bedah bareng.',
+      'Traveler, lagi mikir ADP cukup gak buat roll bos berikutnya? Tanya gue aja.',
+      'Halo Traveler! Lagi farming atau nyari Estus Shard kelewat? Panggil gue kapan aja.',
+      'Traveler, boss ini bikin rage? Coba cek kelemahan elemennya bareng gue dulu.',
+      'Gak perlu buka tab segudang, Traveler—tanya questline atau item missable langsung ke gue.',
+      'Traveler, bonfire ascetic bikin deg-degan? Gue jelasin untung-ruginya sebelum lu bakar.',
+      'Lagi di Majula bengong mau ke mana dulu, Traveler? Minta rute sesuai level lu aja.',
+      'Traveler, spell atau hex mana yang paling worth buat slot lu sekarang? Diskusi yuk.',
+      'Kena ambush lagi di lorong sempit, Traveler? Tanya tips posisi & aggro ke gue.',
+      'Traveler, DLC berasa nampol banget? Gue kasih tahu gear & prep yang masuk akal.',
+      'Halo Traveler, ada ring aneh di inventory yang belum kebaca fungsinya? Sini gue cek.',
+      'Traveler, build lu mulai kerasa seret di mid-game? Kita tuning bareng.',
+      'Jangan tebak-tebakan soal NPC summon, Traveler—tanya syarat munculnya ke gue.',
+      'Traveler, butuh shortcut biar gak bolak-balik runback jauh? Colek gue.',
+      'Lagi nyari Dull Ember atau upgrade material, Traveler? Gue arahin titiknya.',
+      'Traveler, stat udah keburu kepencet? Tanya opsi respec & tambalannya di sini.',
+      'Hollowing bikin max HP nyusut, Traveler—mau trik hemat Human Effigy?',
+      'Traveler, co-op atau solo? Tanya pattern bosnya biar dodge lu makin konsisten.',
+      'Halo Traveler, Milena di sini—ada lore atau trigger ending yang bikin penasaran?',
+      'Traveler, inventory kepenuhan sama boss soul? Tanya mana yang worth dituker.',
+      'Masih kuat push satu area lagi, Traveler? Kalo mentok, gue siap backup.'
+    ];
+
+    let lineQueue = [];
+    let lastLineIdx = -1;
+    function getNextTravelerLine() {
+      if (!lineQueue.length) {
+        lineQueue = TRAVELER_LINES.map((_, i) => i).filter(i => i !== lastLineIdx);
+        for (let i = lineQueue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [lineQueue[i], lineQueue[j]] = [lineQueue[j], lineQueue[i]];
+        }
+      }
+      lastLineIdx = lineQueue.pop();
+      return TRAVELER_LINES[lastLineIdx];
+    }
+
+    function showBotBubble(text, durationMs = 9500) {
+      const bubble = document.getElementById('bot-bubble');
+      const label = document.getElementById('bot-bubble-text');
+      if (!bubble || !label) return;
+      label.textContent = text;
+      bubble.classList.remove('hidden');
+      clearTimeout(window.__botBubbleTimer);
+      window.__botBubbleTimer = setTimeout(() => bubble.classList.add('hidden'), durationMs);
+    }
+
+    function makeBanner(title, subtitle, c1, c2, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="186" viewBox="0 0 840 186"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="840" height="186" fill="url(#bg)"/><text x="28" y="80" fill="${accent}" font-family="Georgia, serif" font-size="12" letter-spacing="3">${subtitle.toUpperCase()}</text><text x="28" y="122" fill="#f8fafc" font-family="Georgia, serif" font-size="28" font-weight="bold">${title}</text></svg>`.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const AREAS = [
+      { id: 'things-betwixt', num: '01', group: 'Bagian 1: 4 Great Souls', title: 'Things Betwixt', colors: { border: 'border-slate-500/50', bg: 'from-slate-900/90 to-slate-950', badge: 'bg-slate-500/20 text-slate-200', accent: '#cbd5e1' }, banner: makeBanner('Things Betwixt', 'Area Tutorial', '#1e293b', '#090b10', '#cbd5e1'), routeFrom: 'Titik awal.', keyReq: 'Tidak butuh kunci.', nextTo: 'Majula.', mainTasks: ['Ngobrol Fire Keepers.', 'Keluar ke Majula.'], optionalTasks: ['Kalahkan Ogre untuk Stone Ring.'], npc: 'Fire Keepers.', boss: 'Tidak ada.', diff: { ps3: 'Tanpa patung batu.', pc: 'Ada patung batu.' } },
+      { id: 'majula', num: '02', group: 'Bagian 1: 4 Great Souls', title: 'Majula', colors: { border: 'border-amber-500/55', bg: 'from-amber-950/35 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#fbbf24' }, banner: makeBanner('Majula', 'Markas Utama', '#451a03', '#0b0c10', '#fbbf24'), routeFrom: 'Things Betwixt.', keyReq: 'Opsional.', nextTo: 'Forest / Heide / Gutter / Shaded Woods.', mainTasks: ['Nyalain bonfire & ambil Estus.'], optionalTasks: ['Estus Flask Shard di sumur.'], npc: 'Emerald Herald, Lenigrast.', boss: 'Tidak ada.', diff: { ps3: 'Standar.', pc: 'Sedikit beda.' } },
+      { id: 'forest-of-fallen-giants', num: '03', group: 'Bagian 1: 4 Great Souls', title: 'Forest of Fallen Giants', colors: { border: 'border-emerald-500/50', bg: 'from-emerald-950/35 to-slate-950', badge: 'bg-emerald-500/20 text-emerald-200', accent: '#34d399' }, banner: makeBanner('Forest of Fallen Giants', 'Benteng', '#064e3b', '#080e0b', '#34d399'), routeFrom: 'Majula.', keyReq: 'Soldier Key.', nextTo: 'The Lost Bastille.', mainTasks: ['Kalahkan Last Giant & Pursuer.'], optionalTasks: ['Fire Longsword.', 'Drangleic Set.'], npc: 'Melentia, Cale, Pate.', boss: 'Last Giant & Pursuer.', diff: { ps3: 'Klasik.', pc: 'Lebih banyak musuh.' } },
+      { id: 'heides-tower-of-flame', num: '04', group: 'Bagian 1: 4 Great Souls', title: "Heide's Tower of Flame", colors: { border: 'border-teal-500/50', bg: 'from-teal-950/35 to-slate-950', badge: 'bg-teal-500/20 text-teal-200', accent: '#2dd4bf' }, banner: makeBanner("Heide's Tower", 'Laut', '#134e4a', '#061111', '#5eead4'), routeFrom: 'Majula.', keyReq: 'Tidak ada.', nextTo: "No-Man's Wharf.", mainTasks: ['Kalahkan Dragonrider.'], optionalTasks: ['Ring of Binding.'], npc: 'Licia.', boss: 'Dragonrider.', diff: { ps3: 'Tanpa naga merah.', pc: 'Ada naga merah.' } },
+      { id: 'no-mans-wharf', num: '05', group: 'Bagian 1: 4 Great Souls', title: "No-Man's Wharf", colors: { border: 'border-cyan-500/55', bg: 'from-cyan-950/40 to-slate-950', badge: 'bg-cyan-500/20 text-cyan-200', accent: '#22d3ee' }, banner: makeBanner("No-Man's Wharf", 'Dermaga', '#164e63', '#050d12', '#67e8f9'), routeFrom: 'Heide.', keyReq: 'Lonceng kapal.', nextTo: 'The Lost Bastille.', mainTasks: ['Kalahkan Flexile Sentry.'], optionalTasks: ['Greatsword.', 'Carhillion.'], npc: 'Carhillion, Gavlan, Lucatiel.', boss: 'Flexile Sentry.', diff: { ps3: 'Klasik.', pc: 'Ada shortcut.' } },
+      { id: 'the-lost-bastille', num: '06', group: 'Bagian 1: 4 Great Souls', title: 'The Lost Bastille', colors: { border: 'border-sky-500/50', bg: 'from-sky-950/35 to-slate-950', badge: 'bg-sky-500/20 text-sky-200', accent: '#38bdf8' }, banner: makeBanner('The Lost Bastille', 'Penjara', '#1e3a5f', '#080c14', '#7dd3fc'), routeFrom: 'Pursuer / Kapal.', keyReq: 'Opsional.', nextTo: "Sinner's Rise.", mainTasks: ['Buka McDuff & kalahkan Ruin Sentinels.'], optionalTasks: ['Straid.'], npc: 'McDuff, Straid.', boss: 'Ruin Sentinels.', diff: { ps3: 'Dull Ember di Iron Keep.', pc: 'Dull Ember di sini.' } },
+      { id: 'sinners-rise', num: '07', group: 'Bagian 1: 4 Great Souls', title: "Sinner's Rise", colors: { border: 'border-indigo-500/55', bg: 'from-indigo-950/40 to-slate-950', badge: 'bg-indigo-500/20 text-indigo-200', accent: '#818cf8' }, banner: makeBanner("Sinner's Rise", 'Great Soul #1', '#1e1b4b', '#060610', '#a5b4fc'), routeFrom: 'Bastille.', keyReq: 'Bastille Key.', nextTo: 'Majula.', mainTasks: ['Kalahkan The Lost Sinner.'], optionalTasks: ['Ascetic Flame Weapon.'], npc: 'Lucatiel.', boss: 'The Lost Sinner.', diff: { ps3: 'Klasik.', pc: 'Update.' } },
+      { id: 'huntsmans-copse', num: '08', group: 'Bagian 1: 4 Great Souls', title: "Huntsman's Copse", colors: { border: 'border-lime-600/50', bg: 'from-lime-950/35 to-slate-950', badge: 'bg-lime-500/20 text-lime-200', accent: '#a3e635' }, banner: makeBanner("Huntsman's Copse", 'Hutan', '#365314', '#090d05', '#bef264'), routeFrom: 'Majula.', keyReq: '2000 Souls.', nextTo: 'Harvest Valley.', mainTasks: ['Kalahkan Skeleton Lords.'], optionalTasks: ['Dark Weapon (Felkin).'], npc: 'Felkin.', boss: 'Skeleton Lords.', diff: { ps3: 'Klasik.', pc: 'Update.' } },
+      { id: 'harvest-valley-earthen-peak', num: '09', group: 'Bagian 1: 4 Great Souls', title: 'Earthen Peak', colors: { border: 'border-yellow-600/50', bg: 'from-yellow-950/35 to-slate-950', badge: 'bg-yellow-500/20 text-yellow-200', accent: '#facc15' }, banner: makeBanner('Earthen Peak', 'Kincir Angin', '#422006', '#0e0b04', '#facc15'), routeFrom: 'Copse.', keyReq: 'Bakar kincir.', nextTo: 'Iron Keep.', mainTasks: ['Kalahkan Mytha.'], optionalTasks: ['Gilligan.'], npc: 'Gilligan.', boss: 'Mytha.', diff: { ps3: 'Sama.', pc: 'Sama.' } },
+      { id: 'iron-keep', num: '10', group: 'Bagian 1: 4 Great Souls', title: 'Iron Keep', colors: { border: 'border-orange-500/60', bg: 'from-orange-950/45 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#fb923c' }, banner: makeBanner('Iron Keep', 'Great Soul #2', '#7c2d12', '#140703', '#fb923c'), routeFrom: 'Earthen Peak.', keyReq: 'Tuas lava.', nextTo: 'Majula.', mainTasks: ['Kalahkan Old Iron King.'], optionalTasks: ['Smelter Demon.'], npc: 'Magerold.', boss: 'Old Iron King.', diff: { ps3: 'Dull Ember di sini.', pc: 'Dipindah.' } },
+      { id: 'gutter-black-gulch', num: '11', group: 'Bagian 1: 4 Great Souls', title: 'Black Gulch', colors: { border: 'border-green-500/55', bg: 'from-green-950/40 to-slate-950', badge: 'bg-green-500/20 text-green-200', accent: '#4ade80' }, banner: makeBanner('Black Gulch', 'Great Soul #3', '#14532d', '#040c06', '#4ade80'), routeFrom: 'Majula.', keyReq: 'Silvercat Ring.', nextTo: 'Majula.', mainTasks: ['Kalahkan The Rotten.'], optionalTasks: ['Forgotten Key.'], npc: 'Grandahl.', boss: 'The Rotten.', diff: { ps3: 'Klasik.', pc: 'Update.' } },
+      { id: 'shaded-woods-tseldora', num: '12', group: 'Bagian 1: 4 Great Souls', title: 'Tseldora', colors: { border: 'border-stone-500/55', bg: 'from-stone-900/60 to-slate-950', badge: 'bg-stone-500/25 text-stone-200', accent: '#d6d3d1' }, banner: makeBanner('Tseldora', 'Great Soul #4', '#292524', '#0b0a09', '#a8a29e'), routeFrom: 'Majula.', keyReq: 'Fragrant Branch.', nextTo: 'Drangleic Castle.', mainTasks: ['Kalahkan Freja.'], optionalTasks: ['Ornifex.'], npc: 'Ornifex.', boss: 'Freja.', diff: { ps3: 'Klasik.', pc: 'Update.' } },
+      { id: 'drangleic-castle', num: '13', group: 'Bagian 2: Endgame', title: 'Drangleic Castle', colors: { border: 'border-purple-500/55', bg: 'from-purple-950/40 to-slate-950', badge: 'bg-purple-500/20 text-purple-200', accent: '#c084fc' }, banner: makeBanner('Drangleic Castle', 'Kastil', '#3b0764', '#08040f', '#c084fc'), routeFrom: 'Fork Road.', keyReq: '4 Great Souls / 1M SM.', nextTo: 'Shrine of Amana.', mainTasks: ['Kalahkan Looking Glass Knight.'], optionalTasks: ['Wellager.'], npc: 'Wellager.', boss: 'Looking Glass Knight.', diff: { ps3: 'Klasik.', pc: 'Update.' } },
+      { id: 'shrine-of-amana', num: '14', group: 'Bagian 2: Endgame', title: 'Shrine of Amana', colors: { border: 'border-blue-400/55', bg: 'from-blue-950/40 to-slate-950', badge: 'bg-blue-500/20 text-blue-200', accent: '#60a5fa' }, banner: makeBanner('Shrine of Amana', 'Rawa', '#1e3a8a', '#050a16', '#93c5fd'), routeFrom: 'Drangleic.', keyReq: 'Bow.', nextTo: 'Undead Crypt.', mainTasks: ['Kalahkan Demon of Song.'], optionalTasks: ['Sunlight Blade.'], npc: 'Milfanito.', boss: 'Demon of Song.', diff: { ps3: 'Sama.', pc: 'Update.' } },
+      { id: 'undead-crypt', num: '15', group: 'Bagian 2: Endgame', title: 'Undead Crypt', colors: { border: 'border-violet-500/55', bg: 'from-violet-950/45 to-slate-950', badge: 'bg-violet-500/20 text-violet-200', accent: '#a78bfa' }, banner: makeBanner('Undead Crypt', 'Makam', '#2e1065', '#06030d', '#a78bfa'), routeFrom: 'Amana.', keyReq: 'Jangan nyalain obor.', nextTo: "Aldia's Keep.", mainTasks: ['Kalahkan Velstadt & ambil King Ring.'], optionalTasks: ['Aldia.'], npc: 'Agdayne.', boss: 'Velstadt.', diff: { ps3: 'Klasik.', pc: 'Staff of Wisdom.' } },
+      { id: 'aldias-keep-dragon-shrine', num: '16', group: 'Bagian 2: Endgame', title: 'Dragon Shrine', colors: { border: 'border-red-500/50', bg: 'from-red-950/35 to-slate-950', badge: 'bg-red-500/20 text-red-200', accent: '#f87171' }, banner: makeBanner('Dragon Shrine', 'Puncak Naga', '#7f1d1d', '#120505', '#f87171'), routeFrom: 'Fork Road.', keyReq: "King's Ring.", nextTo: 'Memory of Jeigh.', mainTasks: ['Ashen Mist Heart.'], optionalTasks: ['Crystal Magic Weapon.'], npc: 'Ancient Dragon.', boss: 'Guardian Dragon.', diff: { ps3: 'Staff of Wisdom.', pc: 'Dipindah.' } },
+      { id: 'memory-of-jeigh', num: '17', group: 'Bagian 2: Endgame', title: 'Memory of Jeigh', colors: { border: 'border-amber-600/55', bg: 'from-amber-950/40 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#fbbf24' }, banner: makeBanner('Memory of Jeigh', 'Memori', '#451a03', '#0b0804', '#fbbf24'), routeFrom: 'Cardinal Tower.', keyReq: 'Ashen Mist Heart.', nextTo: 'Throne of Want.', mainTasks: ['Kalahkan Giant Lord.'], optionalTasks: ['Farm.'], npc: 'Drummond.', boss: 'Giant Lord.', diff: { ps3: 'Sama.', pc: 'Sama.' } },
+      { id: 'throne-of-want', num: '18', group: 'Bagian 3: Final', title: 'Throne of Want', colors: { border: 'border-rose-500/60', bg: 'from-rose-950/45 to-slate-950', badge: 'bg-rose-500/25 text-rose-200', accent: '#fb7185' }, banner: makeBanner('Throne of Want', 'Final Boss', '#4c0519', '#090306', '#fb7185'), routeFrom: "King's Gate.", keyReq: "Giant's Kinship.", nextTo: 'DLC.', mainTasks: ['Kalahkan Nashandra & Aldia.'], optionalTasks: ['Vendrick.'], npc: 'Aldia.', boss: 'Nashandra.', diff: { ps3: 'Sama.', pc: 'Sama.' } },
+      { id: 'dlc-sunken-king', num: 'DLC1', group: 'Bagian 4: DLC', title: 'Shulva', colors: { border: 'border-emerald-500/55', bg: 'from-emerald-950/40 to-slate-950', badge: 'bg-emerald-500/25 text-emerald-200', accent: '#34d399' }, banner: makeBanner('Shulva', 'DLC 1', '#064e3b', '#040c08', '#34d399'), routeFrom: 'Black Gulch.', keyReq: 'Dragon Talon.', nextTo: 'DLC 2.', mainTasks: ['Kalahkan Sinh.'], optionalTasks: ['Flynn Ring.'], npc: 'Benhart.', boss: 'Sinh.', diff: { ps3: 'Otomatis.', pc: 'Majula.' } },
+      { id: 'dlc-old-iron-king', num: 'DLC2', group: 'Bagian 4: DLC', title: 'Brume Tower', colors: { border: 'border-orange-500/55', bg: 'from-orange-950/40 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#fb923c' }, banner: makeBanner('Brume Tower', 'DLC 2', '#7c2d12', '#120703', '#fb923c'), routeFrom: 'Iron Keep.', keyReq: 'Heavy Iron Key.', nextTo: 'DLC 3.', mainTasks: ['Kalahkan Fume Knight.'], optionalTasks: ['Sir Alonne.'], npc: 'Ellie.', boss: 'Fume Knight.', diff: { ps3: 'Otomatis.', pc: 'Forest.' } },
+      { id: 'dlc-ivory-king', num: 'DLC3', group: 'Bagian 4: DLC', title: 'Eleum Loyce', colors: { border: 'border-cyan-400/55', bg: 'from-cyan-950/40 to-slate-950', badge: 'bg-cyan-500/25 text-cyan-200', accent: '#67e8f9' }, banner: makeBanner('Eleum Loyce', 'DLC 3', '#083344', '#040b10', '#67e8f9'), routeFrom: 'Shrine of Winter.', keyReq: 'Frozen Flower.', nextTo: 'Selesai.', mainTasks: ['Kalahkan Burnt Ivory King.'], optionalTasks: ['Alsanna.'], npc: 'Alsanna.', boss: 'Burnt Ivory King.', diff: { ps3: 'Otomatis.', pc: 'Drangleic.' } }
+    ];
+
+    const INFUSIONS = [
+      { id: 'normal', name: 'Normal', stone: '—', phys: 1.0, elem: 0.0, eName: '—', note: 'Scaling 100%', best: 'Quality' },
+      { id: 'raw', name: 'Raw', stone: 'Raw Stone', phys: 1.15, elem: 0.0, eName: '—', note: 'Base +15%', best: 'Early' },
+      { id: 'magic', name: 'Magic', stone: 'Faintstone', phys: 0.70, elem: 0.70, eName: 'Magic', note: 'INT', best: 'Sorcerer' },
+      { id: 'dark', name: 'Dark', stone: 'Darknight Stone', phys: 0.70, elem: 0.70, eName: 'Dark', note: 'INT/FTH', best: 'Hexer' },
+      { id: 'lightning', name: 'Lightning', stone: 'Boltstone', phys: 0.70, elem: 0.70, eName: 'Lightning', note: 'FTH', best: 'Cleric' },
+      { id: 'fire', name: 'Fire', stone: 'Firedrake Stone', phys: 0.70, elem: 0.70, eName: 'Fire', note: 'INT+FTH', best: 'Pyro' }
+    ];
+    const WEAPONS = [
+      { name: 'Broadsword', cat: 'Straight Sword', dmg: '230', scale: 'C/D', req: '11 STR', loc: 'Lenigrast' },
+      { name: 'Rapier', cat: 'Thrusting Sword', dmg: '230', scale: 'D/B', req: '12 DEX', loc: 'Lenigrast' },
+      { name: 'Mace', cat: 'Hammer', dmg: '240', scale: 'B/-', req: '12 STR', loc: 'Lenigrast' },
+      { name: 'Greatsword', cat: 'Greatsword', dmg: '400', scale: 'A/D', req: '28 STR', loc: 'Wharf' },
+      { name: 'Uchigatana', cat: 'Katana', dmg: '230', scale: 'E/B', req: '16 DEX', loc: 'McDuff' },
+      { name: 'Red Iron Twinblade', cat: 'Twinblade', dmg: '340', scale: 'A/-', req: '26 STR', loc: 'Amana' },
+      { name: 'Sunset Staff', cat: 'Staff / Chime', dmg: 'Dark S', scale: 'A/A', req: '22/18', loc: 'Felkin' }
+    ];
+    const ARMOR_SHIELDS = [
+      { type: 'Armor', name: 'Drangleic Set', def: 'Sedang', weight: '38', effect: 'Solid early.', loc: 'Pursuer' },
+      { type: 'Shield', name: 'Drangleic Shield', def: '100% Phys', weight: '6', effect: 'Block 100%.', loc: 'Pursuer' }
+    ];
+    const RINGS = [
+      { name: 'Ring of Binding', effect: 'HP min 75%.', loc: 'Heide' },
+      { name: 'Third Dragon Ring', effect: '+HP/Stam/Load.', loc: 'Dragon Shrine' }
+    ];
+    const SPELLS = [
+      { name: 'Dark Orb', type: 'Hex', buff: false, req: '12/10', sc: '1/20', effect: 'OP eksplorasi.', loc: 'Felkin' },
+      { name: 'Dark Weapon', type: 'Hex', buff: true, req: '16/14', sc: '1/4', effect: '+50 Dark +30%.', loc: 'Felkin' },
+      { name: 'Crystal Magic Weapon', type: 'Sorcery', buff: true, req: '28 INT', sc: '1/3', effect: '+50 Magic +30%.', loc: 'Dragon Aerie' },
+      { name: 'Sunlight Blade', type: 'Miracle', buff: true, req: '36 FTH', sc: '1/1', effect: '+50 Light +30%.', loc: 'Amana' }
+    ];
+    const STATS = [
+      { s: 'VGR', f: 'HP', c: '20/50', t: 'Minimal 20.' },
+      { s: 'ADP', f: 'AGL', c: '96-105', t: 'Wajib.' }
+    ];
+    const ELEMENTS = [
+      { n: 'Dark', c: 'border-purple-500/40 from-purple-950/35 to-slate-950 text-purple-300', d: 'Hex.' },
+      { n: 'Lightning', c: 'border-yellow-500/40 from-yellow-950/35 to-slate-950 text-yellow-300', d: 'Miracle.' }
+    ];
+
+    const STORE_KEY = 'ds2_sotfs_github_wiki_v6';
+    let state = { platform: 'ps3', activeTab: 'walkthrough', lastAreaId: 'things-betwixt', checks: {}, notes: {}, chatHistory: [], updatedAt: 0 };
+    let wtFilter = 'all', currentSpellFilter = 'all';
+    let auth = null, db = null, currentUser = null, cloudUnsub = null, syncTimer = null, applyingRemote = false;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function setSyncLabel(text, ok = false) {
+      const el = document.getElementById('sync-status-label');
+      el.textContent = text;
+      el.className = ok ? 'font-semibold text-emerald-300' : 'text-slate-400';
+    }
+
+    function persistState() {
+      state.updatedAt = Date.now();
+      saveLocal();
+      if (!db || !currentUser || applyingRemote) return;
+      setSyncLabel('Menyimpan...');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          await db.collection('users').doc(currentUser.uid).set({
+            platform: state.platform,
+            activeTab: state.activeTab,
+            lastAreaId: state.lastAreaId,
+            checks: state.checks,
+            notes: state.notes,
+            chatHistory: state.chatHistory.slice(-40),
+            updatedAt: state.updatedAt
+          }, { merge: true });
+          setSyncLabel('Synced', true);
+        } catch (e) {
+          setSyncLabel('Sync gagal');
+        }
+      }, 350);
+    }
+
+    function initFirebaseSync() {
+      const btn = document.getElementById('google-auth-btn');
+      if (!FIREBASE_CONFIG.apiKey || !window.firebase) {
+        btn.addEventListener('click', () => toast('Firebase belum siap.'));
+        return;
+      }
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      try {
+        if (FIREBASE_CONFIG.measurementId && typeof firebase.analytics === 'function') {
+          firebase.analytics();
+        }
+      } catch (e) {}
+      auth = firebase.auth();
+      db = firebase.firestore();
+
+      btn.addEventListener('click', async () => {
+        if (currentUser) {
+          await auth.signOut();
+          toast('Logout Google.');
+        } else {
+          try {
+            await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          } catch (e) {
+            toast('Login Google gagal. Cek Authorized domains di Firebase.');
+          }
+        }
+      });
+
+      auth.onAuthStateChanged((user) => {
+        currentUser = user;
+        if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
+        if (!user) {
+          btn.textContent = 'Login Google';
+          setSyncLabel('Lokal');
+          return;
+        }
+        btn.textContent = `Logout (${user.displayName?.split(' ')[0] || 'Google'})`;
+        setSyncLabel('Syncing...', true);
+
+        const docRef = db.collection('users').doc(user.uid);
+        cloudUnsub = docRef.onSnapshot(async (snap) => {
+          if (!snap.exists) {
+            await docRef.set({ ...state, chatHistory: state.chatHistory.slice(-40) }, { merge: true });
+            setSyncLabel('Synced', true);
+            return;
+          }
+          const remote = snap.data();
+          if ((remote.updatedAt || 0) >= (state.updatedAt || 0)) {
+            applyingRemote = true;
+            state = {
+              ...state,
+              platform: remote.platform === 'pc' ? 'pc' : 'ps3',
+              activeTab: remote.activeTab || 'walkthrough',
+              lastAreaId: remote.lastAreaId || 'things-betwixt',
+              checks: remote.checks || {},
+              notes: remote.notes || {},
+              chatHistory: Array.isArray(remote.chatHistory) ? remote.chatHistory : [],
+              updatedAt: remote.updatedAt || Date.now()
+            };
+            saveLocal();
+            applyPlatformUI();
+            switchTab(state.activeTab, false);
+            renderWalkthrough();
+            renderChatMessages();
+            applyingRemote = false;
+          }
+          setSyncLabel('Synced', true);
+        });
+      });
+    }
+
+    function getByokKey() {
+      try { return (localStorage.getItem(BYOK_STORAGE_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function buildSystemPrompt() {
+      const area = AREAS.find(a => a.id === state.lastAreaId) || AREAS[0];
+      return `Kamu adalah Milena, asisten DS2: SotFS untuk Traveler. Platform: ${state.platform}. Area: ${area.title}. Jawab ringkas, santai, akurat dalam Bahasa Indonesia.`;
+    }
+
+    async function callGeminiAssistant(userText) {
+      const history = state.chatHistory.slice(-8).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', text: m.text }));
+      if (GEMINI_PROXY_URL) {
+        try {
+          const res = await fetch(GEMINI_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: GEMINI_MODEL, systemInstruction: buildSystemPrompt(), history, message: userText })
+          });
+          if (!res.ok) throw new Error('Proxy error');
+          const data = await res.json();
+          if (data?.text) return data.text;
+        } catch (e) {}
+      }
+      const byok = getByokKey();
+      if (byok) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(byok)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+              contents: [...history.map(m => ({ role: m.role, parts: [{ text: m.text }] })), { role: 'user', parts: [{ text: userText }] }]
+            })
+          });
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+        } catch (e) {}
+      }
+      return 'Proxy lagi gak merespons atau BYOK belum diisi.';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function getAreaStats(a) {
+      const total = a.mainTasks.length + a.optionalTasks.length;
+      let done = 0;
+      a.mainTasks.forEach((_, i) => { if (state.checks[`${a.id}-m-${i}`]) done++; });
+      a.optionalTasks.forEach((_, i) => { if (state.checks[`${a.id}-o-${i}`]) done++; });
+      return { total, done };
+    }
+
+    function updateOverallProgress() {
+      let total = 0, done = 0;
+      AREAS.forEach(a => { const s = getAreaStats(a); total += s.total; done += s.done; });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('overall-progress-text').textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    function applyPlatformUI() {
+      const isPs3 = state.platform === 'ps3';
+      document.getElementById('header-platform-label').textContent = isPs3 ? 'PS3 / X360' : 'PC / PS4 / XOne';
+      document.querySelectorAll('.platform-btn').forEach(b => b.classList.toggle('active', b.dataset.platform === state.platform));
+      const last = AREAS.find(a => a.id === state.lastAreaId) || AREAS[0];
+      document.getElementById('platform-overview-box').innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="font-souls text-base font-bold text-white">${isPs3 ? 'Original (PS3/X360)' : 'SotFS Updated (PC/PS4/XOne)'}</h2><p class="text-xs text-slate-300">Dull Ember: ${isPs3 ? 'Iron Keep' : 'Lost Bastille'}</p></div><button id="banner-resume-btn" class="rounded-xl border border-amber-500/60 bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-200">Lanjut: ${last.title}</button></div>`;
+      document.getElementById('banner-resume-btn').addEventListener('click', () => jumpToArea(state.lastAreaId));
+      document.getElementById('calc-dull-ember-badge').textContent = isPs3 ? 'PS3: Iron Keep' : 'PC: Bastille';
+      document.getElementById('ai-platform-badge').textContent = isPs3 ? 'PS3 / X360' : 'PC / PS4 / XOne';
+      document.getElementById('ai-area-badge').textContent = last.title;
+    }
+
+    function renderSidebar() {
+      const box = document.getElementById('sidebar-links');
+      box.innerHTML = AREAS.map(a => {
+        const { total, done } = getAreaStats(a);
+        return `<button data-jump="${a.id}" class="flex w-full justify-between rounded-xl px-3 py-2 text-left text-xs ${state.lastAreaId === a.id ? 'bg-amber-500/15 text-amber-200' : 'text-slate-300'}"><span class="truncate">${a.num}. ${a.title}</span><span>${done}/${total}</span></button>`;
+      }).join('');
+      box.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { jumpToArea(b.dataset.jump); closeMobileSidebar(); }));
+    }
+
+    function jumpToArea(id) {
+      switchTab('walkthrough');
+      state.lastAreaId = id;
+      persistState();
+      renderSidebar();
+      applyPlatformUI();
+      setTimeout(() => document.getElementById(`area-${id}`)?.scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    function renderWalkthrough() {
+      const container = document.getElementById('walkthrough-container');
+      const q = (document.getElementById('wt-search').value || '').toLowerCase().trim();
+      container.innerHTML = '';
+      AREAS.filter(a => {
+        const { total, done } = getAreaStats(a);
+        const isDone = done === total && total > 0;
+        if (wtFilter === 'todo' && isDone) return false;
+        if (wtFilter === 'done' && !isDone) return false;
+        return !q || JSON.stringify(a).toLowerCase().includes(q);
+      }).forEach(a => {
+        const { total, done } = getAreaStats(a);
+        const card = document.createElement('article');
+        card.id = `area-${a.id}`;
+        card.className = `area-card overflow-hidden rounded-2xl border bg-gradient-to-br ${a.colors.border} ${a.colors.bg}`;
+        card.innerHTML = `
+          <img src="${a.banner}" alt="${a.title}" class="banner-svg-img h-36 w-full object-cover" />
+          <div class="space-y-3 p-4">
+            <div class="flex justify-between"><h3 class="font-souls text-lg font-bold text-white">${a.num}. ${a.title}</h3><span class="text-xs text-amber-300">${done}/${total}</span></div>
+            <div class="space-y-1.5">${a.mainTasks.map((t, i) => `<label class="flex items-start gap-2 text-xs"><input type="checkbox" class="sub-check mt-0.5 accent-amber-500" data-area="${a.id}" data-key="${a.id}-m-${i}" ${state.checks[`${a.id}-m-${i}`] ? 'checked' : ''} /><span>${t}</span></label>`).join('')}</div>
+            <div class="space-y-1.5">${a.optionalTasks.map((t, i) => `<label class="flex items-start gap-2 text-xs text-sky-200"><input type="checkbox" class="sub-check mt-0.5 accent-sky-400" data-area="${a.id}" data-key="${a.id}-o-${i}" ${state.checks[`${a.id}-o-${i}`] ? 'checked' : ''} /><span>${t}</span></label>`).join('')}</div>
+            <textarea data-note="${a.id}" rows="2" class="area-note w-full rounded-xl border border-slate-800 bg-slate-950/80 p-2 text-xs text-slate-200" placeholder="Catatan...">${state.notes[a.id] || ''}</textarea>
+          </div>`;
+        container.appendChild(card);
+      });
+      container.querySelectorAll('.sub-check').forEach(cb => cb.addEventListener('change', e => {
+        state.checks[e.target.dataset.key] = e.target.checked;
+        state.lastAreaId = e.target.dataset.area;
+        persistState();
+        renderWalkthrough();
+      }));
+      container.querySelectorAll('.area-note').forEach(ta => ta.addEventListener('input', e => {
+        state.notes[e.target.dataset.note] = e.target.value;
+        persistState();
+      }));
+      updateOverallProgress();
+      renderSidebar();
+    }
+
+    function initInfusionCalc() {
+      const sel = document.getElementById('inf-type');
+      sel.innerHTML = INFUSIONS.map(i => `<option value="${i.id}">${i.name}</option>`).join('');
+      document.getElementById('infusion-grid').innerHTML = INFUSIONS.map(i => `<div class="rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs"><strong class="text-amber-200">${i.name}</strong><p class="text-slate-300">${i.note}</p></div>`).join('');
+      const calc = () => {
+        const base = Number(document.getElementById('inf-base-dmg').value) || 230;
+        const inf = INFUSIONS.find(x => x.id === sel.value) || INFUSIONS[0];
+        document.getElementById('inf-result').innerHTML = `<div class="text-xs text-slate-200">Phys: <strong>${Math.round(base * inf.phys)}</strong> • Elem: <strong>${Math.round(base * inf.elem)}</strong></div>`;
+      };
+      ['inf-base-dmg', 'inf-type', 'inf-buff'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+      calc();
+    }
+
+    function renderWeapons() {
+      const q = (document.getElementById('wpn-search').value || '').toLowerCase();
+      const c = document.getElementById('wpn-filter').value;
+      document.getElementById('weapons-tbody').innerHTML = WEAPONS.filter(w => (c === 'all' || w.cat === c) && (!q || w.name.toLowerCase().includes(q))).map(w => `<tr><td class="px-4 py-3 text-amber-200">${w.name}</td><td class="px-4 py-3">${w.cat}</td><td class="px-4 py-3">${w.dmg}</td><td class="px-4 py-3">${w.scale}</td><td class="px-4 py-3">${w.req}</td><td class="px-4 py-3">${w.loc}</td></tr>`).join('');
+    }
+
+    function renderGear() {
+      const q = (document.getElementById('gear-search').value || '').toLowerCase();
+      const f = document.getElementById('gear-filter').value;
+      document.getElementById('armor-grid').innerHTML = ARMOR_SHIELDS.filter(x => (f === 'all' || x.type === f) && (!q || x.name.toLowerCase().includes(q))).map(x => `<div class="rounded-xl border border-sky-500/30 bg-slate-950 p-4 text-xs"><strong class="text-sky-200">${x.name}</strong><p>${x.effect}</p></div>`).join('');
+      document.getElementById('rings-grid').innerHTML = RINGS.filter(x => (f === 'all' || f === 'Ring') && (!q || x.name.toLowerCase().includes(q))).map(x => `<div class="rounded-xl border border-amber-500/30 bg-slate-950 p-4 text-xs"><strong class="text-amber-200">${x.name}</strong><p>${x.effect}</p></div>`).join('');
+    }
+
+    function renderSpells() {
+      const q = (document.getElementById('spell-search').value || '').toLowerCase();
+      const list = SPELLS.filter(s => (currentSpellFilter === 'all' || (currentSpellFilter === 'Buff' ? s.buff : s.type === currentSpellFilter)) && (!q || s.name.toLowerCase().includes(q)));
+      document.getElementById('spell-count-label').textContent = list.length;
+      document.getElementById('spells-tbody').innerHTML = list.map(s => `<tr><td class="px-4 py-3 text-white">${s.name}</td><td class="px-4 py-3">${s.type}</td><td class="px-4 py-3">${s.req}</td><td class="px-4 py-3">${s.sc}</td><td class="px-4 py-3">${s.effect}</td><td class="px-4 py-3">${s.loc}</td></tr>`).join('');
+    }
+
+    function renderMechanics() {
+      document.getElementById('stats-tbody').innerHTML = STATS.map(x => `<tr><td class="px-4 py-3 text-sky-200">${x.s}</td><td class="px-4 py-3">${x.f}</td><td class="px-4 py-3">${x.c}</td><td class="px-4 py-3">${x.t}</td></tr>`).join('');
+      document.getElementById('elements-grid').innerHTML = ELEMENTS.map(e => `<div class="rounded-xl border p-4 text-xs ${e.c}"><strong>${e.n}</strong><p>${e.d}</p></div>`).join('');
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('ai-messages');
+      box.innerHTML = state.chatHistory.length
+        ? state.chatHistory.map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 ${m.role === 'user' ? 'bg-amber-500/20 text-amber-100' : 'bg-slate-900 text-slate-200'}">${m.text}</div></div>`).join('')
+        : `<div class="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3 text-xs text-emerald-100">${getNextTravelerLine()}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function switchTab(tabId, shouldPersist = true) {
+      state.activeTab = tabId;
+      if (shouldPersist) persistState();
+      document.querySelectorAll('.tab-btn, .mob-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabId}`));
+    }
+
+    function closeMobileSidebar() {
+      const s = document.getElementById('area-sidebar');
+      s.classList.add('hidden'); s.classList.remove('flex');
+      document.getElementById('sidebar-overlay').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocal();
+      initFirebaseSync();
+      switchTab(state.activeTab, false);
+      applyPlatformUI();
+      renderWalkthrough();
+      initInfusionCalc();
+      renderWeapons();
+      renderGear();
+      renderSpells();
+      renderMechanics();
+      renderChatMessages();
+
+      // Bubble rotasi tiap 5 menit (300.000 ms) + sapaan awal singkat
+      showBotBubble(getNextTravelerLine(), 8000);
+      setInterval(() => {
+        const aiPanel = document.getElementById('ai-panel');
+        if (aiPanel && aiPanel.classList.contains('hidden')) {
+          showBotBubble(getNextTravelerLine(), 11000);
+        }
+      }, 5 * 60 * 1000);
+      document.getElementById('bot-bubble-close').addEventListener('click', () => {
+        document.getElementById('bot-bubble').classList.add('hidden');
+      });
+
+      const byokInput = document.getElementById('byok-input');
+      byokInput.value = getByokKey();
+      document.getElementById('byok-save-btn').addEventListener('click', () => {
+        const v = byokInput.value.trim();
+        v ? localStorage.setItem(BYOK_STORAGE_KEY, v) : localStorage.removeItem(BYOK_STORAGE_KEY);
+        toast(v ? 'BYOK tersimpan.' : 'BYOK dihapus.');
+      });
+
+      document.querySelectorAll('.tab-btn, .mob-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.platform-btn').forEach(b => b.addEventListener('click', () => { state.platform = b.dataset.platform; persistState(); applyPlatformUI(); renderWalkthrough(); }));
+      document.getElementById('resume-btn').addEventListener('click', () => jumpToArea(state.lastAreaId));
+      document.getElementById('wt-search').addEventListener('input', renderWalkthrough);
+      document.querySelectorAll('.wt-filter-btn').forEach(b => b.addEventListener('click', () => { wtFilter = b.dataset.wtFilter; renderWalkthrough(); }));
+      ['wpn-search', 'wpn-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderWeapons));
+      ['gear-search', 'gear-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderGear));
+      document.getElementById('spell-search').addEventListener('input', renderSpells);
+      document.querySelectorAll('.spell-filter-btn').forEach(btn => btn.addEventListener('click', () => { currentSpellFilter = btn.dataset.spellFilter; renderSpells(); }));
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => { const s = document.getElementById('area-sidebar'); s.classList.remove('hidden'); s.classList.add('flex'); document.getElementById('sidebar-overlay').classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+
+      const aiPanel = document.getElementById('ai-panel');
+      document.getElementById('ai-fab').addEventListener('click', () => {
+        aiPanel.classList.toggle('hidden');
+        aiPanel.classList.toggle('flex');
+        document.getElementById('bot-bubble').classList.add('hidden');
+      });
+      document.getElementById('ai-close-btn').addEventListener('click', () => { aiPanel.classList.add('hidden'); aiPanel.classList.remove('flex'); });
+      document.getElementById('ai-clear-btn').addEventListener('click', () => { state.chatHistory = []; persistState(); renderChatMessages(); });
+
+      document.getElementById('ai-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        state.chatHistory.push({ role: 'user', text: q });
+        persistState();
+        renderChatMessages();
+        const reply = await callGeminiAssistant(q);
+        const intro = getNextTravelerLine();
+        state.chatHistory.push({ role: 'assistant', text: `${intro}\n\n${reply}` });
+        persistState();
+        renderChatMessages();
+      });
+
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ds2_sotfs_progress.json'; a.click();
+      });
+      document.getElementById('import-input').addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          state = { ...state, ...JSON.parse(ev.target.result) };
+          persistState(); applyPlatformUI(); renderWalkthrough(); renderChatMessages(); toast('Import sukses.');
+        };
+        r.readAsText(f);
+      });
+
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('reset-btn').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+      document.getElementById('cancel-reset').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+      document.getElementById('confirm-reset').addEventListener('click', () => {
+        state.checks = {}; state.notes = {}; state.chatHistory = [];
+        persistState(); renderWalkthrough(); renderChatMessages();
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+      });
+    });
+  </script>
+</body>
+</html>
