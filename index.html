@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ensiklopedia & Walkthrough DS2: SotFS (PS3)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090b10;
+      color: #e2e8f0;
+      background-image: radial-gradient(circle at 50% 0%, #1c1917 0%, #090b10 55%);
+      background-attachment: fixed;
+    }
+    .font-souls {
+      font-family: 'Cinzel', serif;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .step-card.completed {
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      background-image: linear-gradient(to bottom right, rgba(69, 26, 3, 0.25), rgba(9, 11, 16, 0.95));
+    }
+    .banner-img { transition: transform 0.35s ease; }
+    .step-card:hover .banner-img { transform: scale(1.03); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.18));
+      border-color: rgba(245, 158, 11, 0.7);
+      color: #fde68a;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18);
+    }
+    .sub-check:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-50 border-b border-amber-500/20 bg-[#090b10]/92 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+      <!-- Top Row -->
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-red-800 shadow-lg shadow-amber-900/40">
+            <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L14.5 9L12 12L9.5 9L12 2Z" fill="currentColor" opacity="0.95"/>
+              <path d="M5 19H19M7 19L12 12L17 19M12 12V22" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14.5C7 13 7 10.5 9 8.5M15.5 14.5C17 13 17 10.5 15 8.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-souls text-base font-bold tracking-wide text-amber-200 sm:text-xl">
+              Dark Souls 2: SotFS <span class="ml-1 rounded bg-amber-500/20 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-amber-300">PS3</span>
+            </h1>
+            <p class="text-xs text-slate-400">Ensiklopedia & Walkthrough Interaktif — Lengkap dari Awal sampai Tamat + 3 DLC</p>
+          </div>
+        </div>
+
+        <!-- Progress & Actions -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="min-w-[170px] flex-1 sm:w-52 sm:flex-none">
+            <div class="mb-1 flex justify-between text-[11px] font-semibold">
+              <span class="text-slate-300">Total Sub-Tugas</span>
+              <span id="progress-text" class="text-amber-300">0 / 0 (0%)</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800 ring-1 ring-white/5">
+              <div id="progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="open-build-modal" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25">
+              Build Starter
+            </button>
+            <button id="export-btn" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-emerald-500/50 hover:text-emerald-300" title="Export progress ke file JSON">
+              Export
+            </button>
+            <label class="cursor-pointer rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50 hover:text-sky-300" title="Import progress dari file JSON">
+              Import
+              <input id="import-input" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="reset-btn" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-red-500/60 hover:bg-red-950/40 hover:text-red-300" title="Reset semua checklist & catatan">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main SPA Navigation Tabs -->
+      <nav class="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+        <button data-tab="walkthrough" class="tab-btn active shrink-0 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+          1. Walkthrough (18 Area + 3 DLC)
+        </button>
+        <button data-tab="weapons" class="tab-btn shrink-0 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+          2. Weapons & Infusion
+        </button>
+        <button data-tab="armor" class="tab-btn shrink-0 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+          3. Armor, Shield & Rings
+        </button>
+        <button data-tab="spells" class="tab-btn shrink-0 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+          4. Spells, Scrolls & Buffs
+        </button>
+        <button data-tab="mechanics" class="tab-btn shrink-0 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+          5. Elemen, Stat & Mekanik PS3
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-[110] hidden rounded-xl border border-amber-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-amber-200 shadow-2xl backdrop-blur-md"></div>
+
+    <!-- TAB 1: WALKTHROUGH -->
+    <section id="tab-walkthrough" class="tab-panel space-y-8">
+      <!-- PS3 Quick Reminder Banner -->
+      <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-br from-amber-950/35 via-slate-900/90 to-slate-950 p-5 shadow-xl shadow-black/40">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-md bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">Wajib Baca</span>
+            <h2 class="font-souls text-lg font-bold text-amber-100">3 Perbedaan Krusial Versi PS3</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <a href="#bagian-1" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300 hover:bg-emerald-500/20">4 Great Souls</a>
+            <a href="#bagian-2" class="rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-purple-300 hover:bg-purple-500/20">Drangleic & Endgame</a>
+            <a href="#bagian-3" class="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-rose-300 hover:bg-rose-500/20">Final Boss</a>
+            <a href="#bagian-4" class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-cyan-300 hover:bg-cyan-500/20">3 DLC</a>
+          </div>
+        </div>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="rounded-xl border border-amber-500/20 bg-slate-950/60 p-3.5 text-xs leading-relaxed text-slate-300">
+            <h3 class="mb-1 text-sm font-semibold text-orange-300">1. Lokasi Dull Ember</h3>
+            <p><strong>Gak ada</strong> di <em>The Lost Bastille</em>. Di PS3, Dull Ember adanya di <strong>Iron Keep</strong> (lompat ke platform tangga patah di depan fog wall <em>Smelter Demon</em>). Lepas armor berat sebelum lompat biar gak nyemplung lava!</p>
+          </div>
+          <div class="rounded-xl border border-amber-500/20 bg-slate-950/60 p-3.5 text-xs leading-relaxed text-slate-300">
+            <h3 class="mb-1 text-sm font-semibold text-cyan-300">2. Kunci 3 DLC Otomatis</h3>
+            <p>Begitu lu bikin karakter baru di PS3, ketiga kunci DLC langsung masuk Inventory: <em>Dragon Talon</em> (Black Gulch), <em>Heavy Iron Key</em> (Iron Keep), dan <em>Frozen Flower</em> (Shrine of Winter).</p>
+          </div>
+          <div class="rounded-xl border border-amber-500/20 bg-slate-950/60 p-3.5 text-xs leading-relaxed text-slate-300">
+            <h3 class="mb-1 text-sm font-semibold text-emerald-300">3. Musuh & Patung Batu</h3>
+            <p>Beberapa <em>Petrified Hollow</em> yang ngehalangin jalan di versi PC/PS4 <strong>tidak ada</strong> di PS3, jadi jalur awal lebih lempeng dan hemat <em>Fragrant Branch of Yore</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Walkthrough Filter Bar -->
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <input id="wt-search" type="text" placeholder="Cari area, boss, item, atau kata kunci (misal: Dull Ember, Freja, Kincir)..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:max-w-md" />
+        <div class="flex items-center gap-2 text-xs">
+          <button id="wt-filter-all" class="rounded-lg border border-amber-500/50 bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-200">Semua</button>
+          <button id="wt-filter-todo" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Belum Selesai</button>
+          <button id="wt-filter-done" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Walkthrough Container -->
+      <div id="walkthrough-container" class="space-y-12"></div>
+    </section>
+
+    <!-- TAB 2: WEAPONS & INFUSION -->
+    <section id="tab-weapons" class="tab-panel hidden space-y-8">
+      <!-- Infusion Calculator -->
+      <div class="rounded-2xl border border-orange-500/40 bg-gradient-to-br from-orange-950/30 via-slate-900/90 to-slate-950 p-5 shadow-xl">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-souls text-xl font-bold text-amber-200">Simulasi & Kalkulator Infusion Cepat</h2>
+            <p class="text-xs text-slate-400">Lihat efek perubahan Base Damage, Scaling, dan Batu yang dibutuhkan di bengkel Steady Hand McDuff.</p>
+          </div>
+          <span class="rounded-full border border-orange-500/30 bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-200">Butuh Dull Ember (Iron Keep PS3)</span>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="space-y-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Masukkan Base Physical Damage Senjata (Normal)</label>
+              <input id="inf-base-dmg" type="number" value="200" min="50" max="600" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Pilih Tipe Infusion</label>
+              <select id="inf-type" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Tambahkan Weapon Buff? (Bonus Elemen)</label>
+              <select id="inf-buff" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">
+                <option value="none">Tanpa Buff</option>
+                <option value="dark">Dark Weapon (+50 Dark, +30%)</option>
+                <option value="cmw">Crystal Magic Weapon (+50 Magic, +30%)</option>
+                <option value="slb">Sunlight Blade (+50 Lightning, +30%)</option>
+                <option value="flame">Flame Weapon (+50 Fire, +15%)</option>
+                <option value="resonant">Resonant Weapon (+50 Dark, +35%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 lg:col-span-2">
+            <div id="inf-result" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weapon Database -->
+      <div class="space-y-4">
+        <div class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-souls text-xl font-bold text-slate-100">Database Senjata Populer & Penting</h2>
+            <p class="text-xs text-slate-400">Stat pada level +0 (atau base upgrade maksimal sesuai catatan). Cocok buat semua build di PS3.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="wpn-search" type="text" placeholder="Cari senjata / lokasi..." class="w-48 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+            <select id="wpn-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none">
+              <option value="all">Semua Kategori</option>
+              <option value="Straight Sword">Straight Sword</option>
+              <option value="Thrusting Sword">Thrusting Sword</option>
+              <option value="Hammer">Hammer</option>
+              <option value="Greatsword">Greatsword / UGS</option>
+              <option value="Katana">Katana</option>
+              <option value="Staff / Chime">Staff / Chime</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 shadow-xl">
+          <table class="w-full min-w-[820px] text-left text-xs">
+            <thead class="border-b border-slate-800 bg-slate-900/90 text-[11px] uppercase tracking-wider text-amber-300">
+              <tr>
+                <th class="px-4 py-3">Senjata</th>
+                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3">Base Damage</th>
+                <th class="px-4 py-3">Scaling (S/D/I/F)</th>
+                <th class="px-4 py-3">Syarat Stat</th>
+                <th class="px-4 py-3">Lokasi (PS3) & Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="weapons-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Infusion Reference Grid -->
+      <div class="space-y-3">
+        <h3 class="font-souls text-lg font-bold text-amber-100">Referensi Lengkap Semua Tipe Infusion</h3>
+        <div id="infusion-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARMOR, SHIELD & RINGS -->
+    <section id="tab-armor" class="tab-panel hidden space-y-8">
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="font-souls text-xl font-bold text-slate-100">Database Armor Set, Shield & Rings</h2>
+          <p class="text-xs text-slate-400">Fokus ke gear dengan efek spesial paling kepake di DS2: SotFS (PS3).</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="gear-search" type="text" placeholder="Cari armor / shield / ring..." class="w-48 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          <select id="gear-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none">
+            <option value="all">Semua Tipe</option>
+            <option value="Armor">Armor Set</option>
+            <option value="Shield">Shield</option>
+            <option value="Ring">Ring</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Armor & Shields -->
+      <div id="armor-section" class="space-y-3">
+        <h3 class="font-souls text-lg font-bold text-sky-200">Armor Set & Shield Penting</h3>
+        <div id="armor-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- Rings -->
+      <div id="rings-section" class="space-y-3">
+        <h3 class="font-souls text-lg font-bold text-amber-200">Rings Wajib & Terbaik</h3>
+        <div id="rings-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPELLS, SCROLLS & BUFFS -->
+    <section id="tab-spells" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="font-souls text-xl font-bold text-slate-100">Database Spell, Scroll & Weapon Buff</h2>
+          <p class="text-xs text-slate-400">Lengkap dengan syarat stat, slot ATN, cast count dasar, bonus buff, durasi, biaya soul, dan lokasi di PS3.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="spell-search" type="text" placeholder="Cari spell / lokasi..." class="w-48 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          <select id="spell-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none">
+            <option value="all">Semua Kategori</option>
+            <option value="Buff">Weapon Buff Saja</option>
+            <option value="Sorcery">Sorcery</option>
+            <option value="Hex">Hex</option>
+            <option value="Miracle">Miracle</option>
+            <option value="Pyromancy">Pyromancy</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Weapon Buffs Highlight Card -->
+      <div class="rounded-2xl border border-purple-500/40 bg-gradient-to-br from-purple-950/35 via-slate-900/90 to-slate-950 p-4 text-xs leading-relaxed text-slate-300">
+        <strong class="text-purple-200">Tips Pro Weapon Buff DS2:</strong> Cast count adalah jumlah pakai <em>per 1 scroll</em>, dan <strong>bisa di-stack</strong> kalau lu pasang beberapa copy scroll di slot ATN berbeda. Selain itu, bonus buff (+30%) dihitung dari <strong>total damage elemen senjata</strong>—makanya kombo paling sakit di DS2 adalah <em>infuse</em> senjata ke elemen yang sama dengan buff-nya (contoh: <strong>Dark-infused + Dark Weapon</strong>).
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 shadow-xl">
+        <table class="w-full min-w-[900px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900/90 text-[11px] uppercase tracking-wider text-amber-300">
+            <tr>
+              <th class="px-4 py-3">Spell</th>
+              <th class="px-4 py-3">Tipe</th>
+              <th class="px-4 py-3">Syarat (INT/FTH)</th>
+              <th class="px-4 py-3">Slot / Cast</th>
+              <th class="px-4 py-3">Efek / Bonus & Durasi</th>
+              <th class="px-4 py-3">Lokasi (PS3)</th>
+            </tr>
+          </thead>
+          <tbody id="spells-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: ELEMEN, STAT & MEKANIK PS3 -->
+    <section id="tab-mechanics" class="tab-panel hidden space-y-8">
+      <!-- 4 Elements & Status Effects -->
+      <div class="space-y-4">
+        <h2 class="font-souls text-xl font-bold text-amber-200">4 Elemen & Status Effect</h2>
+        <div id="elements-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <!-- Main Stats & Soft Caps -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-souls text-xl font-bold text-sky-200">Stat Utama, Soft Cap & Mekanik Agility (AGL)</h2>
+          <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">AGL naik dari ADP & ATN</span>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80">
+          <table class="w-full min-w-[700px] text-left text-xs">
+            <thead class="border-b border-slate-800 bg-slate-900/90 text-[11px] uppercase tracking-wider text-sky-300">
+              <tr>
+                <th class="px-4 py-3">Stat</th>
+                <th class="px-4 py-3">Fungsi Utama</th>
+                <th class="px-4 py-3">Soft Cap</th>
+                <th class="px-4 py-3">Tips Singkat</th>
+              </tr>
+            </thead>
+            <tbody id="stats-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+
+        <!-- Agility Breakpoints -->
+        <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-r from-emerald-950/30 to-slate-950 p-4">
+          <h3 class="mb-2 text-sm font-bold text-emerald-300">Target Agility (AGL) buat I-Frame Roll & Minum Estus</h3>
+          <div class="grid gap-2 text-xs sm:grid-cols-5">
+            <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2.5 text-center">
+              <div class="font-bold text-slate-300">85 AGL</div>
+              <div class="text-[11px] text-slate-400">5 frame (tipis)</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/80 p-2.5 text-center">
+              <div class="font-bold text-amber-300">92 AGL</div>
+              <div class="text-[11px] text-slate-400">10 frame (lumayan)</div>
+            </div>
+            <div class="rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-2.5 text-center">
+              <div class="font-bold text-emerald-300">96 AGL</div>
+              <div class="text-[11px] text-emerald-100/80">11 frame (= DS1 fast roll)</div>
+            </div>
+            <div class="rounded-lg border border-amber-500/40 bg-amber-950/35 p-2.5 text-center">
+              <div class="font-bold text-amber-300">99–100 AGL</div>
+              <div class="text-[11px] text-amber-100/80">12 frame + Estus cepat</div>
+            </div>
+            <div class="rounded-lg border border-sky-500/40 bg-sky-950/35 p-2.5 text-center">
+              <div class="font-bold text-sky-300">105 AGL</div>
+              <div class="text-[11px] text-sky-100/80">13 frame (paling enak)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonfire Ascetic Guide -->
+      <div class="rounded-2xl border border-rose-500/40 bg-gradient-to-br from-rose-950/30 via-slate-900/90 to-slate-950 p-5">
+        <h2 class="font-souls mb-2 text-xl font-bold text-rose-200">Panduan Bonfire Ascetic (PS3)</h2>
+        <p class="mb-4 text-xs leading-relaxed text-slate-300">
+          <strong>Bonfire Ascetic</strong> dipakai dengan cara <em>Burn Bonfire Ascetic</em> saat duduk di bonfire. Efeknya menaikkan kesulitan area bonfire tersebut ke level <strong>NG+ berikutnya secara permanen</strong> (tidak bisa dibatalkan!), merespawn boss, peti besi, dan item eksklusif NG+.
+        </p>
+        <div class="grid gap-3 md:grid-cols-3 text-xs">
+          <div class="rounded-xl border border-rose-500/20 bg-slate-950/70 p-3.5">
+            <h3 class="mb-1 font-bold text-orange-300">Sinner's Rise (Saltfort)</h3>
+            <p class="text-slate-300">Respawn <em>The Lost Sinner</em> untuk dapetin <strong>Old Witch Soul</strong> → tuker di Straid jadi <strong>Flame Weapon</strong> (Pyromancy).</p>
+          </div>
+          <div class="rounded-xl border border-rose-500/20 bg-slate-950/70 p-3.5">
+            <h3 class="mb-1 font-bold text-amber-300">Memory of Jeigh (Place Unbeknownst)</h3>
+            <p class="text-slate-300">Spot farm <strong>Souls paling gila</strong> di game. Lawan Giant Lord berulang kali sambil ambil Bonfire Ascetic gratis di dalam memori.</p>
+          </div>
+          <div class="rounded-xl border border-rose-500/20 bg-slate-950/70 p-3.5">
+            <h3 class="mb-1 font-bold text-cyan-300">Majula & Tseldora</h3>
+            <p class="text-slate-300">Di Tseldora buat dapat <em>Old Paledrake Soul</em> (Crystal Soul Spear / Moonlight Greatsword). Di Majula buat reset peti/armor tertentu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PS3 vs Current-Gen Table -->
+      <div class="rounded-2xl border border-amber-500/35 bg-slate-950/80 p-5">
+        <h2 class="font-souls mb-3 text-lg font-bold text-amber-200">Ringkasan Perbedaan Versi PS3 vs PC/PS4/Xbox One</h2>
+        <ul class="list-disc space-y-2 pl-5 text-xs leading-relaxed text-slate-300">
+          <li><strong>Dull Ember:</strong> PS3 ada di <em>Iron Keep</em> (depan fog wall Smelter Demon). PC/PS4 ada di <em>The Lost Bastille</em> (Tower Apart).</li>
+          <li><strong>3 Kunci DLC:</strong> PS3 otomatis masuk Inventory saat bikin karakter baru. PC/PS4 harus dicari di berbagai map.</li>
+          <li><strong>Penempatan Musuh & Patung Batu:</strong> PS3 masih memakai penempatan klasik Dark Souls 2 original (lebih sedikit gank/patung batu yang memblokir pintu awal).</li>
+          <li><strong>Aldia, Boss Rahasia & Cerita:</strong> Sama persis! Pastikan ngobrol dengan Aldia di 3 tempat dan kalahkan King Vendrick sebelum Nashandra.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="mt-14 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
+      <p>Ensiklopedia & Walkthrough Dark Souls 2: SotFS (PS3) • Single-file HTML • Progres & catatan pribadi tersimpan otomatis di browser (localStorage).</p>
+    </footer>
+  </main>
+
+  <!-- Build Starter Modal -->
+  <div id="build-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-amber-500/40 bg-slate-900 p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="font-souls text-xl font-bold text-amber-200">Rekomendasi Starting Class & Build Awal</h3>
+          <p class="text-xs text-slate-400">Starting Gift terbaik buat semua class: <strong class="text-emerald-300">Healing Wares</strong> (stok Lifegem awal).</p>
+        </div>
+        <button id="close-build-modal" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-700">Tutup</button>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/70 p-4">
+          <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Paling Aman</span>
+          <h4 class="font-souls mt-2 text-base font-bold text-white">Knight (Melee)</h4>
+          <p class="mt-1 text-xs text-slate-300">HP awal paling tebel, enak buat pemula atau yang pengen main santai gak gampang mati.</p>
+          <ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300">
+            <li><strong>Senjata awal:</strong> Broadsword / Mace / Rapier.</li>
+            <li><strong>Prioritas stat:</strong> VGR 20 → END 20 → ADP (sampai 96-100 AGL) → STR/DEX sesuai senjata.</li>
+            <li><strong>Upgrade:</strong> Kasih Dull Ember ke McDuff buat infuse sesuai selera.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-sky-500/35 bg-slate-950/70 p-4">
+          <span class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-300">Burst Jarak Jauh</span>
+          <h4 class="font-souls mt-2 text-base font-bold text-white">Sorcerer (Magic)</h4>
+          <p class="mt-1 text-xs text-slate-300">Early-mid game gampang banget buat nyicil musuh, tapi wajib bawa senjata cadangan buat DLC.</p>
+          <ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300">
+            <li><strong>Senjata cadangan:</strong> Longsword / Rapier (Raw atau Magic-infused).</li>
+            <li><strong>Prioritas stat:</strong> ATN 20 → INT 30-40 → VGR 20 → ADP secukupnya.</li>
+            <li><strong>Spell awal:</strong> Soul Arrow & Great Soul Arrow dari Carhillion.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-purple-500/35 bg-slate-950/70 p-4">
+          <span class="rounded bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-purple-300">Paling OP DS2</span>
+          <h4 class="font-souls mt-2 text-base font-bold text-white">Hexer (Dark)</h4>
+          <p class="mt-1 text-xs text-slate-300">Damage brutal di base game. Start dari Sorcerer lalu naikin FTH pelan-pelan.</p>
+          <ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300">
+            <li><strong>Target stat:</strong> 20 INT / 20 FTH (buat Sunset Staff & Hexer Set gratis dari Felkin!), lalu 30/30.</li>
+            <li><strong>Combo wajib:</strong> Dark Orb + senjata <strong>Dark-infused + Dark Weapon</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <h3 class="font-souls text-lg font-bold text-amber-200">Reset Semua Progres?</h3>
+      <p class="mt-2 text-sm text-slate-300">Semua centang sub-checklist dan catatan pribadi di setiap area bakal dikosongkan. Yakin mau ulang dari nol?</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancel-reset" class="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700">Batal</button>
+        <button id="confirm-reset" class="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-500">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // HELPER: Atmospheric SVG Banner Generator (Offline & Zero Broken Images)
+    // =========================================================================
+    function makeBannerSVG(title, subtitle, c1, c2, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+            <radialGradient id="glow" cx="82%" cy="28%" r="52%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="210" fill="url(#bg)"/>
+          <rect width="800" height="210" fill="url(#glow)"/>
+          <path d="M0 165 L125 130 L240 155 L385 110 L530 150 L670 118 L800 160 L800 210 L0 210 Z" fill="#000" fill-opacity="0.34"/>
+          <path d="M0 185 L165 160 L330 180 L495 148 L645 176 L800 155 L800 210 L0 210 Z" fill="#000" fill-opacity="0.5"/>
+          <circle cx="712" cy="105" r="44" fill="none" stroke="${accent}" stroke-width="1.5" stroke-opacity="0.38"/>
+          <circle cx="712" cy="105" r="30" fill="none" stroke="${accent}" stroke-width="1" stroke-opacity="0.55"/>
+          <path d="M712 78 L718 100 L712 112 L706 100 Z" fill="${accent}" fill-opacity="0.8"/>
+          <text x="34" y="96" fill="${accent}" font-family="Georgia, serif" font-size="13" letter-spacing="3.5" font-weight="bold" opacity="0.92">${subtitle.toUpperCase()}</text>
+          <text x="34" y="138" fill="#f8fafc" font-family="Georgia, serif" font-size="32" font-weight="bold">${title}</text>
+          <line x1="34" y1="154" x2="210" y2="154" stroke="${accent}" stroke-width="2" stroke-opacity="0.72"/>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // DATA: WALKTHROUGH (18 Area Utama + 3 DLC)
+    // =========================================================================
+    const WALKTHROUGH_SECTIONS = [
+      {
+        id: 'bagian-1',
+        title: 'Bagian 1: Awal Permainan & 4 Great Souls',
+        badge: 'Step 1 – 12',
+        badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        steps: [
+          {
+            id: 's1', num: '01', title: 'Things Betwixt (Tutorial)',
+            colors: { border: 'border-slate-500/50', bg: 'from-slate-900/90 to-slate-950', badge: 'bg-slate-500/20 text-slate-200', accent: '#94a3b8' },
+            banner: makeBannerSVG('Things Betwixt', 'Area Tutorial', '#1e293b', '#090d16', '#cbd5e1'),
+            mission: 'Bikin karakter, pilih starting gift (rekomendasi: Healing Wares), dan kenalan sama kontrol dasar.',
+            tasks: [
+              'Jalan lurus masuk ke gubuk, ngobrol sama 3 nenek Fire Keepers buat bikin karakter.',
+              'Opsional: lewatin 3 fog wall tutorial buat ambil Dagger & beberapa soul kecil.',
+              'Keluar lewat pintu belakang gubuk menuju cahaya terang ke Majula.'
+            ],
+            items: ['Dagger', 'Rusted Coin', 'Small Smooth & Silky Stone (pinggir jalan)'],
+            boss: null,
+            next: 'Keluar terowongan langsung nyampe di <strong>Majula</strong>.'
+          },
+          {
+            id: 's2', num: '02', title: 'Majula (Markas Utama)',
+            colors: { border: 'border-amber-500/50', bg: 'from-amber-950/35 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#f59e0b' },
+            banner: makeBannerSVG('Majula', 'Markas Utama • Senja Emas', '#451a03', '#0f1117', '#fbbf24'),
+            mission: 'Nyalain bonfire utama, ambil Estus Flask, dan buka fitur level up.',
+            tasks: [
+              'Nyalain bonfire Majula di tengah area.',
+              'Ngobrol sama Emerald Herald (cewek berjubah hijau dekat tebing) sampai dapet Estus Flask.',
+              'Pukul batu yang nyangkut di sumur tengah desa untuk menjatuhkan Estus Flask Shard.',
+              'Opsional: periksa peti di terowongan menuju Heide buat ambil Rusted Coin.'
+            ],
+            items: ['Estus Flask', 'Estus Flask Shard (sumur)', 'Morning Star & Binoculars (tebing kanan bawah)'],
+            boss: null,
+            next: 'Dari bonfire Majula, jalan ke tebing kiri dekat gubuk kecil, masuk terowongan ke <strong>Forest of Fallen Giants</strong>.'
+          },
+          {
+            id: 's3', num: '03', title: 'Forest of Fallen Giants',
+            colors: { border: 'border-emerald-500/50', bg: 'from-emerald-950/35 to-slate-950', badge: 'bg-emerald-500/20 text-emerald-200', accent: '#10b981' },
+            banner: makeBannerSVG('Forest of Fallen Giants', 'Benteng & Hutan Lumut', '#064e3b', '#09110e', '#34d399'),
+            mission: 'Kalahkan The Last Giant & The Pursuer untuk dapat Soldier Key dan tumpangan ke Lost Bastille.',
+            tasks: [
+              'Naik benteng sampai bonfire Cardinal Tower. Beli Lenigrast\'s Key (1000 soul) dari Melentia.',
+              'Buka shortcut tembok retak di ruangan balista pake tong mesiu / pukul biar tembus ke Cardinal Tower.',
+              'Turun lift di bawah bonfire → kalahkan The Last Giant (dapat Soldier Key).',
+              'Buka pintu terkunci dekat lorong atas Cardinal Tower pake Soldier Key → naik atap lawan The Pursuer.',
+              'Periksa sarang burung di belakang arena Pursuer buat diangkut ke The Lost Bastille.'
+            ],
+            items: ['Lenigrast\'s Key', 'Soldier Key', 'Fire Longsword (gua kadal api)', 'Estus Flask Shard (atas Cardinal Tower)', 'Drangleic Set & Shield (bawah arena Pursuer)'],
+            boss: { name: 'The Last Giant & The Pursuer', weakness: 'Lightning / Fire (Giant) • Lightning / Strike (Pursuer)', tips: 'Buat Pursuer, tinggal strafe/roll ke kanan (sisi pedang). Atau parry pas dia dash buat nembak pakai Ballista!' },
+            next: 'Sarang burung mengantar lu ke <strong>The Lost Bastille (Tower Apart)</strong>.'
+          },
+          {
+            id: 's4', num: '04', title: 'The Lost Bastille',
+            colors: { border: 'border-sky-500/45', bg: 'from-sky-950/30 to-slate-950', badge: 'bg-sky-500/20 text-sky-200', accent: '#38bdf8' },
+            banner: makeBannerSVG('The Lost Bastille', 'Penjara Batu & Abu-abu Biru', '#1e3a5f', '#0a0f18', '#7dd3fc'),
+            mission: 'Buka bengkel pandai besi Steady Hand McDuff dan kalahkan Ruin Sentinels.',
+            tasks: [
+              'Nyalain bonfire The Tower Apart.',
+              'Cari tangga batu dengan tong mesiu di atasnya, dorong/pukul tongnya biar ngeledakin tembok retak → bengkel McDuff kebuka.',
+              'Kalahkan Boss: Ruin Sentinels (3 bos sekaligus).',
+              'Opsional: mampir ke Belfry Luna (butuh Pharros Lockstone) buat kalahin Belfry Gargoyles & ambil Bastille Key.'
+            ],
+            items: ['Craftsman\'s Hammer (peti McDuff)', 'Large Titanite Shard', 'Bastille Key (jika lewat Belfry Luna / area atas)'],
+            boss: { name: 'Ruin Sentinels', weakness: 'Lightning & Strike (Mace)', tips: 'Hajar sentinel pertama di platform atas dulu jangan buru-buru lompat ke bawah biar gak dikeroyok 3 sekaligus.' },
+            ps3: 'Di PS3, Dull Ember <strong>TIDAK ada</strong> di peti dekat bonfire Tower Apart. Nanti kita ambil di Iron Keep.',
+            next: 'Keluar arena Ruin Sentinels, naik tangga dan seberangi jembatan batu menuju <strong>Sinner\'s Rise</strong>.'
+          },
+          {
+            id: 's5', num: '05', title: "Sinner's Rise (Great Soul #1)",
+            colors: { border: 'border-indigo-500/50', bg: 'from-indigo-950/40 to-slate-950', badge: 'bg-indigo-500/20 text-indigo-200', accent: '#818cf8' },
+            banner: makeBannerSVG("Sinner's Rise", 'Great Soul #1', '#1e1b4b', '#070712', '#a5b4fc'),
+            mission: 'Dapatkan Great Soul #1 dari The Lost Sinner.',
+            tasks: [
+              'Turun lift batu, seberangi jembatan air (ati-ati musuh meledak di dalam air).',
+              'Gunakan Bastille Key untuk buka 2 pintu kecil di kiri-kanan atas arena bos, lalu nyalain obor pake Flame Butterfly biar ruangan terang & gampang lock-on.',
+              'Kalahkan The Lost Sinner.',
+              'Nyalain Primal Bonfire di belakang arena bos.'
+            ],
+            items: ['Soul of the Lost Sinner', 'Fragrant Branch of Yore (area bawah / peti setelah bos)'],
+            boss: { name: 'The Lost Sinner', weakness: 'Magic / Lightning', tips: 'Ruangan terang bikin lock-on gak pernah lepas. Pakai shield stabilitas tinggi atau roll ke sisi kiri/kanan saat dia lunge.' },
+            next: 'Primal Bonfire teleport lu balik ke <strong>Majula</strong>.'
+          },
+          {
+            id: 's6', num: '06', title: "Heide's Tower of Flame",
+            colors: { border: 'border-teal-500/50', bg: 'from-teal-950/35 to-slate-950', badge: 'bg-teal-500/20 text-teal-200', accent: '#2dd4bf' },
+            banner: makeBannerSVG("Heide's Tower of Flame", 'Reruntuhan Laut', '#134e4a', '#061414', '#5eead4'),
+            mission: 'Kalahkan Dragonrider dan temui Licia of Lindelt.',
+            tasks: [
+              'Dari bonfire Majula, turun lewat terowongan batu sisi kanan/utara.',
+              'Bunuh ksatria gede dan tarik semua tuas di lantai biar arena bos melebar (kalau mau cheese, biarin sempit lalu bikin Dragonrider jatuh sendiri ke air).',
+              'Kalahkan Dragonrider.',
+              'Naik tangga belakang arena, ajak ngobrol Licia of Lindelt sampai dialognya berulang.',
+              'Opsional: jalur kiri buat lawan Old Dragonslayer (Ornstein KW) & ambil Ring of Binding di peti depannya.'
+            ],
+            items: ['Ring of Binding (wajib banget di PS3 biar HP gak turun sampai 50% pas Hollow!)', 'Estus Flask Shard'],
+            boss: { name: 'Dragonrider', weakness: 'Lightning & Strike', tips: 'Strafe muter searah jarum jam ke punggungnya, semua tusukan tombaknya gampang dihindari.' },
+            next: 'Turun lorong batu di samping bonfire Tower of Flame menuju <strong>No-Man\'s Wharf</strong>.'
+          },
+          {
+            id: 's7', num: '07', title: "No-Man's Wharf",
+            colors: { border: 'border-cyan-600/50', bg: 'from-cyan-950/35 to-slate-950', badge: 'bg-cyan-500/20 text-cyan-200', accent: '#22d3ee' },
+            banner: makeBannerSVG("No-Man's Wharf", 'Dermaga Gelap', '#164e63', '#050e12', '#67e8f9'),
+            mission: 'Bunyikan lonceng pemanggil kapal bajak laut dan kalahkan Flexile Sentry.',
+            tasks: [
+              'Bawa obor buat ngusir monster tangan panjang (Darkstalker) di area rumah atas.',
+              'Ngobrol sama Carhillion of the Fold di ujung dermaga (butuh 8 INT) buat beli spell Sorcery.',
+              'Naik sampai puncak tebing, tarik tuas lonceng biar kapal bajak laut merapat.',
+              'Turun, naik ke kapal, masuk kabin bawah → kalahkan Flexile Sentry.'
+            ],
+            items: ['Pyromancy Flame (peti di kapal setelah bos)', 'Greatsword (peti di rumah atas)', 'Magic Weapon (beli di Carhillion)'],
+            boss: { name: 'Flexile Sentry', weakness: 'Lightning / Fire', tips: 'Manfaatin tiang di tengah ruangan buat ngatur jarak dan nahan kombonya. Selesaikan cepat karena air di ruangan naik terus!' },
+            next: 'Periksa kompas/kemudi di belakang kapal buat berlayar ke sisi lain <strong>The Lost Bastille</strong>.'
+          },
+          {
+            id: 's8', num: '08', title: "Huntsman's Copse",
+            colors: { border: 'border-lime-600/50', bg: 'from-lime-950/30 to-slate-950', badge: 'bg-lime-500/20 text-lime-200', accent: '#a3e635' },
+            banner: makeBannerSVG("Huntsman's Copse", 'Hutan Senja & Tengkorak', '#365314', '#0b1006', '#bef264'),
+            mission: 'Buka jalur dari Majula, temui Felkin (penjual Dark Weapon), dan kalahkan Skeleton Lords.',
+            tasks: [
+              'Balik ke ruangan bundar sebelum Heide dari Majula → bayar Licia 2000 souls buat muter mekanisme dinding ke Huntsman\'s Copse.',
+              'Di lorong gua awal (bonfire Undead Refuge), ngobrol sama <strong>Felkin the Outcast</strong> (syarat 8 INT/8 FTH) buat beli <strong>Dark Weapon & Dark Orb</strong>.',
+              'Susurin hutan, turunin jembatan batu pakai tuas.',
+              'Masuk gua tengkorak → kalahkan Boss: Skeleton Lords.'
+            ],
+            items: ['Dark Weapon (beli di Felkin)', 'Sunset Staff & Hexer\'s Set (gratis dari Felkin kalau 20 INT / 20 FTH)', 'Soul Spear (gubuk terkunci dekat Undead Lockaway)'],
+            boss: { name: 'Skeleton Lords', weakness: 'Strike (Mace) & Fire/Dark', tips: 'Bunuh 1 Lord dulu lalu bersihin tengkorak kecil yang muncul sebelum bunuh Lord berikutnya biar gak dikeroyok.' },
+            next: 'Keluar arena bos, seberangi jembatan gantung menuju <strong>Harvest Valley</strong>.'
+          },
+          {
+            id: 's9', num: '09', title: 'Harvest Valley & Earthen Peak',
+            colors: { border: 'border-yellow-600/50', bg: 'from-yellow-950/30 to-slate-950', badge: 'bg-yellow-500/20 text-yellow-200', accent: '#eab308' },
+            banner: makeBannerSVG('Earthen Peak', 'Lembah Racun & Kincir Angin', '#422006', '#100c05', '#facc15'),
+            mission: 'Keringin racun arena bos dengan membakar kincir angin, lalu kalahkan Mytha.',
+            tasks: [
+              'Lewatin rawa beracun Harvest Valley, ambil Fragrant Branch of Yore / Titanite di gua.',
+              'Masuk Earthen Peak → kalahkan Boss: Covetous Demon.',
+              'Naik terus sampai bonfire Central Earthen Peak.',
+              '<strong>WAJIB:</strong> Nyalain obor, keluar balkon tempat kincir angin raksasa berputar, dan <strong>bakar poros kincirnya!</strong>',
+              'Naik ke atas → kalahkan Mytha, the Baneful Queen (arena sekarang bersih tanpa racun).'
+            ],
+            items: ['Fragrant Branch of Yore', 'Laddersmith Gilligan (bisa disuruh pasang tangga di Majula)'],
+            boss: { name: 'Covetous Demon & Mytha', weakness: 'Lightning / Fire', tips: 'Kalau kincir sudah dibakar, Mytha jauh lebih gampang dan gak regen HP. Summon Jester Thomas di bawah tangga kalau kesulitan.' },
+            next: 'Masuk lorong belakang arena Mytha, naik lift besi ke atas menuju <strong>Iron Keep</strong>.'
+          },
+          {
+            id: 's10', num: '10', title: 'Iron Keep (Great Soul #2)',
+            colors: { border: 'border-orange-500/60', bg: 'from-orange-950/45 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#f97316' },
+            banner: makeBannerSVG('Iron Keep', 'Great Soul #2 • Kastil Lava', '#7c2d12', '#170804', '#fb923c'),
+            mission: 'Ambil Dull Ember (PS3) dan kalahkan Old Iron King untuk Great Soul #2.',
+            tasks: [
+              'Masuk aula lava, tarik 2 tuas (kiri & kanan) buat nurunin jembatan besi besar.',
+              '<strong>AMBIL DULL EMBER (PS3):</strong> Tepat sebelum fog wall Smelter Demon, hadap belakang/samping, lari dan lompat ke platform besi di seberang lava, lalu turun ke tangga besi patah.',
+              'Opsional: Kalahkan Smelter Demon biar bisa pakai bonfire setelahnya.',
+              'Lewati gedung semprotan api, matikan api pakai katup (opsional), naik ke atap luar → kalahkan Old Iron King.',
+              'Nyalain Primal Bonfire di belakang arena bos.'
+            ],
+            items: ['Dull Ember (PS3)', 'Zweihander (peti besi di platform lompatan Smelter)', 'Heavy Iron Key (sudah otomatis di Inventory PS3)'],
+            boss: { name: 'Old Iron King', weakness: 'Lightning / Magic / Dark', tips: 'Jangan berdiri deket lubang lava di tengah arena. Sembunyi di sudut dinding L buat ngindarin semburan api.' },
+            ps3: 'Lepas armor berat sebelum lompat ambil Dull Ember biar equip load di bawah 40% dan lompatan jauh.',
+            next: 'Primal Bonfire membawa lu balik ke <strong>Majula</strong>. Segera kasih Dull Ember ke McDuff!'
+          },
+          {
+            id: 's11', num: '11', title: 'The Gutter & Black Gulch (Great Soul #3)',
+            colors: { border: 'border-green-500/55', bg: 'from-green-950/40 to-slate-950', badge: 'bg-green-500/20 text-green-200', accent: '#22c55e' },
+            banner: makeBannerSVG('Black Gulch', 'Great Soul #3 • Jurang Racun', '#14532d', '#040d07', '#4ade80'),
+            mission: 'Turun ke lubang tengah Majula, lewati The Gutter, dan kalahkan The Rotten.',
+            tasks: [
+              'Beli Silvercat Ring dari kucing di Majula (atau suruh Gilligan pasang tangga).',
+              'Lompat turun melewati platform kayu di lubang Majula sampai masuk The Gutter.',
+              'Nyalain obor sepanjang The Gutter biar gampang liat lubang turun ke Black Gulch.',
+              'Di Black Gulch, lari nyusurin tebing kanan ngindarin patung racun → nyalain bonfire kedua (Hidden Chamber).',
+              'Kalahkan The Rotten → nyalain Primal Bonfire.'
+            ],
+            items: ['Great Magic Weapon (peti di Black Gulch)', 'Dark Pyromancy Flame (The Gutter)', 'Fragrant Branch of Yore'],
+            boss: { name: 'The Rotten', weakness: 'Lightning / Thrust (Rapier)', tips: 'Boss lambat banget. Roll ke samping tiap dia ayunin golok, dan hati-hati genangan api di pinggir arena.' },
+            next: 'Primal Bonfire membawa lu balik ke <strong>Majula</strong>.'
+          },
+          {
+            id: 's12', num: '12', title: 'Shaded Woods & Brightstone Cove Tseldora (Great Soul #4)',
+            colors: { border: 'border-stone-500/55', bg: 'from-stone-900/60 to-slate-950', badge: 'bg-stone-500/25 text-stone-200', accent: '#d6d3d1' },
+            banner: makeBannerSVG('Tseldora', 'Great Soul #4 • Tambang Laba-laba', '#292524', '#0c0a09', '#a8a29e'),
+            mission: 'Dapatkan Great Soul #4 dari The Duke\'s Dear Freja.',
+            tasks: [
+              'Dari Majula ambil jalan kiri ke pintu patung cewek. Pake Fragrant Branch of Yore buat ngidupin Rosabeth, lalu tarik tuas ke Shaded Woods.',
+              'Di hutan berkabut, susurin <strong>dinding kiri</strong> biar gak nyasar sampai ke Shaded Ruins.',
+              'Kalahkan Scorpioness Najka → lanjut lewatin Doors of Pharros.',
+              'Di Tseldora, kalahkan Prowling Magus & Congregation → turun ke tambang jaring laba-laba.',
+              'Kalahkan The Duke\'s Dear Freja. <strong>WAJIB:</strong> Ambil cahaya merah di tanah abis dia mati!',
+              'Nyalain Primal Bonfire.'
+            ],
+            items: ['Clear Bluestone Ring +1 (peti di hutan berkabut)', 'Lion Mage Set (Shaded Ruins)', 'Tseldora Set (drop / bunuh Maughlin opsional)'],
+            boss: { name: 'The Duke\'s Dear Freja', weakness: 'Lightning / Fire', tips: 'Pegang obor di tangan kiri! Semua laba-laba kecil bakal takut dan gak berani nyerang lu.' },
+            next: 'Kembali ke bonfire <strong>Ruined Fork Road</strong> di Shaded Woods untuk masuk Drangleic Castle.'
+          }
+        ]
+      },
+      {
+        id: 'bagian-2',
+        title: 'Bagian 2: Drangleic Castle & Endgame',
+        badge: 'Step 13 – 17',
+        badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        steps: [
+          {
+            id: 's13', num: '13', title: 'Shrine of Winter & Drangleic Castle',
+            colors: { border: 'border-purple-500/55', bg: 'from-purple-950/40 to-slate-950', badge: 'bg-purple-500/20 text-purple-200', accent: '#a855f7' },
+            banner: makeBannerSVG('Drangleic Castle', 'Kastil Malam & Hujan', '#3b0764', '#090512', '#c084fc'),
+            mission: 'Buka gerbang kastil, kalahkan Twin Dragonriders dan Looking Glass Knight.',
+            tasks: [
+              'Dari bonfire Ruined Fork Road, ambil <strong>jalan kiri</strong>. Pintu Shrine of Winter kebuka otomatis.',
+              'Di depan gerbang Drangleic Castle, <strong>bunuh musuh tepat di samping dua patung raksasa</strong> biar jiwanya keserap patung dan gerbang kebuka.',
+              'Di ruang bawah tanah 6 pintu, bunuh musuh dekat pintu buat ngebuka pintu yang benar.',
+              'Naik atap → kalahkan Twin Dragonriders.',
+              'Bunuh musuh dekat patung golem buat ngaktifin lift raksasa, ambil Key to King\'s Passage di atas → kalahkan Looking Glass Knight.'
+            ],
+            items: ['Royal Soldier\'s Ring +1', 'Havel\'s Set (ruang rahasia bawah)', 'Key to King\'s Passage'],
+            boss: { name: 'Twin Dragonriders & Looking Glass Knight', weakness: 'Lightning / Dark', tips: 'Lawan Twin Dragonriders, bunuh pemanah di atas dulu karena HP-nya jauh lebih tipis.' },
+            next: 'Turun lift di belakang arena Looking Glass Knight menuju <strong>Shrine of Amana</strong>.'
+          },
+          {
+            id: 's14', num: '14', title: 'Shrine of Amana',
+            colors: { border: 'border-blue-400/50', bg: 'from-blue-950/40 to-slate-950', badge: 'bg-blue-500/20 text-blue-200', accent: '#60a5fa' },
+            banner: makeBannerSVG('Shrine of Amana', 'Rawa Cahaya & Sihir', '#1e3a8a', '#060c1a', '#93c5fd'),
+            mission: 'Lewati rawa mage paling nyebelin dan kalahkan Demon of Song.',
+            tasks: [
+              'Bawa busur & panah banyak buat nyicil mage dari jauh sebelum maju.',
+              'Jalan pelan menyusuri batu di bawah air (pakai obor atau lihat pinggirannya biar gak nyemplung jurang).',
+              'Ambil <strong>Sunlight Blade</strong> di peti besi dekat bonfire ke-3 (Rhoy\'s Resting Place).',
+              'Kalahkan Demon of Song.'
+            ],
+            items: ['Sunlight Blade (Miracle buff Lightning)', 'Estus Flask Shard', 'Red Iron Twinblade'],
+            boss: { name: 'Demon of Song', weakness: 'Lightning / Dark', tips: 'Tunggu sampai mulut/kepalanya keluar dari cangkang katak, hajar 2-3 kali lalu mundur.' },
+            next: 'Keluar arena bos menuju terowongan ke <strong>Undead Crypt</strong>.'
+          },
+          {
+            id: 's15', num: '15', title: 'Undead Crypt',
+            colors: { border: 'border-violet-500/50', bg: 'from-violet-950/45 to-slate-950', badge: 'bg-violet-500/20 text-violet-200', accent: '#8b5cf6' },
+            banner: makeBannerSVG('Undead Crypt', 'Makam Raja Vendrick', '#2e1065', '#07040f', '#a78bfa'),
+            mission: 'Kalahkan Velstadt dan ambil King\'s Ring dari makam King Vendrick.',
+            tasks: [
+              '<strong>Jangan nyalain obor</strong> di area awal biar NPC gak marah.',
+              'Hancurin batu nisan biar hantu gak spawn terus-terusan.',
+              'Di lorong panjang sebelum bos, <strong>jangan pukul lonceng</strong> di bawah tangga.',
+              'Kalahkan Boss: Velstadt, the Royal Aegis.',
+              'Masuk ruang belakang arena, lewatin King Vendrick (jangan dilawan dulu) → ambil <strong>King\'s Ring</strong> di tumpukan bajunya.'
+            ],
+            items: ['King\'s Ring', 'Aegis / Crypt Blacksword (boss soul NG+)', 'Staff of Wisdom (area PC/PS4; di PS3 di Dragon Shrine)'],
+            boss: { name: 'Velstadt, the Royal Aegis', weakness: 'Lightning', tips: 'Roll ke belakang/samping saat dia ngayunin gada. Pas dia buff diri sendiri (aura hitam), itu kesempatan emas buat combo.' },
+            next: 'Balik ke bonfire <strong>Ruined Fork Road</strong> di Shaded Woods.'
+          },
+          {
+            id: 's16', num: '16', title: "Aldia's Keep, Dragon Aerie & Dragon Shrine",
+            colors: { border: 'border-red-500/50', bg: 'from-red-950/35 to-slate-950', badge: 'bg-red-500/20 text-red-200', accent: '#ef4444' },
+            banner: makeBannerSVG('Dragon Shrine', 'Puncak Naga Kuno', '#7f1d1d', '#140606', '#f87171'),
+            mission: 'Dapatkan Ashen Mist Heart dari Ancient Dragon.',
+            tasks: [
+              'Dari Ruined Fork Road, ambil <strong>jalan tengah</strong>, pakai King\'s Ring buat buka gerbang hitam.',
+              'Di Aldia\'s Keep, <strong>jangan tarik tuas</strong> bertuliskan "Pull back" biar Navlaan gak lepas.',
+              'Kalahkan Guardian Dragon → naik lift ke Dragon Aerie.',
+              'Seberangi jembatan gantung ke Dragon Shrine. Duel 1v1 sama ksatria gede biar prajurit naga kecil di pinggir gak ikut nyerang.',
+              'Di puncak kuil, ngobrol sama <strong>Ancient Dragon</strong> → dapat <strong>Ashen Mist Heart</strong>.'
+            ],
+            items: ['Ashen Mist Heart', 'Crystal Magic Weapon (peti di Dragon Aerie)', 'Third Dragon Ring (peti di Dragon Shrine)'],
+            boss: { name: 'Guardian Dragon', weakness: 'Lightning / Magic / Dark', tips: 'Tetap nempel di kaki belakangnya, lari mundur kalau dia terbang buat sembur api.' },
+            next: 'Balik ke <strong>Forest of Fallen Giants (Cardinal Tower)</strong>.'
+          },
+          {
+            id: 's17', num: '17', title: 'Memory of Jeigh (Giant Lord)',
+            colors: { border: 'border-amber-600/55', bg: 'from-amber-950/40 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#d97706' },
+            banner: makeBannerSVG('Memory of Jeigh', 'Medan Perang Masa Lalu', '#451a03', '#0d0905', '#fbbf24'),
+            mission: 'Dapatkan Giant\'s Kinship (kunci wajib tamat).',
+            tasks: [
+              'Dari Cardinal Tower, turun tangga, buka pintu hitam pakai King\'s Ring.',
+              'Periksa pohon raksasa mati di ujung (pakai Ashen Mist Heart) buat masuk Memory of Jeigh.',
+              'Lari lurus ngelewatin bola api, ambil Bonfire Ascetic di platform kiri (opsional).',
+              'Kalahkan Giant Lord → dapat <strong>Giant\'s Kinship</strong>.'
+            ],
+            items: ['Giant\'s Kinship', 'Giant Lord Soul', 'Bonfire Ascetic (respawn tiap run Ascetic!)'],
+            boss: { name: 'Giant Lord', weakness: 'Dark / Lightning', tips: 'Nempel di kaki kirinya. Semua tebasan pedangnya bakal gampang terbaca kalau lu ada tepat di samping tumitnya.' },
+            next: 'Keluar dari memori, balik ke <strong>Drangleic Castle (King\'s Gate)</strong>.'
+          }
+        ]
+      },
+      {
+        id: 'bagian-3',
+        title: 'Bagian 3: Final Boss & Secret Ending',
+        badge: 'Step 18',
+        badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        steps: [
+          {
+            id: 's18', num: '18', title: 'Throne of Want (Tamat + Aldia)',
+            colors: { border: 'border-rose-500/60', bg: 'from-rose-950/45 to-slate-950', badge: 'bg-rose-500/25 text-rose-200', accent: '#f43f5e' },
+            banner: makeBannerSVG('Throne of Want', 'Final Boss & Ending', '#4c0519', '#090306', '#fb7185'),
+            mission: 'Kalahkan bos terakhir dan buka ending rahasia Aldia.',
+            tasks: [
+              'Dari bonfire King\'s Gate (Drangleic Castle), pakai King\'s Ring buat buka pintu hitam sebelah kiri.',
+              'Kalahkan Throne Watcher & Throne Defender (kalahkan barengan biar gak saling revive!).',
+              'Kalahkan Nashandra (hancurin bola ungu curse biar HP gak ke-cut terus).',
+              '<strong>Secret Ending Aldia:</strong> Pastikan udah ngobrol sama Aldia di 3 tempat (Primal Bonfire terakhir, Undead Crypt, Dragon Shrine) DAN udah bunuh King Vendrick sebelum Nashandra.',
+              'Pilih duduk di tahta (Take the Throne) atau jalan keluar (Leave the Throne).'
+            ],
+            items: ['Soul of Nashandra', 'Victory & Credits!'],
+            boss: { name: 'Throne Watcher/Defender, Nashandra, Aldia', weakness: 'Lightning / Fire', tips: 'Buat Aldia, jangan serang pas badannya menyala api gede (damage berkurang drastis & bikin terbakar). Tunggu apinya padam.' },
+            next: 'Selamat! Lu udah namatin Base Game. Lanjut ke <strong>3 DLC</strong> kalau mau tantangan sesungguhnya.'
+          }
+        ]
+      },
+      {
+        id: 'bagian-4',
+        title: 'Bagian 4: Urutan 3 DLC (Opsional)',
+        badge: 'Endgame',
+        badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        steps: [
+          {
+            id: 'dlc-1', num: 'DLC1', title: 'Crown of the Sunken King',
+            colors: { border: 'border-emerald-500/55', bg: 'from-emerald-950/40 to-slate-950', badge: 'bg-emerald-500/25 text-emerald-200', accent: '#10b981' },
+            banner: makeBannerSVG('Shulva', 'DLC 1 • Sunken King', '#064e3b', '#040d09', '#34d399'),
+            mission: 'Masuk dari Primal Bonfire Black Gulch (pakai Dragon Talon) dan ambil Crown of the Sunken King.',
+            tasks: [
+              'Periksa altar di belakang Primal Bonfire Black Gulch.',
+              'Kalahkan Elana, the Squalid Queen.',
+              'Kalahkan Sinh, the Slumbering Dragon.',
+              'Opsional: Gank Squad (Cave of the Dead).'
+            ],
+            items: ['Flynn\'s Ring (WAJIB buat build fisik ringan!)', 'Crown of the Sunken King'],
+            boss: { name: 'Elana & Sinh', weakness: 'Physical / Strike (musuh DLC tahan sihir/elemen!)', tips: 'Bawa senjata fisik murni atau Raw + buff sebagai cadangan karena resistensi elemen di DLC sangat tinggi.' },
+            ps3: 'Kunci <em>Dragon Talon</em> sudah otomatis ada di Inventory sejak awal main di PS3.',
+            next: 'Lanjut ke <strong>DLC 2: Crown of the Old Iron King</strong>.'
+          },
+          {
+            id: 'dlc-2', num: 'DLC2', title: 'Crown of the Old Iron King',
+            colors: { border: 'border-orange-500/55', bg: 'from-orange-950/40 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#f97316' },
+            banner: makeBannerSVG('Brume Tower', 'DLC 2 • Old Iron King', '#7c2d12', '#140804', '#fb923c'),
+            mission: 'Masuk dari Primal Bonfire Iron Keep (pakai Heavy Iron Key) dan kalahkan Fume Knight.',
+            tasks: [
+              'Periksa altar di belakang Primal Bonfire Iron Keep.',
+              'Simpan Smelter Wedge untuk menghancurkan patung abu (Ashen Idol) di sekitar arena Fume Knight biar dia gak regen HP.',
+              'Kalahkan Fume Knight → ambil Crown of the Old Iron King.',
+              'Opsional: Sir Alonne (boss paling keren) & Blue Smelter Demon.'
+            ],
+            items: ['Crown of the Old Iron King', 'Fume Ultra Greatsword (boss soul)', 'Simpleton\'s Ring (+5 ADP)'],
+            boss: { name: 'Fume Knight', weakness: 'Physical / Lightning', tips: 'Fokus hafalin pola tebasan. Pakai Velstadt\'s Helm kalau mau langsung skip ke fase 2 dari awal.' },
+            ps3: 'Kunci <em>Heavy Iron Key</em> sudah otomatis ada di Inventory sejak awal main di PS3.',
+            next: 'Lanjut ke <strong>DLC 3: Crown of the Ivory King</strong>.'
+          },
+          {
+            id: 'dlc-3', num: 'DLC3', title: 'Crown of the Ivory King',
+            colors: { border: 'border-cyan-400/55', bg: 'from-cyan-950/40 to-slate-950', badge: 'bg-cyan-500/25 text-cyan-200', accent: '#22d3ee' },
+            banner: makeBannerSVG('Eleum Loyce', 'DLC 3 • Ivory King', '#083344', '#040d12', '#67e8f9'),
+            mission: 'Masuk dari Shrine of Winter (pakai Frozen Flower), kumpulkan 3 Loyce Knight, dan kalahkan Burnt Ivory King.',
+            tasks: [
+              'Ambil Eye of the Priestess dulu biar boss Aava kelihatan (gak transparan).',
+              'Kalahkan Aava, the King\'s Pet.',
+              'Cari 3 Loyce Knight yang tersebar di Eleum Loyce untuk ngebantu membekukan portal api.',
+              'Kalahkan Burnt Ivory King → ambil Crown of the Ivory King.'
+            ],
+            items: ['Crown of the Ivory King', 'Eye of the Priestess', 'Ring of the Living'],
+            boss: { name: 'Aava & Burnt Ivory King', weakness: 'Physical / Fire (Aava)', tips: 'Kumpulkan semua Loyce Knight sebelum terjun ke Old Chaos biar pertarungan jauh lebih epik dan adil.' },
+            next: 'Bawa 3 Mahkota DLC + Mahkota Vendrick ke <strong>Memory of the King</strong> untuk dapat berkah <strong>anti-Hollow permanen</strong>!'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: INFUSIONS
+    // =========================================================================
+    const INFUSIONS = [
+      { id: 'normal', name: 'Normal (Standard)', stone: 'Tanpa batu', physMul: 1.0, elemMul: 0.0, elemName: '—', scalingNote: 'Scaling fisik asli 100%', bestFor: 'Build STR/DEX/Quality murni.' },
+      { id: 'raw', name: 'Raw', stone: 'Raw Stone', physMul: 1.15, elemMul: 0.0, elemName: '—', scalingNote: 'Scaling fisik turun drastis, base damage +15%', bestFor: 'Early game / Sorcerer & Hexer yang stat STR/DEX-nya kecil.' },
+      { id: 'magic', name: 'Magic', stone: 'Faintstone', physMul: 0.70, elemMul: 0.70, elemName: 'Magic', scalingNote: 'Nambah scaling INT', bestFor: 'Sorcerer + Crystal Magic Weapon.' },
+      { id: 'dark', name: 'Dark', stone: 'Darknight Stone', physMul: 0.70, elemMul: 0.70, elemName: 'Dark', scalingNote: 'Nambah scaling INT/FTH (yang terendah)', bestFor: 'KOMBO PALING OP! Hexer + Dark Weapon.' },
+      { id: 'lightning', name: 'Lightning', stone: 'Boltstone', physMul: 0.70, elemMul: 0.70, elemName: 'Lightning', scalingNote: 'Nambah scaling FTH', bestFor: 'Cleric / Base Game boss + Sunlight Blade.' },
+      { id: 'fire', name: 'Fire', stone: 'Firedrake Stone', physMul: 0.70, elemMul: 0.70, elemName: 'Fire', scalingNote: 'Nambah scaling rata-rata INT+FTH', bestFor: 'Pyromancer + Flame Weapon.' },
+      { id: 'poison', name: 'Poison', stone: 'Poison Stone', physMul: 0.75, elemMul: 0.0, elemName: 'Poison Build-up', scalingNote: 'Base fisik turun, nambah efek racun', bestFor: 'Senjata cepat (Ricard\'s Rapier / Manslayer).' },
+      { id: 'bleed', name: 'Bleed', stone: 'Bleed Stone', physMul: 0.75, elemMul: 0.0, elemName: 'Bleed Build-up', scalingNote: 'Base fisik turun, nambah efek berdarah', bestFor: 'Senjata dengan innate Bleed.' },
+      { id: 'enchanted', name: 'Enchanted', stone: 'Magic Stone', physMul: 0.85, elemMul: 0.0, elemName: 'Physical (via INT)', scalingNote: 'Damage tetap fisik tapi scaling dari INT', bestFor: 'Sorcerer lawan musuh DLC yang kebal Magic.' },
+      { id: 'mundane', name: 'Mundane', stone: 'Old Mundane Stone', physMul: 0.50, elemMul: 0.0, elemName: 'All-Stat Scaling', scalingNote: 'Scaling besar dari stat terendah lu', bestFor: 'Build unik semua stat rata (20/20/20...).' }
+    ];
+
+    // =========================================================================
+    // DATA: WEAPONS
+    // =========================================================================
+    const WEAPONS = [
+      { name: 'Broadsword', cat: 'Straight Sword', dmg: '115 / 230 (+10)', scale: 'C / D / — / —', req: '11 STR, 6 DEX', loc: 'Starting Knight / beli di Lenigrast (Majula). Moveset sapuan lebar, super enak.' },
+      { name: 'Longsword', cat: 'Straight Sword', dmg: '112 / 225 (+10)', scale: 'C / C / — / —', req: '10 STR, 9 DEX', loc: 'Lenigrast (Majula) / Fire Longsword di gua Forest of Fallen Giants. Senjata cadangan terbaik Sorcerer!' },
+      { name: 'Rapier', cat: 'Thrusting Sword', dmg: '115 / 230 (+10)', scale: 'D / B / — / —', req: '5 STR, 12 DEX', loc: 'Beli di Lenigrast. DPS boss paling gila di DS2 (apalagi + Ring of Blades & Leo Ring).' },
+      { name: 'Mace', cat: 'Hammer', dmg: '120 / 240 (+10)', scale: 'B / — / — / —', req: '12 STR, 5 DEX', loc: 'Lenigrast (Majula). Damage Strike penghancur ksatria armor berat.' },
+      { name: 'Craftsman\'s Hammer', cat: 'Hammer', dmg: '140 / 280 (+5)', scale: 'B / — / — / —', req: '20 STR, 10 DEX', loc: 'Peti di bengkel McDuff (The Lost Bastille). Upgrade pakai Twinkling Titanite.' },
+      { name: 'Zweihander', cat: 'Greatsword', dmg: '180 / 360 (+10)', scale: 'C / D / — / —', req: '24 STR, 12 DEX', loc: 'Peti besi di seberang lava Iron Keep (deket lompatan Dull Ember PS3).' },
+      { name: 'Greatsword', cat: 'Greatsword', dmg: '200 / 400 (+10)', scale: 'A / D / — / —', req: '28 STR, 10 DEX', loc: 'Peti di rumah atas No-Man\'s Wharf / beli di Vengarl. Damage brutal!' },
+      { name: 'Crypt Blacksword', cat: 'Greatsword', dmg: '190 Phys + 100 Dark', scale: 'D / — / B / B', req: '40 STR, 10 DEX, 12 INT, 12 FTH', loc: 'Boss soul The Rotten (NG+ / Ascetic). Dark-infused + Dark Weapon = Monster Damage.' },
+      { name: 'Uchigatana', cat: 'Katana', dmg: '115 / 230 (+10)', scale: 'E / B / — / —', req: '10 STR, 16 DEX', loc: 'Beli di Steady Hand McDuff (The Lost Bastille). Ringan, cepat, counter damage tinggi.' },
+      { name: 'Sunset Staff', cat: 'Staff / Chime', dmg: 'Dark S Scaling', scale: '— / — / A→S / A→S', req: '22 INT, 18 FTH', loc: 'Gratis dari Felkin (Huntsman\'s Copse) kalau 20 INT / 20 FTH. Staff Hex TERBAIK di game!' },
+      { name: 'Staff of Wisdom', cat: 'Staff / Chime', dmg: 'Magic S Scaling', scale: '— / — / S / —', req: '50 INT', loc: 'PS3: peti mimic di Dragon Shrine (setelah ambil Ashen Mist Heart). Staff Sorcery TERKUAT!' },
+      { name: 'Dragon Chime', cat: 'Staff / Chime', dmg: 'Lightning S Scaling', scale: '— / — / — / S', req: '50 FTH', loc: 'Reward Darkdiver Grandahl (Pilgrims of Dark). Chime Miracle terkuat & tercepat.' }
+    ];
+
+    // =========================================================================
+    // DATA: ARMOR, SHIELD & RINGS
+    // =========================================================================
+    const ARMOR_SHIELDS = [
+      { type: 'Armor', name: 'Hexer\'s Set (Hood)', def: 'Ringan • Elem Tinggi', weight: 'Total ~10.8', effect: 'Hood: +1 INT, +1 FTH, dan ekstra Cast Count semua spell!', loc: 'Gratis dari Felkin (20 INT / 20 FTH) di Huntsman\'s Copse.' },
+      { type: 'Armor', name: 'Lion Mage Set', def: 'Kain Ringan', weight: 'Total ~7.0', effect: 'Meningkatkan Cast Speed semua spell secara signifikan.', loc: 'Peti di Shaded Ruins (pakai Fragrant Branch).' },
+      { type: 'Armor', name: 'Tseldora Set', def: 'Kain Ringan', weight: 'Total ~8.2', effect: 'Bonus Souls dari setiap musuh yang mati (+22% full set).', loc: 'Drop dari Hollow di Tseldora / Maughlin (Majula).' },
+      { type: 'Armor', name: 'Drangleic Set', def: 'Sedang-Berat', weight: 'Total ~38.0', effect: 'Solid banget untuk early-mid game tanpa perlu farm.', loc: 'Bawah arena boss The Pursuer (Forest of Fallen Giants).' },
+      { type: 'Armor', name: 'Alva Set', def: 'Sedang', weight: 'Total ~21.0', effect: 'Rasio pertahanan per berat terbaik di game, keren banget.', loc: 'Beli di Maughlin (Majula) setelah belanja 15.000 souls.' },
+      { type: 'Armor', name: 'Havel\'s Set', def: 'Paling Tebal', weight: 'Total ~50.0+', effect: 'Physical Defense & Poise tertinggi di DS2.', loc: 'Peti di ruangan terkunci The Gutter (butuh Forgotten Key).' },
+      { type: 'Shield', name: 'Drangleic Shield', def: '100% Phys Block', weight: '6.0', effect: 'Shield 100% fisik paling cepat didapat di awal game.', loc: 'Bawah arena The Pursuer (Forest of Fallen Giants).' },
+      { type: 'Shield', name: 'Blossom Kite Shield', def: '75% Phys Block', weight: '4.0', effect: 'Regenerasi Stamina otomatis (+5%).', loc: 'Peti di Sinner\'s Rise / The Gutter.' }
+    ];
+
+    const RINGS = [
+      { type: 'Ring', name: 'Ring of Binding', effect: 'Batas HP turun saat Hollow jadi 75% (bukan 50%).', loc: 'Peti depan fog wall Old Dragonslayer (Heide\'s Tower of Flame).' },
+      { type: 'Ring', name: 'Ring of Blades (+1/+2)', effect: '+20 / +35 / +50 Physical Damage murni di setiap pukulan.', loc: 'Drop The Pursuer (base) / Iron Keep / Drangleic Castle.' },
+      { type: 'Ring', name: 'Third Dragon Ring', effect: '+7.5% HP, +12.5% Stamina, +12.5% Equip Load.', loc: 'Peti besi di Dragon Shrine (puncak tangga sebelum Ancient Dragon).' },
+      { type: 'Ring', name: 'Chloranthy Ring (+1/+2)', effect: 'Regenerasi Stamina lebih cepat (+12.5% s/d +25%).', loc: 'Pharros Lockstone di Forest of Fallen Giants / Shaded Woods.' },
+      { type: 'Ring', name: 'Flynn\'s Ring', effect: 'Hingga +50 Physical Damage kalau max Equip Load ≤ 60.', loc: 'DLC 1 (Shulva, Sanctum City) — wajib buat build ringan!' },
+      { type: 'Ring', name: 'Silvercat Ring', effect: 'Mengurangi fall damage secara drastis (aman masuk lubang Majula).', loc: 'Beli di Sweet Shalquoir (kucing di Majula) 13.400 souls.' },
+      { type: 'Ring', name: 'Clear Bluestone Ring (+1/+2)', effect: 'Mempercepat Cast Speed spell (+20% / +35% / +55%).', loc: 'Carhillion / Peti di hutan berkabut Shaded Woods (+1).' },
+      { type: 'Ring', name: 'Southern Ritual Band (+1/+2)', effect: 'Menambah +1 / +2 / +3 Slot Attunement (ATN).', loc: 'Belfry Luna / Brightstone Cove Tseldora.' },
+      { type: 'Ring', name: 'Northern Ritual Band', effect: 'Menambah Cast Count spell tapi mengurangi max HP.', loc: 'The Gutter / Aldia\'s Keep.' }
+    ];
+
+    // =========================================================================
+    // DATA: SPELLS, SCROLLS & BUFFS
+    // =========================================================================
+    const SPELLS = [
+      // 5 Weapon Buffs + Sub-buffs
+      { name: 'Dark Weapon', type: 'Hex', isBuff: true, req: '16 INT / 14 FTH', slotCast: '1 / 4 cast', effect: '<strong>+50 Dark dmg & +30%</strong> total Dark dmg senjata. Durasi max <strong>99 dtk</strong> (di 24 INT).', loc: 'Felkin the Outcast (Huntsman\'s Copse).' },
+      { name: 'Crystal Magic Weapon', type: 'Sorcery', isBuff: true, req: '28 INT', slotCast: '1 / 3 cast', effect: '<strong>+50 Magic dmg & +30%</strong> total Magic dmg senjata. Durasi max <strong>99 dtk</strong> (di 42 INT).', loc: 'Peti besi di Dragon Aerie.' },
+      { name: 'Great Magic Weapon', type: 'Sorcery', isBuff: true, req: '18 INT', slotCast: '1 / 3 cast', effect: '<strong>+50 Magic dmg & +20%</strong> total Magic dmg senjata.', loc: 'Peti di Black Gulch.' },
+      { name: 'Magic Weapon', type: 'Sorcery', isBuff: true, req: '10 INT', slotCast: '1 / 8 cast', effect: '<strong>+50 Magic dmg & +15%</strong> total Magic dmg senjata.', loc: 'Carhillion (No-Man\'s Wharf).' },
+      { name: 'Sunlight Blade', type: 'Miracle', isBuff: true, req: '36 FTH', slotCast: '1 / 1 cast', effect: '<strong>+50 Lightning dmg & +30%</strong> total Lightning dmg senjata. Durasi max <strong>99 dtk</strong> (di 54 FTH).', loc: 'Peti besi di Shrine of Amana (bonfire ke-3).' },
+      { name: 'Flame Weapon', type: 'Pyromancy', isBuff: true, req: '0 INT / 0 FTH', slotCast: '1 / 4 cast', effect: '<strong>+50 Fire dmg & +15%</strong> total Fire dmg senjata. Durasi <strong>99 dtk flat</strong>.', loc: 'Tukar Old Witch Soul (The Lost Sinner NG+/Ascetic) di Straid.' },
+      { name: 'Resonant Weapon', type: 'Hex', isBuff: true, req: '15 INT / 24 FTH', slotCast: '2 / 4 cast', effect: '<strong>+50 Dark dmg & +35%</strong> total Dark dmg (60 dtk). <em>Biaya: 2.000 souls per cast.</em>', loc: 'Felkin the Outcast (Huntsman\'s Copse).' },
+      // Core Offensive & Utility Spells
+      { name: 'Soul Arrow', type: 'Sorcery', isBuff: false, req: '10 INT', slotCast: '1 / 30 cast', effect: 'Proyektil sihir dasar, cast count sangat banyak.', loc: 'Starting Sorcerer / Melentia / Carhillion.' },
+      { name: 'Great Heavy Soul Arrow', type: 'Sorcery', isBuff: false, req: '16 INT', slotCast: '1 / 10 cast', effect: 'Damage Magic tinggi untuk mid-game.', loc: 'Carhillion (No-Man\'s Wharf) / Earthen Peak.' },
+      { name: 'Soul Spear', type: 'Sorcery', isBuff: false, req: '40 INT', slotCast: '1 / 2 cast', effect: 'Tembakan tombak sihir penetrasi, damage gede.', loc: 'Gubuk terkunci Huntsman\'s Copse.' },
+      { name: 'Crystal Soul Spear', type: 'Sorcery', isBuff: false, req: '53 INT', slotCast: '2 / 2 cast', effect: 'Sorcery terkuat di DS2, tembus musuh.', loc: 'Tukar Old Paledrake Soul (Freja NG+/Ascetic) di Straid.' },
+      { name: 'Repair', type: 'Sorcery', isBuff: false, req: '15 INT', slotCast: '1 / 3 cast', effect: 'Memperbaiki durabilitas semua gear & senjata yang dipakai.', loc: 'Shaded Ruins (Shaded Woods).' },
+      { name: 'Dark Orb', type: 'Hex', isBuff: false, req: '12 INT / 10 FTH', slotCast: '1 / 20 cast', effect: 'Hex paling OP buat eksplorasi: cast banyak, poise damage tinggi!', loc: 'Felkin (Huntsman\'s Copse) & Straid.' },
+      { name: 'Dark Hail', type: 'Hex', isBuff: false, req: '19 INT / 12 FTH', slotCast: '1 / 4 cast', effect: 'Menembakkan banyak bola gelap jarak dekat (anti-boss gede).', loc: 'Magerold (Iron Keep) / Straid.' },
+      { name: 'Resonant Soul', type: 'Hex', isBuff: false, req: '10 INT / 18 FTH', slotCast: '1 / 20 cast', effect: 'Proyektil Dark cepat & sakit (makan 100 souls per cast).', loc: 'Felkin the Outcast.' },
+      { name: 'Lightning Spear', type: 'Miracle', isBuff: false, req: '22 FTH', slotCast: '1 / 3 cast', effect: 'Lemparan petir, efektif buat musuh di air & boss armor.', loc: 'Licia of Lindelt (Heide\'s Tower / Majula).' },
+      { name: 'Great Heal', type: 'Miracle', isBuff: false, req: '28 FTH', slotCast: '1 / 3 cast', effect: 'Heal HP dalam jumlah sangat besar.', loc: 'Cromwell (Tseldora) / peti The Gutter.' },
+      { name: 'Warmth', type: 'Pyromancy', isBuff: false, req: '0 INT / 0 FTH', slotCast: '1 / 4 cast', effect: 'Munculin bola api penyembuh HP bertahap (gratis tanpa FTH!).', loc: 'Grave of Saints / Agdayne (Undead Crypt).' }
+    ];
+
+    // =========================================================================
+    // DATA: ELEMENTS & STATS
+    // =========================================================================
+    const ELEMENTS = [
+      { name: 'Magic (INT)', color: 'border-sky-500/40 from-sky-950/40 to-slate-950 text-sky-300', desc: 'Cocok buat musuh armor berat & base game. Di 3 DLC banyak musuh punya resistensi Magic tinggi.' },
+      { name: 'Lightning (FTH)', color: 'border-yellow-500/40 from-yellow-950/40 to-slate-950 text-yellow-300', desc: 'Elemen paling konsisten di base game! Hampir semua boss ksatria & naga lemah terhadap Lightning.' },
+      { name: 'Fire (INT + FTH)', color: 'border-orange-500/40 from-orange-950/40 to-slate-950 text-orange-300', desc: 'Fleksibel karena Pyromancy gak butuh stat. Bagus buat lawan monster daging/laba-laba, lemah di Iron Keep.' },
+      { name: 'Dark (Lowest INT/FTH)', color: 'border-purple-500/40 from-purple-950/40 to-slate-950 text-purple-300', desc: 'Damage paling brutal di base game lewat Hex (Dark Orb & Dark Weapon). Wajib naikin INT & FTH seimbang.' },
+      { name: 'Poison (Status)', color: 'border-emerald-500/40 from-emerald-950/40 to-slate-950 text-emerald-300', desc: 'Menguras HP musuh secara cepat dalam 20 detik (~1000 dmg). Sangat mematikan untuk beberapa boss!' },
+      { name: 'Bleed (Status)', color: 'border-rose-500/40 from-rose-950/40 to-slate-950 text-rose-300', desc: 'Burst damage flat 200 saat bar penuh & mengurangi max stamina musuh sementara.' },
+      { name: 'Curse (Status)', color: 'border-violet-500/40 from-violet-950/40 to-slate-950 text-violet-300', desc: 'Mengurangi max HP lu 1 tahap seperti mati sekali (Hollowing).' },
+      { name: 'Petrify (Status)', color: 'border-stone-500/40 from-stone-900/60 to-slate-950 text-stone-300', desc: 'Instant death (mati seketika) dan memotong max HP cukup dalam.' }
+    ];
+
+    const STATS = [
+      { stat: 'VGR (Vigor)', func: 'Meningkatkan Max HP.', cap: '20 / 50', tips: 'Minimal 20 di awal biar gak one-shot pas kena hit boss.' },
+      { stat: 'END (Endurance)', func: 'Meningkatkan Max Stamina.', cap: '20', tips: 'Setelah 20 cuma nambah +1 stamina per level.' },
+      { stat: 'VIT (Vitality)', func: 'Meningkatkan Equip Load (beban armor/senjata).', cap: '29 / 49', tips: 'Jangan lebih dari 9-14 kalau lu mau pakai Flynn\'s Ring (+50 dmg).' },
+      { stat: 'ATN (Attunement)', func: 'Slot Spell, Cast Speed, & sedikit Agility.', cap: '20 / 30 / 40 / 50', tips: 'Wajib buat Sorcerer/Hexer; ikut nambah cast count di milestone tertentu.' },
+      { stat: 'STR / DEX', func: 'Syarat senjata & bonus damage fisik.', cap: '40 / 50', tips: 'Cukup sampai syarat senjata kalau main build infuse/buff.' },
+      { stat: 'ADP (Adaptability)', func: 'Meningkatkan Agility (i-frame roll & kecepatan Estus).', cap: 'Sampai 96–105 AGL', tips: 'Stat paling penting & sering dilupakan pemula di DS2!' },
+      { stat: 'INT (Intelligence)', func: 'Scaling Sorcery & Fire (bareng FTH).', cap: '40 / 50', tips: 'Dark Weapon maksimal durasi 99 detik tercapai di 24 INT.' },
+      { stat: 'FTH (Faith)', func: 'Scaling Miracle & Dark (bareng INT).', cap: '30 / 50', tips: 'Hex scaling mengambil stat TERENDAH antara INT & FTH (ideal 30/30).' }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'ds2_sotfs_ps3_encyclopedia_v2';
+    let appState = { tasks: {}, notes: {} };
+    let wtFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.tasks = parsed.tasks || {};
+          appState.notes = parsed.notes || {};
+        }
+      } catch (e) {
+        appState = { tasks: {}, notes: {} };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function countAllTasks() {
+      let total = 0, done = 0;
+      WALKTHROUGH_SECTIONS.forEach(sec => {
+        sec.steps.forEach(step => {
+          step.tasks.forEach((_, idx) => {
+            total++;
+            if (appState.tasks[`${step.id}-${idx}`]) done++;
+          });
+        });
+      });
+      return { total, done };
+    }
+
+    function updateProgressUI() {
+      const { total, done } = countAllTasks();
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-text').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // RENDER: WALKTHROUGH
+    // =========================================================================
+    function renderWalkthrough() {
+      const container = document.getElementById('walkthrough-container');
+      const query = (document.getElementById('wt-search').value || '').toLowerCase().trim();
+      container.innerHTML = '';
+
+      WALKTHROUGH_SECTIONS.forEach(section => {
+        const filteredSteps = section.steps.filter(step => {
+          const allDone = step.tasks.every((_, idx) => !!appState.tasks[`${step.id}-${idx}`]);
+          if (wtFilter === 'todo' && allDone) return false;
+          if (wtFilter === 'done' && !allDone) return false;
+          if (!query) return true;
+          const haystack = [
+            step.title, step.mission, step.next, step.ps3 || '',
+            ...step.tasks, ...step.items,
+            step.boss ? step.boss.name + ' ' + step.boss.tips : ''
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filteredSteps.length === 0) return;
+
+        const secEl = document.createElement('section');
+        secEl.id = section.id;
+        secEl.className = 'scroll-mt-36';
+        secEl.innerHTML = `
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <h2 class="font-souls text-xl font-bold text-slate-100 sm:text-2xl">${section.title}</h2>
+            <span class="rounded-full border px-3 py-1 text-xs font-semibold ${section.badgeClass}">${section.badge}</span>
+          </div>
+          <div class="grid gap-6 xl:grid-cols-2"></div>
+        `;
+
+        const grid = secEl.querySelector('div.grid');
+
+        filteredSteps.forEach(step => {
+          const doneCount = step.tasks.filter((_, idx) => !!appState.tasks[`${step.id}-${idx}`]).length;
+          const allDone = doneCount === step.tasks.length;
+          const card = document.createElement('article');
+          card.className = `step-card flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-br shadow-xl shadow-black/45 transition-all duration-300 ${step.colors.border} ${step.colors.bg} ${allDone ? 'completed' : ''}`;
+
+          const tasksHtml = step.tasks.map((t, idx) => {
+            const key = `${step.id}-${idx}`;
+            const checked = !!appState.tasks[key];
+            return `
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-lg bg-black/20 p-2 text-xs leading-relaxed text-slate-200 transition hover:bg-black/35">
+                <input type="checkbox" class="sub-check mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-amber-500" data-task-key="${key}" ${checked ? 'checked' : ''} />
+                <span>${t}</span>
+              </label>
+            `;
+          }).join('');
+
+          const itemsHtml = step.items.map(it =>
+            `<span class="rounded-md border border-white/10 bg-slate-950/70 px-2 py-0.5 text-[11px] text-slate-200">${it}</span>`
+          ).join('');
+
+          const bossHtml = step.boss ? `
+            <div class="mt-3 rounded-xl border border-rose-500/30 bg-rose-950/25 p-3 text-xs">
+              <div class="mb-1 flex flex-wrap items-center justify-between gap-1">
+                <span class="font-bold text-rose-300">Boss: ${step.boss.name}</span>
+                <span class="rounded bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">Lemah: ${step.boss.weakness}</span>
+              </div>
+              <p class="leading-relaxed text-slate-300">${step.boss.tips}</p>
+            </div>
+          ` : '';
+
+          const ps3Html = step.ps3 ? `
+            <div class="mt-3 rounded-xl border border-amber-500/35 bg-amber-950/35 p-3 text-xs leading-relaxed text-amber-100">
+              <span class="font-bold uppercase tracking-wider text-amber-300">Catatan PS3:</span> ${step.ps3}
+            </div>
+          ` : '';
+
+          const noteVal = appState.notes[step.id] || '';
+
+          card.innerHTML = `
+            <div class="relative overflow-hidden border-b border-white/10">
+              <img src="${step.banner}" alt="${step.title}" class="banner-img h-36 w-full object-cover sm:h-40" />
+              <span class="absolute left-3 top-3 rounded-lg px-2.5 py-1 text-xs font-bold tracking-wider backdrop-blur-sm ${step.colors.badge}">
+                STEP ${step.num}
+              </span>
+              <span class="absolute right-3 top-3 rounded-full border border-white/20 bg-slate-950/80 px-3 py-1 text-[11px] font-bold text-amber-200 backdrop-blur-sm">
+                ${doneCount} / ${step.tasks.length} Tugas
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-souls mb-2 text-lg font-bold text-white">${step.title}</h3>
+
+              <div class="mb-3 rounded-xl bg-black/25 p-3 text-xs sm:text-sm">
+                <span class="font-semibold" style="color: ${step.colors.accent}">Misi Utama:</span>
+                <span class="text-slate-200"> ${step.mission}</span>
+              </div>
+
+              <div class="mb-3">
+                <h4 class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Sub-Checklist Trigger & Jalan</h4>
+                <div class="space-y-1.5">${tasksHtml}</div>
+              </div>
+
+              <div class="mb-2">
+                <h4 class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Item & Loot Penting</h4>
+                <div class="flex flex-wrap gap-1.5">${itemsHtml}</div>
+              </div>
+
+              ${bossHtml}
+              ${ps3Html}
+
+              <div class="mt-3 rounded-xl border border-white/10 bg-slate-950/60 p-3 text-xs leading-relaxed text-slate-200">
+                <span class="font-bold uppercase tracking-wider text-slate-400">Arah Selanjutnya:</span> ${step.next}
+              </div>
+
+              <div class="mt-3">
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Catatan Pribadi (tersimpan otomatis)</label>
+                <textarea class="step-note w-full resize-y rounded-lg border border-slate-800 bg-slate-950/80 p-2 text-xs text-slate-200 placeholder-slate-600 focus:border-amber-500/60 focus:outline-none" rows="2" data-note-id="${step.id}" placeholder="Tulis catatan sendiri (misal: udah bunuh mimic, tinggal balik ambil item...)">${noteVal}</textarea>
+              </div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        container.appendChild(secEl);
+      });
+
+      if (!container.innerHTML.trim()) {
+        container.innerHTML = `<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center text-sm text-slate-400">Tidak ada area yang cocok dengan filter / pencarian saat ini.</div>`;
+      }
+
+      // Attach listeners
+      container.querySelectorAll('.sub-check').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          appState.tasks[e.target.dataset.taskKey] = e.target.checked;
+          saveState();
+          updateProgressUI();
+          renderWalkthrough();
+        });
+      });
+
+      container.querySelectorAll('.step-note').forEach(ta => {
+        ta.addEventListener('input', (e) => {
+          appState.notes[e.target.dataset.noteId] = e.target.value;
+          saveState();
+        });
+      });
+
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // RENDER: WEAPONS & INFUSION
+    // =========================================================================
+    function initInfusionCalculator() {
+      const sel = document.getElementById('inf-type');
+      sel.innerHTML = INFUSIONS.map(i => `<option value="${i.id}" ${i.id === 'dark' ? 'selected' : ''}>${i.name} — (${i.stone})</option>`).join('');
+
+      const grid = document.getElementById('infusion-grid');
+      grid.innerHTML = INFUSIONS.map(i => `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+          <div class="mb-1 flex items-center justify-between gap-2">
+            <h4 class="font-bold text-amber-200">${i.name}</h4>
+            <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">${i.stone}</span>
+          </div>
+          <p class="mb-2 text-xs text-slate-300">${i.scalingNote}</p>
+          <p class="text-[11px] text-emerald-300"><strong>Cocok buat:</strong> ${i.bestFor}</p>
+        </div>
+      `).join('');
+
+      const recalc = () => {
+        const base = Math.max(10, Number(document.getElementById('inf-base-dmg').value) || 200);
+        const typeId = document.getElementById('inf-type').value;
+        const buffId = document.getElementById('inf-buff').value;
+        const inf = INFUSIONS.find(x => x.id === typeId) || INFUSIONS[0];
+
+        const phys = Math.round(base * inf.physMul);
+        const elem = Math.round(base * inf.elemMul);
+
+        let buffFlat = 0, buffPct = 0, buffName = 'Tanpa Buff', matchElem = false;
+        if (buffId === 'dark') { buffFlat = 50; buffPct = 0.30; buffName = 'Dark Weapon'; matchElem = inf.id === 'dark'; }
+        if (buffId === 'cmw') { buffFlat = 50; buffPct = 0.30; buffName = 'Crystal Magic Weapon'; matchElem = inf.id === 'magic'; }
+        if (buffId === 'slb') { buffFlat = 50; buffPct = 0.30; buffName = 'Sunlight Blade'; matchElem = inf.id === 'lightning'; }
+        if (buffId === 'flame') { buffFlat = 50; buffPct = 0.15; buffName = 'Flame Weapon'; matchElem = inf.id === 'fire'; }
+        if (buffId === 'resonant') { buffFlat = 50; buffPct = 0.35; buffName = 'Resonant Weapon'; matchElem = inf.id === 'dark'; }
+
+        const bonusElem = buffId === 'none' ? 0 : Math.round(((matchElem ? elem : 0) + buffFlat) * (1 + buffPct));
+        const total = phys + (matchElem ? 0 : elem) + bonusElem;
+
+        document.getElementById('inf-result').innerHTML = `
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] text-slate-400">Physical Base</div>
+              <div class="font-souls mt-1 text-2xl font-bold text-slate-100">${phys}</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] text-slate-400">Elemen (${inf.elemName})</div>
+              <div class="font-souls mt-1 text-2xl font-bold text-sky-300">${elem}</div>
+            </div>
+            <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3">
+              <div class="text-[11px] text-amber-200">Estimasi Base + Buff</div>
+              <div class="font-souls mt-1 text-2xl font-bold text-amber-300">${total}</div>
+            </div>
+          </div>
+          <div class="rounded-lg bg-black/30 p-3 text-xs leading-relaxed text-slate-300">
+            <strong class="text-amber-200">Batu dibutuhkan:</strong> ${inf.stone} • <strong class="text-amber-200">Efek:</strong> ${inf.scalingNote}<br/>
+            ${buffId !== 'none' ? (matchElem
+              ? `<span class="text-emerald-300"><strong>Sinergi Sempurna!</strong> ${buffName} langsung melipatgandakan elemen senjata (+50 lalu dikali +${Math.round(buffPct*100)}%).</span>`
+              : `<span class="text-amber-300"><strong>Catatan:</strong> Elemen ${buffName} tidak sama dengan infusion (${inf.name}), jadi bonus persenan tidak maksimal.</span>`)
+              : `<span class="text-slate-400">Pilih Weapon Buff di sebelah kiri untuk melihat lonjakan damage sinergi!</span>`
+            }
+          </div>
+        `;
+      };
+
+      document.getElementById('inf-base-dmg').addEventListener('input', recalc);
+      document.getElementById('inf-type').addEventListener('change', recalc);
+      document.getElementById('inf-buff').addEventListener('change', recalc);
+      recalc();
+    }
+
+    function renderWeapons() {
+      const q = (document.getElementById('wpn-search').value || '').toLowerCase().trim();
+      const cat = document.getElementById('wpn-filter').value;
+      const tbody = document.getElementById('weapons-tbody');
+
+      const filtered = WEAPONS.filter(w => {
+        if (cat !== 'all' && w.cat !== cat) return false;
+        if (!q) return true;
+        return (w.name + ' ' + w.cat + ' ' + w.loc).toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(w => `
+        <tr class="transition hover:bg-slate-900/70">
+          <td class="px-4 py-3 font-semibold text-amber-200">${w.name}</td>
+          <td class="px-4 py-3 text-slate-300">${w.cat}</td>
+          <td class="px-4 py-3 text-slate-200">${w.dmg}</td>
+          <td class="px-4 py-3 font-mono text-sky-300">${w.scale}</td>
+          <td class="px-4 py-3 text-slate-300">${w.req}</td>
+          <td class="px-4 py-3 text-slate-300">${w.loc}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER: ARMOR, SHIELD & RINGS
+    // =========================================================================
+    function renderGear() {
+      const q = (document.getElementById('gear-search').value || '').toLowerCase().trim();
+      const f = document.getElementById('gear-filter').value;
+
+      const armors = ARMOR_SHIELDS.filter(a => {
+        if (f !== 'all' && a.type !== f) return false;
+        if (!q) return true;
+        return (a.name + ' ' + a.effect + ' ' + a.loc).toLowerCase().includes(q);
+      });
+
+      const rings = RINGS.filter(r => {
+        if (f !== 'all' && f !== 'Ring') return false;
+        if (!q) return true;
+        return (r.name + ' ' + r.effect + ' ' + r.loc).toLowerCase().includes(q);
+      });
+
+      document.getElementById('armor-section').classList.toggle('hidden', armors.length === 0);
+      document.getElementById('rings-section').classList.toggle('hidden', rings.length === 0);
+
+      document.getElementById('armor-grid').innerHTML = armors.map(a => `
+        <div class="rounded-xl border border-sky-500/30 bg-slate-950/80 p-4 shadow-md">
+          <div class="mb-1 flex items-center justify-between gap-2">
+            <h4 class="font-bold text-sky-200">${a.name}</h4>
+            <span class="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300">${a.type}</span>
+          </div>
+          <div class="mb-2 text-[11px] text-slate-400">Def: ${a.def} • Berat: ${a.weight}</div>
+          <p class="mb-2 text-xs text-slate-200">${a.effect}</p>
+          <p class="text-[11px] text-amber-200/90"><strong>Lokasi:</strong> ${a.loc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('rings-grid').innerHTML = rings.map(r => `
+        <div class="rounded-xl border border-amber-500/30 bg-slate-950/80 p-4 shadow-md">
+          <h4 class="mb-1 font-bold text-amber-200">${r.name}</h4>
+          <p class="mb-2 text-xs text-slate-200">${r.effect}</p>
+          <p class="text-[11px] text-slate-400"><strong class="text-slate-300">Lokasi:</strong> ${r.loc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER: SPELLS & BUFFS
+    // =========================================================================
+    function renderSpells() {
+      const q = (document.getElementById('spell-search').value || '').toLowerCase().trim();
+      const f = document.getElementById('spell-filter').value;
+      const tbody = document.getElementById('spells-tbody');
+
+      const filtered = SPELLS.filter(s => {
+        if (f === 'Buff' && !s.isBuff) return false;
+        if (f !== 'all' && f !== 'Buff' && s.type !== f) return false;
+        if (!q) return true;
+        return (s.name + ' ' + s.type + ' ' + s.effect + ' ' + s.loc).toLowerCase().includes(q);
+      });
+
+      const badgeColor = {
+        Sorcery: 'bg-sky-500/20 text-sky-300',
+        Hex: 'bg-purple-500/20 text-purple-300',
+        Miracle: 'bg-yellow-500/20 text-yellow-300',
+        Pyromancy: 'bg-orange-500/20 text-orange-300'
+      };
+
+      tbody.innerHTML = filtered.map(s => `
+        <tr class="transition hover:bg-slate-900/70">
+          <td class="px-4 py-3 font-semibold text-white">
+            ${s.name}
+            ${s.isBuff ? '<span class="ml-1.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">BUFF</span>' : ''}
+          </td>
+          <td class="px-4 py-3"><span class="rounded px-2 py-0.5 text-[10px] font-bold ${badgeColor[s.type]}">${s.type}</span></td>
+          <td class="px-4 py-3 text-slate-300">${s.req}</td>
+          <td class="px-4 py-3 text-slate-300">${s.slotCast}</td>
+          <td class="px-4 py-3 leading-relaxed text-slate-200">${s.effect}</td>
+          <td class="px-4 py-3 text-slate-300">${s.loc}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER: MECHANICS
+    // =========================================================================
+    function renderMechanics() {
+      document.getElementById('elements-grid').innerHTML = ELEMENTS.map(e => `
+        <div class="rounded-xl border bg-gradient-to-br p-4 ${e.color}">
+          <h3 class="font-souls mb-1 text-base font-bold">${e.name}</h3>
+          <p class="text-xs leading-relaxed text-slate-200">${e.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('stats-tbody').innerHTML = STATS.map(s => `
+        <tr class="transition hover:bg-slate-900/60">
+          <td class="px-4 py-3 font-bold text-sky-200">${s.stat}</td>
+          <td class="px-4 py-3 text-slate-200">${s.func}</td>
+          <td class="px-4 py-3 font-semibold text-amber-300">${s.cap}</td>
+          <td class="px-4 py-3 text-slate-300">${s.tips}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INIT & EVENT LISTENERS
+    // =========================================================================
+    function initTabs() {
+      const btns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initTabs();
+      renderWalkthrough();
+      initInfusionCalculator();
+      renderWeapons();
+      renderGear();
+      renderSpells();
+      renderMechanics();
+
+      // Walkthrough search & filter
+      document.getElementById('wt-search').addEventListener('input', renderWalkthrough);
+      const setWtFilter = (f) => {
+        wtFilter = f;
+        ['all', 'todo', 'done'].forEach(id => {
+          const btn = document.getElementById(`wt-filter-${id}`);
+          btn.className = id === f
+            ? 'rounded-lg border border-amber-500/50 bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-200'
+            : 'rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white';
+        });
+        renderWalkthrough();
+      };
+      document.getElementById('wt-filter-all').addEventListener('click', () => setWtFilter('all'));
+      document.getElementById('wt-filter-todo').addEventListener('click', () => setWtFilter('todo'));
+      document.getElementById('wt-filter-done').addEventListener('click', () => setWtFilter('done'));
+
+      // Database filters
+      document.getElementById('wpn-search').addEventListener('input', renderWeapons);
+      document.getElementById('wpn-filter').addEventListener('change', renderWeapons);
+      document.getElementById('gear-search').addEventListener('input', renderGear);
+      document.getElementById('gear-filter').addEventListener('change', renderGear);
+      document.getElementById('spell-search').addEventListener('input', renderSpells);
+      document.getElementById('spell-filter').addEventListener('change', renderSpells);
+
+      // Build modal
+      const buildModal = document.getElementById('build-modal');
+      document.getElementById('open-build-modal').addEventListener('click', () => {
+        buildModal.classList.remove('hidden');
+        buildModal.classList.add('flex');
+      });
+      document.getElementById('close-build-modal').addEventListener('click', () => {
+        buildModal.classList.add('hidden');
+        buildModal.classList.remove('flex');
+      });
+
+      // Reset modal
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancel-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-reset').addEventListener('click', () => {
+        appState = { tasks: {}, notes: {} };
+        saveState();
+        renderWalkthrough();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('Semua progres dan catatan berhasil direset!');
+      });
+
+      // Export JSON
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ds2_ps3_progress.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Progress di-export ke ds2_ps3_progress.json!');
+      });
+
+      // Import JSON
+      document.getElementById('import-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            appState.tasks = parsed.tasks || {};
+            appState.notes = parsed.notes || {};
+            saveState();
+            renderWalkthrough();
+            showToast('Progress berhasil di-import!');
+          } catch (err) {
+            showToast('File JSON tidak valid.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
