@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DS2: SotFS Wiki, Walkthrough & Live Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0b0c10;
+      --gold: #d4af37;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 6%, rgba(234, 88, 12, 0.07) 0%, transparent 40%),
+        linear-gradient(180deg, #0b0c10 0%, #07080c 100%);
+      background-attachment: fixed;
+    }
+    .font-souls { font-family: 'Cinzel', serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1117; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(234, 88, 12, 0.16));
+      border-color: rgba(212, 175, 55, 0.78);
+      color: #fde68a;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+    .mob-nav-btn.active { color: #fde68a; }
+    .mob-nav-btn.active .mob-icon-wrap {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+    .platform-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(180, 83, 9, 0.3));
+      border-color: #d4af37;
+      color: #fef08a;
+    }
+    .sub-check:checked + span {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    .area-card.all-done {
+      border-color: rgba(212, 175, 55, 0.55) !important;
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.08);
+    }
+    .banner-svg-img { transition: transform 0.4s ease; }
+    .area-card:hover .banner-svg-img { transform: scale(1.025); }
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.85; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    .ember-logo { animation: emberPulse 3.6s ease-in-out infinite; }
+    .safe-pb { padding-bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200 safe-pb md:pb-12">
+
+  <!-- Sticky Compact Header -->
+  <header class="sticky top-0 z-50 border-b border-amber-500/20 bg-[#0b0c10]/94 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-3 py-2.5 sm:px-5">
+      <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Brand + Mobile Drawer Trigger -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="ember-logo flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-600/30 via-orange-700/30 to-slate-950 shadow-lg">
+              <svg class="h-5 w-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L14.5 9L12 12L9.5 9L12 2Z" fill="currentColor" />
+                <path d="M5 19H19M7 19L12 12L17 19M12 12V22" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-souls text-sm font-bold tracking-wide text-amber-200 sm:text-lg">
+                DS2: SotFS <span id="header-title-suffix" class="text-slate-100">Wiki & Guide</span>
+              </h1>
+              <p class="text-[11px] text-slate-400">
+                <span id="header-subtitle-prefix">Interactive</span> • <span id="header-platform-label" class="font-semibold text-amber-300">PS3 / Xbox 360</span>
+              </p>
+            </div>
+          </div>
+
+          <button id="open-sidebar-btn" class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-200 active:scale-95 lg:hidden">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+            <span id="mob-areas-btn-label">Areas</span>
+          </button>
+        </div>
+
+        <!-- Platform Switcher + Language + Login/Sync -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="grid flex-1 grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/90 p-1 sm:flex sm:flex-none">
+            <button data-platform="ps3" class="platform-btn rounded-lg border border-transparent px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">
+              PS3 / X360 (Orig)
+            </button>
+            <button data-platform="pc" class="platform-btn rounded-lg border border-transparent px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:text-white">
+              PC / PS4 / XOne
+            </button>
+          </div>
+
+          <select id="lang-select" aria-label="Language" class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 focus:border-amber-500 focus:outline-none">
+            <option value="en">🌐 English</option>
+            <option value="id">🇮🇩 Indonesia</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+
+          <button id="auth-open-btn" type="button" class="flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-500/20">
+            <span id="sync-dot" class="h-2 w-2 rounded-full bg-slate-500"></span>
+            <span id="auth-btn-label">Login / Sync</span>
+          </button>
+        </div>
+
+        <!-- Progress & Data Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="min-w-[120px] flex-1 sm:w-36 sm:flex-none">
+            <div class="mb-0.5 flex justify-between text-[10px] font-semibold">
+              <span id="lbl-progress" class="text-slate-400">Progress</span>
+              <span id="overall-progress-text" class="text-amber-300">0%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="overall-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-300 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <button id="resume-btn" class="rounded-xl border border-amber-500/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-amber-500/25 active:scale-95">
+            Resume
+          </button>
+          <button id="export-btn" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300" title="Export JSON">Export</button>
+          <label class="cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-sky-500/50 hover:text-sky-300" title="Import JSON">
+            <span id="lbl-import">Import</span>
+            <input id="import-input" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="reset-btn" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-red-500/60 hover:text-red-300" title="Reset Progress">Reset</button>
+        </div>
+      </div>
+
+      <!-- Desktop Top Tabs -->
+      <nav class="mt-2.5 hidden gap-1.5 md:flex">
+        <button data-tab="walkthrough" id="tab-lbl-walkthrough" class="tab-btn active rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          1. Walkthrough (21 Areas)
+        </button>
+        <button data-tab="weapons" id="tab-lbl-weapons" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          2. Weapons & Infusion
+        </button>
+        <button data-tab="gear" id="tab-lbl-gear" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          3. Armor, Shields & Rings
+        </button>
+        <button data-tab="spells" id="tab-lbl-spells" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          4. Spells, Hexes & Buffs
+        </button>
+        <button data-tab="mechanics" id="tab-lbl-mechanics" class="tab-btn rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          5. Stats & Guide
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar (5 Tabs Only) -->
+  <nav class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-amber-500/20 bg-[#0b0c10]/96 px-1 py-1.5 backdrop-blur-md md:hidden" style="padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));">
+    <button data-tab="walkthrough" class="mob-nav-btn active flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400">
+      <span class="mob-icon-wrap flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="mob-lbl-walkthrough">Route</span>
+    </button>
+    <button data-tab="weapons" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400">
+      <span class="mob-icon-wrap flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="mob-lbl-weapons">Weapons</span>
+    </button>
+    <button data-tab="gear" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400">
+      <span class="mob-icon-wrap flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="mob-lbl-gear">Gear</span>
+    </button>
+    <button data-tab="spells" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400">
+      <span class="mob-icon-wrap flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="mob-lbl-spells">Spells</span>
+    </button>
+    <button data-tab="mechanics" class="mob-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-slate-400">
+      <span class="mob-icon-wrap flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="mob-lbl-mechanics">Guide</span>
+    </button>
+  </nav>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 z-[55] hidden bg-black/75 backdrop-blur-sm lg:hidden"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-[120] hidden -translate-x-1/2 rounded-xl border border-amber-500/50 bg-slate-950/95 px-4 py-2.5 text-xs font-semibold text-amber-200 shadow-2xl md:bottom-6 md:left-auto md:right-6 md:translate-x-0"></div>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-[1440px] px-3 py-4 sm:px-5">
+    <!-- TAB 1: WALKTHROUGH -->
+    <section id="tab-walkthrough" class="tab-panel">
+      <div class="flex flex-col gap-5 lg:flex-row">
+        <aside id="area-sidebar" class="fixed inset-y-0 left-0 z-[60] hidden w-72 shrink-0 flex-col overflow-hidden border-r border-slate-800 bg-[#0b0c10] lg:sticky lg:top-[126px] lg:z-10 lg:flex lg:h-[calc(100vh-146px)] lg:w-64 lg:rounded-2xl lg:border lg:bg-slate-950/80">
+          <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <span id="sidebar-title" class="font-souls text-sm font-bold text-amber-200">Jump to Area</span>
+            <button id="close-sidebar-btn" class="rounded-lg border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-300 lg:hidden">Close</button>
+          </div>
+          <div class="flex-1 overflow-y-auto p-2.5 space-y-1" id="sidebar-links"></div>
+        </aside>
+
+        <div class="min-w-0 flex-1 space-y-5">
+          <div id="platform-overview-box" class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-950/25 via-slate-900/90 to-slate-950 p-4 shadow-xl"></div>
+
+          <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <input id="wt-search" type="text" placeholder="Search area, key, boss, item (e.g. Greatsword, Dull Ember, Lucatiel)..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:max-w-lg" />
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button data-wt-filter="all" id="wt-flt-all" class="wt-filter-btn rounded-xl border border-amber-500/50 bg-amber-500/20 px-3.5 py-2 font-semibold text-amber-200">All</button>
+              <button data-wt-filter="todo" id="wt-flt-todo" class="wt-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 font-medium text-slate-300 hover:text-white">Remaining</button>
+              <button data-wt-filter="done" id="wt-flt-done" class="wt-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 font-medium text-slate-300 hover:text-white">Completed</button>
+            </div>
+          </div>
+
+          <div id="walkthrough-container" class="space-y-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEAPONS & INFUSION -->
+    <section id="tab-weapons" class="tab-panel hidden space-y-6">
+      <div class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-950/25 via-slate-900/90 to-slate-950 p-4 sm:p-5 shadow-xl">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="wpn-calc-title" class="font-souls text-xl font-bold text-amber-200">Weapon Infusion & Buff Calculator</h2>
+            <p id="wpn-calc-sub" class="text-xs text-slate-400">Estimate base Attack Rating after infusing at Steady Hand McDuff + Weapon Buff.</p>
+          </div>
+          <span id="calc-dull-ember-badge" class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[11px] font-semibold text-amber-200"></span>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div>
+              <label id="lbl-base-dmg" class="mb-1 block text-xs font-semibold text-slate-300">Base Physical Damage (Normal)</label>
+              <input id="inf-base-dmg" type="number" value="230" min="40" max="700" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label id="lbl-inf-type" class="mb-1 block text-xs font-semibold text-slate-300">Infusion Type</label>
+              <select id="inf-type" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+            </div>
+            <div>
+              <label id="lbl-inf-buff" class="mb-1 block text-xs font-semibold text-slate-300">Weapon Buff (Element Synergy)</label>
+              <select id="inf-buff" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">
+                <option value="none">No Buff</option>
+                <option value="dark">Dark Weapon (+50 Dark, +30%)</option>
+                <option value="cmw">Crystal Magic Weapon (+50 Magic, +30%)</option>
+                <option value="slb">Sunlight Blade (+50 Lightning, +30%)</option>
+                <option value="flame">Flame Weapon (+50 Fire, +15%)</option>
+                <option value="resonant">Resonant Weapon (+50 Dark, +35%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 lg:col-span-2" id="inf-result"></div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="wpn-db-title" class="font-souls text-xl font-bold text-white">Popular DS2 Weapons Database</h2>
+            <p id="wpn-db-sub" class="text-xs text-slate-400">Filter by category or search weapon name / location.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="wpn-search" type="text" placeholder="Search weapon / location..." class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:w-48" />
+            <select id="wpn-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+              <option value="all">All Categories</option>
+              <option value="Straight Sword">Straight Sword</option>
+              <option value="Thrusting Sword">Thrusting Sword</option>
+              <option value="Hammer">Hammer</option>
+              <option value="Greatsword">Greatsword / UGS</option>
+              <option value="Katana">Katana</option>
+              <option value="Twinblade">Twinblade</option>
+              <option value="Staff / Chime">Staff / Chime</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85 shadow-xl">
+          <table class="w-full min-w-[820px] text-left text-xs">
+            <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase tracking-wider text-amber-300">
+              <tr>
+                <th id="th-wpn-name" class="px-4 py-3">Weapon</th>
+                <th id="th-wpn-cat" class="px-4 py-3">Category</th>
+                <th id="th-wpn-dmg" class="px-4 py-3">Base / Max Dmg</th>
+                <th id="th-wpn-scale" class="px-4 py-3">Scaling (S/D/I/F)</th>
+                <th id="th-wpn-req" class="px-4 py-3">Stat Req</th>
+                <th id="th-wpn-loc" class="px-4 py-3">Location & Notes</th>
+              </tr>
+            </thead>
+            <tbody id="weapons-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="inf-ref-title" class="font-souls text-lg font-bold text-amber-200">Complete Infusion Type Reference</h3>
+        <div id="infusion-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARMOR, SHIELDS & RINGS -->
+    <section id="tab-gear" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col gap-2.5 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="gear-title" class="font-souls text-xl font-bold text-white">Essential Armor Sets, Shields & Rings</h2>
+          <p id="gear-sub" class="text-xs text-slate-400">Best gear for beginners through endgame + DLCs, including passive effects and locations.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="gear-search" type="text" placeholder="Search armor / shield / ring..." class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:w-48" />
+          <select id="gear-filter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+            <option value="all">All Types</option>
+            <option value="Armor">Armor Set</option>
+            <option value="Shield">Shield</option>
+            <option value="Ring">Ring</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="armor-sec" class="space-y-3">
+        <h3 id="armor-sec-title" class="font-souls text-lg font-bold text-sky-200">Armor Sets & Shields</h3>
+        <div id="armor-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <div id="rings-sec" class="space-y-3">
+        <h3 id="rings-sec-title" class="font-souls text-lg font-bold text-amber-200">Must-Have & Best Rings</h3>
+        <div id="rings-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPELLS & BUFFS -->
+    <section id="tab-spells" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="spells-title" class="font-souls text-xl font-bold text-white">Spells, Scrolls &amp; Weapon Buffs Database</h2>
+            <p id="spells-sub" class="text-xs text-slate-400">Complete <span id="spell-count-label" class="font-semibold text-amber-300"></span> DS2: SotFS spells (Base Game + 3 DLCs), stat req, ATN slots, cast count, effects & locations.</p>
+          </div>
+          <input id="spell-search" type="text" placeholder="Search spell / location / effect..." class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:w-64" />
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs" id="spell-filter-btns">
+          <button data-spell-filter="all" class="spell-filter-btn rounded-xl border border-amber-500/60 bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-200">All</button>
+          <button data-spell-filter="Sorcery" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Sorcery</button>
+          <button data-spell-filter="Miracle" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Miracle</button>
+          <button data-spell-filter="Hex" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Hex</button>
+          <button data-spell-filter="Pyromancy" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Pyromancy</button>
+          <button data-spell-filter="Buff" class="spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white">Weapon Buff</button>
+        </div>
+      </div>
+
+      <div id="spell-info-box" class="rounded-2xl border border-purple-500/35 bg-gradient-to-br from-purple-950/30 via-slate-900/90 to-slate-950 p-4 text-xs leading-relaxed text-slate-300">
+        <strong class="text-purple-200">Cast Count &amp; Buff Synergy:</strong> Cast count applies <em>per scroll copy</em> and <strong>stacks</strong> when attuned in multiple ATN slots. Buff percentage bonuses (+15% to +35%) multiply the <strong>total matching element damage</strong> on the weapon. Example: <strong>Dark-infused weapon + Dark Weapon</strong>!
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85 shadow-xl">
+        <table class="w-full min-w-[900px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase tracking-wider text-amber-300">
+            <tr>
+              <th id="th-sp-name" class="px-4 py-3">Spell</th>
+              <th id="th-sp-type" class="px-4 py-3">Type</th>
+              <th id="th-sp-req" class="px-4 py-3">Stat Req</th>
+              <th id="th-sp-sc" class="px-4 py-3">Slot / Cast</th>
+              <th id="th-sp-eff" class="px-4 py-3">Bonus Formula / Effect &amp; Duration</th>
+              <th id="th-sp-loc" class="px-4 py-3">Location</th>
+            </tr>
+          </thead>
+          <tbody id="spells-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: STATS, ELEMENTS & BEGINNER GUIDE -->
+    <section id="tab-mechanics" class="tab-panel hidden space-y-8">
+      <div class="space-y-3" id="mech-builds-sec">
+        <h2 id="mech-builds-title" class="font-souls text-xl font-bold text-amber-200">Recommended Starting Builds (Beginner Friendly)</h2>
+        <div class="grid gap-4 md:grid-cols-3" id="mech-builds-grid"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="mech-agl-title" class="font-souls text-xl font-bold text-sky-200">Agility (AGL), Roll I-Frames & Estus Speed</h2>
+          <span id="mech-agl-badge" class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">AGL scales from ADP & ATN</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-5" id="mech-agl-grid"></div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85">
+        <table class="w-full min-w-[680px] text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900 text-[11px] uppercase tracking-wider text-sky-300">
+            <tr>
+              <th id="th-st-stat" class="px-4 py-3">Stat</th>
+              <th id="th-st-func" class="px-4 py-3">Function</th>
+              <th id="th-st-cap" class="px-4 py-3">Soft Cap</th>
+              <th id="th-st-tip" class="px-4 py-3">Beginner Tip</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+
+      <div class="space-y-3">
+        <h2 id="mech-elem-title" class="font-souls text-xl font-bold text-amber-200">Elements & Status Effects</h2>
+        <div id="elements-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3 text-xs leading-relaxed" id="mech-core-grid"></div>
+    </section>
+
+    <footer class="mt-12 border-t border-slate-800/80 pt-5 text-center text-xs text-slate-500">
+      <p id="footer-text">DS2: SotFS Complete Interactive Walkthrough &amp; Wiki • Single-file HTML • Auto-save localStorage.</p>
+    </footer>
+  </div>
+
+  <!-- Floating Live Assistant FAB (Emo Robot Icon) -->
+  <button id="ai-fab" type="button" aria-label="Open Live Assistant" class="fixed bottom-[76px] right-4 z-[70] flex items-center gap-2 rounded-full border border-emerald-400/50 bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-3 text-xs font-bold text-white shadow-2xl shadow-emerald-950/80 transition hover:from-emerald-500 hover:to-teal-500 active:scale-95 md:bottom-6 md:right-6">
+    <!-- Emo Robot SVG -->
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="6" width="16" height="13" rx="4" fill="#0f172a" stroke="#6ee7b7" stroke-width="1.6"/>
+      <!-- Emo Hair Bangs -->
+      <path d="M4 10 C6 5, 13 4, 20 8 L18 11 L14 9 L11 12 L8 9 Z" fill="#020617" stroke="#34d399" stroke-width="0.9"/>
+      <!-- Glowing Emo Eyes (one partially covered) -->
+      <circle cx="9.2" cy="13.2" r="1.4" fill="#6ee7b7"/>
+      <circle cx="15.0" cy="13.2" r="1.1" fill="#34d399" opacity="0.85"/>
+      <!-- Slight Smirk -->
+      <path d="M9.5 16.5 Q12 17.2 14.5 16" stroke="#6ee7b7" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Antenna -->
+      <line x1="12" y1="6" x2="12" y2="3" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="2.6" r="1.2" fill="#a7f3d0"/>
+    </svg>
+    <span id="ai-fab-label" class="hidden sm:inline">Live Assistant</span>
+  </button>
+
+  <!-- Floating Live Assistant Chat Panel -->
+  <div id="ai-panel" class="fixed bottom-[136px] right-3 z-[75] hidden w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-emerald-500/40 bg-[#0d1117]/98 shadow-2xl shadow-black/90 backdrop-blur-md md:bottom-[84px] md:right-6">
+    <div class="flex items-center justify-between border-b border-slate-800 bg-gradient-to-r from-emerald-950/70 to-slate-900 px-4 py-3">
+      <div>
+        <h2 id="ai-panel-title" class="font-souls text-sm font-bold text-emerald-200">Live Assistant</h2>
+        <p class="text-[10px] text-slate-300">
+          <strong id="ai-platform-badge" class="text-amber-300">PS3 / X360</strong> • <strong id="ai-area-badge" class="text-sky-300">Things Betwixt</strong>
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="ai-clear-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-slate-300 hover:border-red-500/50 hover:text-red-300">Clear</button>
+        <button id="ai-close-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-slate-200 hover:bg-slate-800">Close</button>
+      </div>
+    </div>
+
+    <div id="ai-chips-bar" class="flex gap-1.5 overflow-x-auto border-b border-slate-800/80 bg-slate-950/70 px-3 py-2 no-scrollbar"></div>
+
+    <div id="ai-messages" class="max-h-[45vh] min-h-[220px] space-y-2.5 overflow-y-auto p-3.5 text-xs"></div>
+
+    <form id="ai-form" class="flex gap-2 border-t border-slate-800 bg-slate-900/90 p-2.5">
+      <input id="ai-input" type="text" required placeholder="Ask about routes, quests, items, bosses, builds..." class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+      <button id="ai-send-btn" type="submit" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-2 text-xs font-bold text-white transition hover:from-emerald-500 hover:to-teal-500 active:scale-95">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <!-- Login & Sync Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-emerald-500/40 bg-slate-900 p-6 shadow-2xl">
+      <h3 id="auth-modal-title" class="font-souls text-lg font-bold text-emerald-200">Account & Progress Sync</h3>
+      <p id="auth-modal-sub" class="mt-1.5 text-xs leading-relaxed text-slate-300">Sign in to save a synced backup profile locally across sessions (ready for cloud sync).</p>
+      <div id="auth-logged-out" class="mt-4 space-y-3">
+        <button id="firebase-google-login-btn" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 py-2.5 text-xs font-bold text-amber-100 transition hover:bg-amber-500/25">
+          <svg class="h-4 w-4" viewBox="0 0 24 24"><path fill="#fbbc05" d="M12 2.4c2.6 0 4.9 1 6.7 2.6l-2.8 2.8c-1-.9-2.4-1.5-3.9-1.5-3.3 0-6 2.2-7 5.2l-3-2.3C3.6 5.9 7.4 2.4 12 2.4z"/><path fill="#ea4335" d="M5 11.5c-.2.7-.4 1.5-.4 2.3s.2 1.6.4 2.3l-3 2.3C1.4 16.9 1 15.4 1 13.8s.4-3.1 1-4.6l3 2.3z"/><path fill="#34a853" d="M12 25.2c3.2 0 5.9-1.1 7.9-2.9l-3.8-2.9c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5l-3 2.3c2 4 6.1 6.5 9.8 6.5z" transform="translate(0 -1.4)"/><path fill="#4285f4" d="M23.5 14c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.8 2.9c2.2-2 3.6-5 3.6-8.8z"/></svg>
+          <span>Continue with Google (Firebase)</span>
+        </button>
+        <div id="firebase-auth-status" class="text-[11px] text-slate-400"></div>
+        <input id="auth-name-input" type="text" placeholder="Player name / email" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+        <button id="auth-login-submit" type="button" class="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-2.5 text-xs font-bold text-white hover:from-emerald-500 hover:to-teal-500">Sign In & Sync</button>
+      </div>
+      <div id="auth-logged-in" class="mt-4 hidden space-y-3">
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/25 p-3 text-xs text-emerald-100">
+          <div id="auth-user-display" class="font-bold"></div>
+          <div id="auth-last-sync" class="mt-0.5 text-[11px] text-emerald-300/80"></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="auth-sync-now" type="button" class="flex-1 rounded-xl border border-emerald-500/50 bg-emerald-500/20 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">Sync Now</button>
+          <button id="auth-logout-btn" type="button" class="rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/25">Sign Out</button>
+        </div>
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button id="auth-close-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <h3 id="reset-modal-title" class="font-souls text-lg font-bold text-amber-200">Reset All Progress?</h3>
+      <p id="reset-modal-sub" class="mt-2 text-xs leading-relaxed text-slate-300">All checked Main Missions, Optional Items, AI chat history, and personal notes will be cleared. Are you sure you want to start over?</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancel-reset" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700">Cancel</button>
+        <button id="confirm-reset" class="rounded-lg bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-500">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // HELPER: Iconic Area-Specific Inline SVG Landmark Banners
+    // =========================================================================
+    function getLandmarkArt(id, accent) {
+      const arts = {
+        'things-betwixt': `<ellipse cx="690" cy="142" rx="90" ry="18" fill="#000" fill-opacity="0.4"/><path d="M625 142 L625 96 L685 70 L745 96 L745 142 Z" fill="#1e293b" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/><rect x="673" y="106" width="24" height="36" fill="${accent}" fill-opacity="0.35"/><text x="685" y="164" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FIRE KEEPERS HUT</text>`,
+        'majula': `<circle cx="710" cy="68" r="32" fill="${accent}" fill-opacity="0.35"/><circle cx="710" cy="68" r="19" fill="#fef08a" fill-opacity="0.55"/><path d="M560 155 Q620 118 680 128 L770 110 L820 118 L820 190 L560 190 Z" fill="#1c1917"/><ellipse cx="655" cy="134" rx="22" ry="7" fill="#000" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.5"/><text x="655" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">CLIFF, WELL &amp; TREE</text>`,
+        'forest-of-fallen-giants': `<path d="M595 148 L595 78 L630 78 L630 96 L660 96 L660 66 L708 66 L708 100 L748 100 L748 148 Z" fill="#0f291e" stroke="${accent}" stroke-opacity="0.6" stroke-width="1.5"/><path d="M755 148 C760 105 795 92 780 60" stroke="${accent}" stroke-width="4" fill="none" stroke-opacity="0.65"/><text x="688" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FORT &amp; GIANT TREE</text>`,
+        'heides-tower-of-flame': `<rect x="570" y="136" width="250" height="54" fill="#0a2e2c" fill-opacity="0.8"/><path d="M645 136 L655 62 L695 62 L705 136 Z" fill="#115e59" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="675,26 650,62 700,62" fill="#0f766e" stroke="${accent}" stroke-width="1.5"/><text x="680" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">SEA TOWER</text>`,
+        'no-mans-wharf': `<path d="M565 134 L795 134" stroke="${accent}" stroke-width="2" stroke-opacity="0.7"/><path d="M665 132 L765 132 L750 148 L680 148 Z" fill="#0c4a6e" stroke="${accent}" stroke-width="1.5"/><line x1="715" y1="132" x2="715" y2="62" stroke="${accent}" stroke-width="2"/><path d="M715 68 L758 98 L715 112 Z" fill="${accent}" fill-opacity="0.35"/><text x="682" y="168" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">PIER &amp; SHIP</text>`,
+        'the-lost-bastille': `<path d="M590 148 L590 68 L628 68 L628 148 M645 148 L645 48 L705 48 L705 148 M720 148 L720 82 L772 82 L772 148" fill="#0f2540" stroke="${accent}" stroke-opacity="0.65" stroke-width="1.5"/><text x="682" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">STONE PRISON</text>`,
+        'sinners-rise': `<rect x="645" y="46" width="76" height="102" fill="#1e1b4b" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.5"/><circle cx="628" cy="108" r="10" fill="#fb923c" fill-opacity="0.75"/><circle cx="738" cy="108" r="10" fill="#fb923c" fill-opacity="0.75"/><text x="683" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">WATER ELEVATOR</text>`,
+        'huntsmans-copse': `<path d="M590 148 L608 72 L626 148 M635 148 L658 58 L680 148 M730 148 L752 68 L774 148" fill="#1a2e05" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/><path d="M625 118 Q685 102 745 118" fill="none" stroke="${accent}" stroke-width="2.5"/><text x="684" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FOREST &amp; BRIDGE</text>`,
+        'harvest-valley-earthen-peak': `<path d="M645 148 L655 56 L715 56 L725 148 Z" fill="#422006" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.5"/><g transform="translate(685,84)"><circle r="7" fill="#fb923c"/><line x1="-38" y1="-38" x2="38" y2="38" stroke="${accent}" stroke-width="4"/><line x1="38" y1="-38" x2="-38" y2="38" stroke="${accent}" stroke-width="4"/></g><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">WINDMILL (BURN!)</text>`,
+        'iron-keep': `<rect x="565" y="140" width="245" height="50" fill="#ea580c" fill-opacity="0.65"/><path d="M615 140 L625 82 L670 82 L670 60 L710 60 L710 82 L755 82 L765 140 Z" fill="#2c0b04" stroke="${accent}" stroke-width="1.5"/><text x="688" y="166" fill="#fef08a" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">LAVA CASTLE</text>`,
+        'gutter-black-gulch': `<path d="M590 48 L780 48 L780 148 L590 148 Z" fill="#052e16" fill-opacity="0.4" stroke="${accent}" stroke-opacity="0.35"/><path d="M605 78 L715 78 M640 108 L765 108 M610 136 L735 136" stroke="${accent}" stroke-width="3" stroke-opacity="0.7"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">POISON SCAFFOLDS</text>`,
+        'shaded-woods-tseldora': `<path d="M580 148 L625 82 L670 148 M665 148 L715 62 L770 148" fill="#292524" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">MISTY WOODS</text>`,
+        'drangleic-castle': `<path d="M635 148 L635 84 L685 40 L735 84 L735 148 Z" fill="#1e1038" stroke="${accent}" stroke-width="1.5"/><circle cx="623" cy="92" r="7" fill="${accent}" fill-opacity="0.8"/><circle cx="747" cy="92" r="7" fill="${accent}" fill-opacity="0.8"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">TWIN STATUES GATE</text>`,
+        'shrine-of-amana': `<path d="M570 132 Q685 124 800 132 L800 190 L570 190 Z" fill="#1d4ed8" fill-opacity="0.35"/><circle cx="690" cy="68" r="14" fill="#93c5fd" fill-opacity="0.45"/><text x="688" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">GLOWING WATER</text>`,
+        'undead-crypt': `<rect x="625" y="54" width="120" height="94" fill="#180933" stroke="${accent}" stroke-opacity="0.6" stroke-width="1.5"/><path d="M650 148 L650 96 Q685 68 720 96 L720 148" fill="#06030d" stroke="${accent}" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">VENDRICK TOMB</text>`,
+        'aldias-keep-dragon-shrine': `<path d="M600 148 L645 96 L685 112 L725 56 L770 148 Z" fill="#450a0a" stroke="${accent}" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">DRAGON PEAK</text>`,
+        'memory-of-jeigh': `<path d="M585 148 L625 90 L745 90 L785 148 Z" fill="#451a03" fill-opacity="0.7" stroke="${accent}" stroke-width="1.5"/><circle cx="685" cy="70" r="24" fill="#f97316" fill-opacity="0.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">BATTLEFIELD</text>`,
+        'throne-of-want': `<path d="M645 148 L655 58 L715 58 L725 148 Z" fill="#2e0410" stroke="${accent}" stroke-width="1.5"/><rect x="672" y="96" width="26" height="52" fill="#fb7185" fill-opacity="0.28" stroke="${accent}"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">FINAL THRONE</text>`,
+        'dlc-sunken-king': `<polygon points="685,46 610,148 760,148" fill="#064e3b" stroke="${accent}" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">SHULVA (DLC 1)</text>`,
+        'dlc-old-iron-king': `<rect x="640" y="42" width="90" height="106" fill="#431407" stroke="${accent}" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">BRUME TOWER (DLC 2)</text>`,
+        'dlc-ivory-king': `<path d="M600 148 L635 84 L685 42 L735 84 L770 148 Z" fill="#083344" stroke="${accent}" stroke-width="1.5"/><text x="685" y="166" fill="${accent}" font-size="10" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">ELEUM LOYCE (DLC 3)</text>`
+      };
+      return arts[id] || '';
+    }
+
+    function makeBanner(id, title, subtitle, c1, c2, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="186" viewBox="0 0 840 186"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="840" height="186" fill="url(#bg)"/>${getLandmarkArt(id, accent)}<text x="28" y="80" fill="${accent}" font-family="Georgia, serif" font-size="12" letter-spacing="3" font-weight="bold">${subtitle.toUpperCase()}</text><text x="28" y="122" fill="#f8fafc" font-family="Georgia, serif" font-size="28" font-weight="bold">${title}</text><line x1="28" y1="138" x2="180" y2="138" stroke="${accent}" stroke-width="2" stroke-opacity="0.75"/></svg>`.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // FULL-APP MULTI-LANGUAGE DICTIONARY (6 Languages, Default: English)
+    // =========================================================================
+    const LANG_NAMES = { en: 'English', id: 'Bahasa Indonesia', zh: '中文', ja: '日本語', es: 'Español', fr: 'Français' };
+
+    const UI_I18N = {
+      en: {
+        titleSuffix: 'Wiki & Guide', subtitlePrefix: 'Interactive', areasBtn: 'Areas', progress: 'Progress',
+        resume: 'Resume', import: 'Import', loginSync: 'Login / Sync', synced: 'Synced',
+        tabWalkthrough: '1. Walkthrough (21 Areas)', tabWeapons: '2. Weapons & Infusion', tabGear: '3. Armor, Shields & Rings',
+        tabSpells: '4. Spells, Hexes & Buffs', tabMechanics: '5. Stats & Guide',
+        mobWalkthrough: 'Route', mobWeapons: 'Weapons', mobGear: 'Gear', mobSpells: 'Spells', mobMechanics: 'Guide',
+        sidebarTitle: 'Jump to Area', close: 'Close',
+        wtSearch: 'Search area, key, boss, item (e.g. Greatsword, Dull Ember, Lucatiel)...',
+        wtAll: 'All', wtTodo: 'Remaining', wtDone: 'Completed', noAreaMatch: 'No matching areas found.',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: 'Original Placement + Auto DLC Keys', platPcTitle: 'Updated SotFS World Placement',
+        platPs3Desc: '<strong>Dull Ember</strong> is in <em>Iron Keep</em>. DLC keys are added to Inventory automatically.',
+        platPcDesc: '<strong>Dull Ember</strong> is in <em>The Lost Bastille</em>. DLC keys must be found in the world.',
+        resumeArea: 'Resume:', routeHeader: 'Route & Transition Requirements',
+        fromPrev: 'From Previous:', keyReq: 'Keys / Requirements:', nextTo: 'Next Area:',
+        mainMission: 'Main Mission (Step-by-Step)', optMission: 'Optional Treasures, Keys & Secrets',
+        npcLabel: 'NPCs & Quests:', bossLabel: 'Boss & Tips:', notePh: 'Personal notes for this area...',
+        wpnCalcTitle: 'Weapon Infusion & Buff Calculator', wpnCalcSub: 'Estimate base Attack Rating after infusing at Steady Hand McDuff + Weapon Buff.',
+        baseDmgLbl: 'Base Physical Damage (Normal)', infTypeLbl: 'Infusion Type', infBuffLbl: 'Weapon Buff (Element Synergy)',
+        noBuff: 'No Buff', physLabel: 'Physical', totalBuffLabel: 'Total + Buff', stoneLabel: 'Stone:', effectLabel: 'Effect:', bestFor: 'Best for:',
+        wpnDbTitle: 'Popular DS2 Weapons Database', wpnDbSub: 'Filter by category or search weapon name / location.',
+        wpnSearchPh: 'Search weapon / location...', allCat: 'All Categories',
+        thWpnName: 'Weapon', thWpnCat: 'Category', thWpnDmg: 'Base / Max Dmg', thWpnScale: 'Scaling (S/D/I/F)', thWpnReq: 'Stat Req', thWpnLoc: 'Location & Notes',
+        infRefTitle: 'Complete Infusion Type Reference',
+        gearTitle: 'Essential Armor Sets, Shields & Rings', gearSub: 'Best gear for beginners through endgame + DLCs, including passive effects and locations.',
+        gearSearchPh: 'Search armor / shield / ring...', allTypes: 'All Types',
+        armorSecTitle: 'Armor Sets & Shields', ringsSecTitle: 'Must-Have & Best Rings',
+        defLabel: 'Def:', weightLabel: 'Weight:', locLabel: 'Location:',
+        spellsTitle: 'Spells, Scrolls & Weapon Buffs Database', spellsSubPrefix: 'Complete', spellsSubSuffix: 'DS2: SotFS spells (Base Game + 3 DLCs), stat req, ATN slots, cast count, effects & locations.',
+        spellSearchPh: 'Search spell / location / effect...', buffBadge: 'Weapon Buff',
+        spellInfo: '<strong class="text-purple-200">Cast Count &amp; Buff Synergy:</strong> Cast count applies <em>per scroll copy</em> and <strong>stacks</strong> when attuned in multiple ATN slots. Buff percentage bonuses (+15% to +35%) multiply the <strong>total matching element damage</strong> on the weapon. Example: <strong>Dark-infused weapon + Dark Weapon</strong>!',
+        thSpName: 'Spell', thSpType: 'Type', thSpReq: 'Stat Req', thSpSc: 'Slot / Cast', thSpEff: 'Bonus Formula / Effect & Duration', thSpLoc: 'Location',
+        mechBuildsTitle: 'Recommended Starting Builds (Beginner Friendly)',
+        mechAglTitle: 'Agility (AGL), Roll I-Frames & Estus Speed', mechAglBadge: 'AGL scales from ADP & ATN',
+        thStStat: 'Stat', thStFunc: 'Function', thStCap: 'Soft Cap', thStTip: 'Beginner Tip',
+        mechElemTitle: 'Elements & Status Effects',
+        footerText: 'DS2: SotFS Complete Interactive Walkthrough & Wiki • Single-file HTML • Auto-save localStorage.',
+        aiFab: 'Live Assistant', aiTitle: 'Live Assistant', aiClear: 'Clear', aiClose: 'Close',
+        aiInputPh: 'Ask about routes, quests, items, bosses, builds...', aiSend: 'Send',
+        aiWelcome: 'Hello! Stuck on anything in <strong>Dark Souls 2: SotFS</strong>? Ask me about routes, NPC quests, item locations, bosses, or builds.',
+        authTitle: 'Account & Progress Sync', authSub: 'Sign in to save a synced backup profile locally across sessions (ready for cloud sync).',
+        authPh: 'Player name / email', authBtn: 'Sign In & Sync', authSyncNow: 'Sync Now', authLogout: 'Sign Out',
+        resetTitle: 'Reset All Progress?', resetSub: 'All checked Main Missions, Optional Items, AI chat history, and personal notes will be cleared. Start over?',
+        cancel: 'Cancel', confirmReset: 'Yes, Reset',
+        toastExport: 'Progress exported!', toastImport: 'Progress imported!', toastInvalidJson: 'Invalid JSON file.',
+        toastReset: 'All progress reset!', toastChatClear: 'Chat history cleared.', toastSynced: 'Progress synced!',
+        groups: { 'Part 1': 'Part 1: 4 Great Souls', 'Part 2': 'Part 2: Drangleic & Endgame', 'Part 3': 'Part 3: Final Boss', 'Part 4': 'Part 4: 3 DLCs' },
+        chips: [
+          { label: 'Lucatiel Quest', prompt: "How do I complete Lucatiel of Mirrah's questline so she moves to Majula and gives her armor/sword?" },
+          { label: 'Dull Ember', prompt: 'Where is the Dull Ember located on my active platform and how do I reach it?' },
+          { label: 'Majula → Heide', prompt: "How do I go from Majula to Heide's Tower of Flame and Huntsman's Copse?" },
+          { label: 'Dark Weapon', prompt: 'Explain Dark Weapon formula, cast count stacking, and best infusion combo.' }
+        ]
+      },
+      id: {
+        titleSuffix: 'Wiki & Panduan', subtitlePrefix: 'Interaktif', areasBtn: 'Area', progress: 'Progres',
+        resume: 'Lanjutkan', import: 'Import', loginSync: 'Login / Sync', synced: 'Tersinkron',
+        tabWalkthrough: '1. Walkthrough (21 Area)', tabWeapons: '2. Senjata & Infusion', tabGear: '3. Armor, Shield & Ring',
+        tabSpells: '4. Spell, Hex & Buff', tabMechanics: '5. Stat & Panduan',
+        mobWalkthrough: 'Rute', mobWeapons: 'Senjata', mobGear: 'Gear', mobSpells: 'Spell', mobMechanics: 'Guide',
+        sidebarTitle: 'Lompat ke Area', close: 'Tutup',
+        wtSearch: 'Cari area, kunci, bos, item (misal: Greatsword, Dull Ember, Lucatiel)...',
+        wtAll: 'Semua', wtTodo: 'Belum Kelar', wtDone: 'Selesai', noAreaMatch: 'Tidak ada area yang cocok.',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: 'Penempatan Original + Kunci DLC Otomatis', platPcTitle: 'Penempatan Baru SotFS (Updated World)',
+        platPs3Desc: '<strong>Dull Ember</strong> di <em>Iron Keep</em>. Kunci DLC otomatis masuk Inventory.',
+        platPcDesc: '<strong>Dull Ember</strong> di <em>The Lost Bastille</em>. Kunci DLC dicari di dunia.',
+        resumeArea: 'Lanjut:', routeHeader: 'Rute & Syarat Transisi',
+        fromPrev: 'Dari Sebelumnya:', keyReq: 'Kunci / Syarat:', nextTo: 'Lanjut Kemana:',
+        mainMission: 'Misi Utama (Langkah demi Langkah)', optMission: 'Treasure Opsional, Kunci & Rahasia',
+        npcLabel: 'NPC & Quest:', bossLabel: 'Boss & Tips:', notePh: 'Catatan pribadi area ini...',
+        wpnCalcTitle: 'Kalkulator Infusion & Buff Senjata', wpnCalcSub: 'Hitung estimasi Attack Rating dasar setelah di-infuse di Steady Hand McDuff + efek Weapon Buff.',
+        baseDmgLbl: 'Base Physical Damage Senjata (Normal)', infTypeLbl: 'Tipe Infusion', infBuffLbl: 'Weapon Buff (Sinergi Elemen)',
+        noBuff: 'Tanpa Buff', physLabel: 'Physical', totalBuffLabel: 'Total + Buff', stoneLabel: 'Batu:', effectLabel: 'Efek:', bestFor: 'Cocok:',
+        wpnDbTitle: 'Database Senjata Populer DS2', wpnDbSub: 'Filter kategori atau cari nama senjata/lokasi.',
+        wpnSearchPh: 'Cari senjata / lokasi...', allCat: 'Semua Kategori',
+        thWpnName: 'Senjata', thWpnCat: 'Kategori', thWpnDmg: 'Base / Max Dmg', thWpnScale: 'Scaling (S/D/I/F)', thWpnReq: 'Syarat Stat', thWpnLoc: 'Lokasi & Catatan',
+        infRefTitle: 'Referensi Lengkap Semua Tipe Infusion',
+        gearTitle: 'Armor Set, Shields & Rings Penting', gearSub: 'Gear terbaik untuk pemula hingga endgame + DLC, lengkap dengan efek pasif dan lokasi.',
+        gearSearchPh: 'Cari armor / shield / ring...', allTypes: 'Semua Tipe',
+        armorSecTitle: 'Armor Set & Shields', ringsSecTitle: 'Rings Wajib & Terbaik',
+        defLabel: 'Def:', weightLabel: 'Berat:', locLabel: 'Lokasi:',
+        spellsTitle: 'Database Spells, Scrolls & Weapon Buffs', spellsSubPrefix: 'Lengkap', spellsSubSuffix: 'spell DS2: SotFS (Base Game + 3 DLC), syarat stat, slot ATN, cast count, efek, dan lokasi.',
+        spellSearchPh: 'Cari spell / lokasi / efek...', buffBadge: 'Weapon Buff',
+        spellInfo: '<strong class="text-purple-200">Cara Kerja Cast Count &amp; Sinergi Buff DS2:</strong> Cast count adalah jumlah pakai <em>per 1 copy scroll</em> dan <strong>bisa di-stack</strong> jika lu pasang beberapa copy di slot ATN berbeda. Bonus persentase buff (+15% s/d +35%) dikalikan dari <strong>total damage elemen yang sama</strong> di senjata. Contoh: <strong>Dark-infused weapon + Dark Weapon</strong>!',
+        thSpName: 'Spell', thSpType: 'Tipe', thSpReq: 'Syarat Stat', thSpSc: 'Slot / Cast', thSpEff: 'Rumus Bonus / Efek & Durasi', thSpLoc: 'Lokasi',
+        mechBuildsTitle: 'Rekomendasi Starting Builds (Pemula Friendly)',
+        mechAglTitle: 'Tabel Agility (AGL), I-Frames Roll & Minum Estus', mechAglBadge: 'AGL naik dari ADP & ATN',
+        thStStat: 'Stat', thStFunc: 'Fungsi', thStCap: 'Soft Cap', thStTip: 'Tips Pemula',
+        mechElemTitle: 'Elemen & Status Effect',
+        footerText: 'DS2: SotFS Complete Interactive Walkthrough & Wiki • Single-file HTML • Auto-save localStorage.',
+        aiFab: 'Live Assistant', aiTitle: 'Live Assistant', aiClear: 'Hapus', aiClose: 'Tutup',
+        aiInputPh: 'Tanya rute, quest, item, boss, build...', aiSend: 'Kirim',
+        aiWelcome: 'Halo! Ada yang bingung soal <strong>Dark Souls 2: SotFS</strong>? Tanya aja di sini—mulai dari rute, quest NPC, lokasi item, boss, sampai build.',
+        authTitle: 'Akun & Sinkronisasi Progres', authSub: 'Masuk untuk menyimpan cadangan progres terpisah per pengguna (siap cloud sync).',
+        authPh: 'Nama pemain / email', authBtn: 'Masuk & Sync', authSyncNow: 'Sync Sekarang', authLogout: 'Keluar',
+        resetTitle: 'Reset Semua Progres?', resetSub: 'Semua centang Misi Utama, Item Opsional, riwayat chat AI, dan catatan pribadi akan dihapus. Yakin mau ulang dari nol?',
+        cancel: 'Batal', confirmReset: 'Ya, Reset',
+        toastExport: 'Progress di-export!', toastImport: 'Progress di-import!', toastInvalidJson: 'File JSON tidak valid.',
+        toastReset: 'Semua progres direset!', toastChatClear: 'Riwayat chat dibersihkan.', toastSynced: 'Progres disinkronkan!',
+        groups: { 'Part 1': 'Bagian 1: 4 Great Souls', 'Part 2': 'Bagian 2: Drangleic & Endgame', 'Part 3': 'Bagian 3: Final Boss', 'Part 4': 'Bagian 4: 3 DLC' },
+        chips: [
+          { label: 'Quest Lucatiel', prompt: 'Gimana cara quest Lucatiel of Mirrah biar pindah ke Majula & dapet armor/sword-nya?' },
+          { label: 'Lokasi Dull Ember', prompt: 'Dimana lokasi Dull Ember dan cara lompatnya di platform aktif ini?' },
+          { label: 'Rute Majula → Heide', prompt: "Cara buka jalan dari Majula ke Heide's Tower of Flame dan Huntsman's Copse?" },
+          { label: 'Dark Weapon', prompt: 'Jelaskan rumus Dark Weapon, cast count stack, dan kombo infusion terbaik.' }
+        ]
+      },
+      zh: {
+        titleSuffix: '百科与攻略', subtitlePrefix: '交互式', areasBtn: '区域', progress: '进度',
+        resume: '继续', import: '导入', loginSync: '登录 / 同步', synced: '已同步',
+        tabWalkthrough: '1. 全攻略 (21区域)', tabWeapons: '2. 武器与质变', tabGear: '3. 防具/盾牌/戒指',
+        tabSpells: '4. 法术与附魔', tabMechanics: '5. 属性与指南',
+        mobWalkthrough: '路线', mobWeapons: '武器', mobGear: '装备', mobSpells: '法术', mobMechanics: '指南',
+        sidebarTitle: '跳转区域', close: '关闭',
+        wtSearch: '搜索区域、钥匙、Boss、道具...', wtAll: '全部', wtTodo: '未完成', wtDone: '已完成', noAreaMatch: '未找到匹配的区域。',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: '原版配置 + DLC 钥匙自动获取', platPcTitle: '原罪学者新版世界配置',
+        platPs3Desc: '<strong>Dull Ember</strong> 位于 <em>Iron Keep</em>。DLC 钥匙自动加入背包。',
+        platPcDesc: '<strong>Dull Ember</strong> 位于 <em>The Lost Bastille</em>。DLC 钥匙需在世界中拾取。',
+        resumeArea: '继续：', routeHeader: '路线与转换条件',
+        fromPrev: '前置区域：', keyReq: '钥匙/条件：', nextTo: '下一区域：',
+        mainMission: '主线任务（分步）', optMission: '可选宝藏、钥匙与秘密',
+        npcLabel: 'NPC 与任务：', bossLabel: 'Boss 与技巧：', notePh: '此区域的个人笔记...',
+        wpnCalcTitle: '武器质变与附魔计算器', wpnCalcSub: '估算在麦道夫处质变后的基础面板 + 武器附魔效果。',
+        baseDmgLbl: '基础物理伤害（普通）', infTypeLbl: '质变类型', infBuffLbl: '武器附魔（属性协同）',
+        noBuff: '无附魔', physLabel: '物理', totalBuffLabel: '总计 + 附魔', stoneLabel: '质变石：', effectLabel: '效果：', bestFor: '适合：',
+        wpnDbTitle: '热门 DS2 武器数据库', wpnDbSub: '按类别筛选或搜索武器/位置。',
+        wpnSearchPh: '搜索武器/位置...', allCat: '所有类别',
+        thWpnName: '武器', thWpnCat: '类别', thWpnDmg: '基础/满级伤害', thWpnScale: '补正 (S/D/I/F)', thWpnReq: '属性要求', thWpnLoc: '位置与备注',
+        infRefTitle: '所有质变类型参考',
+        gearTitle: '必备防具、盾牌与戒指', gearSub: '从开荒到通关+DLC的最佳装备与位置。',
+        gearSearchPh: '搜索防具/盾牌/戒指...', allTypes: '所有类型',
+        armorSecTitle: '防具与盾牌', ringsSecTitle: '核心推荐戒指',
+        defLabel: '防御：', weightLabel: '重量：', locLabel: '位置：',
+        spellsTitle: '法术、卷轴与附魔数据库', spellsSubPrefix: '完整', spellsSubSuffix: '个 DS2: SotFS 法术（本体+3DLC）。',
+        spellSearchPh: '搜索法术/位置/效果...', buffBadge: '武器附魔',
+        spellInfo: '<strong class="text-purple-200">施法次数与附魔机制：</strong>施法次数按单张卷轴计算，装备多张可<strong>叠加</strong>。附魔百分比加成（+15%~+35%）基于武器上<strong>同属性总伤害</strong>。例如：<strong>暗质变武器 + 暗之武器</strong>！',
+        thSpName: '法术', thSpType: '类型', thSpReq: '属性要求', thSpSc: '槽位/次数', thSpEff: '效果与持续时间', thSpLoc: '位置',
+        mechBuildsTitle: '新手推荐开局流派', mechAglTitle: '敏捷度 (AGL) 与翻滚无敌帧', mechAglBadge: 'AGL 由 ADP 与 ATN 提升',
+        thStStat: '属性', thStFunc: '作用', thStCap: '软上限', thStTip: '新手建议',
+        mechElemTitle: '元素与异常状态',
+        footerText: 'DS2: SotFS 完整交互式攻略与百科 • 单文件 HTML • 自动保存。',
+        aiFab: 'AI 助手', aiTitle: 'AI 助手', aiClear: '清空', aiClose: '关闭',
+        aiInputPh: '询问路线、任务、道具、Boss 或流派...', aiSend: '发送',
+        aiWelcome: '你好！在 <strong>Dark Souls 2: SotFS</strong> 遇到问题了吗？随时问我路线、NPC任务、道具位置或配装。',
+        authTitle: '账号与进度同步', authSub: '登录以按用户保存备份进度。',
+        authPh: '玩家昵称 / 邮箱', authBtn: '登录并同步', authSyncNow: '立即同步', authLogout: '退出登录',
+        resetTitle: '重置所有进度？', resetSub: '所有勾选、笔记和聊天记录将被清空。确定重开？',
+        cancel: '取消', confirmReset: '确认重置',
+        toastExport: '进度已导出！', toastImport: '进度已导入！', toastInvalidJson: '无效的 JSON 文件。',
+        toastReset: '所有进度已重置！', toastChatClear: '聊天记录已清空。', toastSynced: '进度已同步！',
+        groups: { 'Part 1': '第一部分：四大古魂', 'Part 2': '第二部分：王城与终局', 'Part 3': '第三部分：最终 Boss', 'Part 4': '第四部分：3 个 DLC' },
+        chips: [
+          { label: '卢卡提耶任务', prompt: '如何完成卢卡提耶的支线任务并获得她的装备？' },
+          { label: '老旧余烬位置', prompt: '当前平台老旧余烬 (Dull Ember) 在哪里？' },
+          { label: '如蜜 → 海德', prompt: '如何从如蜜前往海德巨火塔和狩猎森林？' },
+          { label: '暗之武器', prompt: '解释暗之武器的伤害公式和质变搭配。' }
+        ]
+      },
+      ja: {
+        titleSuffix: '攻略Wiki', subtitlePrefix: 'インタラクティブ', areasBtn: 'エリア', progress: '進行度',
+        resume: '再開', import: '読込', loginSync: 'ログイン/同期', synced: '同期済',
+        tabWalkthrough: '1. 攻略 (21エリア)', tabWeapons: '2. 武器・変質', tabGear: '3. 防具・盾・指輪',
+        tabSpells: '4. スペル・エンチャ', tabMechanics: '5. ステータス・解説',
+        mobWalkthrough: 'ルート', mobWeapons: '武器', mobGear: '装備', mobSpells: '魔法', mobMechanics: 'ガイド',
+        sidebarTitle: 'エリア移動', close: '閉じる',
+        wtSearch: 'エリア・鍵・ボス・アイテムを検索...', wtAll: 'すべて', wtTodo: '未完了', wtDone: '完了', noAreaMatch: '一致するエリアがありません。',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: 'オリジナル配置 + DLC鍵自動入手', platPcTitle: 'ハイスペック版新配置',
+        platPs3Desc: '<strong>Dull Ember</strong> は <em>Iron Keep</em> にあります。DLCの鍵は自動で入手。',
+        platPcDesc: '<strong>Dull Ember</strong> は <em>The Lost Bastille</em> にあります。DLCの鍵は探索して入手。',
+        resumeArea: '再開:', routeHeader: 'ルートと進行条件',
+        fromPrev: '前のエリア:', keyReq: '鍵・条件:', nextTo: '次のエリア:',
+        mainMission: 'メイン任務', optMission: '任意の宝・鍵・秘密',
+        npcLabel: 'NPC・イベント:', bossLabel: 'ボス・攻略:', notePh: 'このエリアのメモ...',
+        wpnCalcTitle: '武器変質・エンチャント計算機', wpnCalcSub: 'マクダフでの変質後攻撃力とエンチャント効果を概算します。',
+        baseDmgLbl: '基本物理攻撃力 (通常)', infTypeLbl: '変質タイプ', infBuffLbl: '武器エンチャント',
+        noBuff: 'なし', physLabel: '物理', totalBuffLabel: '合計 + バフ', stoneLabel: '石:', effectLabel: '効果:', bestFor: '適性:',
+        wpnDbTitle: '人気武器データベース', wpnDbSub: 'カテゴリで絞り込み、または名前・場所を検索。',
+        wpnSearchPh: '武器・場所を検索...', allCat: '全カテゴリ',
+        thWpnName: '武器', thWpnCat: 'カテゴリ', thWpnDmg: '基本/最大', thWpnScale: '補正 (S/D/I/F)', thWpnReq: '必要能力', thWpnLoc: '入手場所・メモ',
+        infRefTitle: '全変質タイプ一覧',
+        gearTitle: 'おすすめ防具・盾・指輪', gearSub: '序盤から終盤・DLCまで役立つ装備。',
+        gearSearchPh: '防具・盾・指輪を検索...', allTypes: '全タイプ',
+        armorSecTitle: '防具・盾', ringsSecTitle: '必須・おすすめ指輪',
+        defLabel: '防御:', weightLabel: '重量:', locLabel: '場所:',
+        spellsTitle: 'スペル・エンチャントDB', spellsSubPrefix: '全', spellsSubSuffix: '種のDS2: SotFSスペル（本編+DLC3種）。',
+        spellSearchPh: 'スペル・場所・効果を検索...', buffBadge: 'エンチャ',
+        spellInfo: '<strong class="text-purple-200">使用回数とエンチャント:</strong> 同じスペルを複数スロットにセットすると使用回数が<strong>加算</strong>されます。属性バフ(+15%〜+35%)は武器の<strong>同属性合計ダメージ</strong>に乗算されます。',
+        thSpName: 'スペル', thSpType: '系統', thSpReq: '必要能力', thSpSc: '枠/回数', thSpEff: '効果・持続時間', thSpLoc: '場所',
+        mechBuildsTitle: '初心者向け初期ビルド', mechAglTitle: '敏捷 (AGL) と回避無敵時間', mechAglBadge: 'ADPとATNで上昇',
+        thStStat: 'ステ', thStFunc: '効果', thStCap: 'ソフトキャップ', thStTip: '初心者メモ',
+        mechElemTitle: '属性・状態異常',
+        footerText: 'DS2: SotFS インタラクティブ攻略Wiki • 単一HTML • 自動保存。',
+        aiFab: 'AIガイド', aiTitle: 'AIガイド', aiClear: '消去', aiClose: '閉じる',
+        aiInputPh: 'ルート、イベント、アイテム、ボスについて質問...', aiSend: '送信',
+        aiWelcome: 'こんにちは！<strong>Dark Souls 2: SotFS</strong> の攻略で困っていることがあれば気軽に質問してください。',
+        authTitle: 'アカウント・進行同期', authSub: 'ログインして進行状況をバックアップできます。',
+        authPh: 'プレイヤー名 / メール', authBtn: 'ログインして同期', authSyncNow: '今すぐ同期', authLogout: 'ログアウト',
+        resetTitle: '進行状況をリセット？', resetSub: 'すべてのチェック、メモ、チャット履歴が削除されます。よろしいですか？',
+        cancel: 'キャンセル', confirmReset: 'リセットする',
+        toastExport: 'エクスポート完了！', toastImport: 'インポート完了！', toastInvalidJson: '無効なJSONファイルです。',
+        toastReset: 'リセットしました。', toastChatClear: '履歴を消去しました。', toastSynced: '同期しました！',
+        groups: { 'Part 1': '第1部：4つの偉大なソウル', 'Part 2': '第2部：王城と終盤', 'Part 3': '第3部：ラスボス', 'Part 4': '第4部：3つのDLC' },
+        chips: [
+          { label: 'ルカティエル', prompt: 'ルカティエルのイベントを完了して装備をもらう方法は？' },
+          { label: '鈍い種火', prompt: '現在のプラットフォームでの鈍い種火の場所は？' },
+          { label: 'マデューラ→ハイデ', prompt: 'マデューラからハイデ大火塔と狩猟の森へ行く方法は？' },
+          { label: '闇の武器', prompt: '闇の武器の計算式とおすすめの変質を教えてください。' }
+        ]
+      },
+      es: {
+        titleSuffix: 'Wiki y Guía', subtitlePrefix: 'Interactivo', areasBtn: 'Zonas', progress: 'Progreso',
+        resume: 'Continuar', import: 'Importar', loginSync: 'Acceso / Sync', synced: 'Sincronizado',
+        tabWalkthrough: '1. Guía (21 Zonas)', tabWeapons: '2. Armas e Infusión', tabGear: '3. Armadura, Escudos y Anillos',
+        tabSpells: '4. Hechizos y Buffs', tabMechanics: '5. Stats y Guía',
+        mobWalkthrough: 'Ruta', mobWeapons: 'Armas', mobGear: 'Equipo', mobSpells: 'Hechizos', mobMechanics: 'Guía',
+        sidebarTitle: 'Ir a Zona', close: 'Cerrar',
+        wtSearch: 'Buscar zona, llave, jefe, objeto...', wtAll: 'Todo', wtTodo: 'Pendiente', wtDone: 'Completado', noAreaMatch: 'No hay zonas coincidentes.',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: 'Ubicación Original + Llaves DLC Automáticas', platPcTitle: 'Ubicación Actualizada SotFS',
+        platPs3Desc: '<strong>Dull Ember</strong> está en <em>Iron Keep</em>. Las llaves DLC se añaden automáticamente.',
+        platPcDesc: '<strong>Dull Ember</strong> está en <em>The Lost Bastille</em>. Las llaves DLC se encuentran en el mundo.',
+        resumeArea: 'Continuar:', routeHeader: 'Ruta y Requisitos de Transición',
+        fromPrev: 'Desde zona anterior:', keyReq: 'Llaves / Requisitos:', nextTo: 'Siguiente zona:',
+        mainMission: 'Misión Principal', optMission: 'Tesoros Opcionales y Secretos',
+        npcLabel: 'NPCs y Misiones:', bossLabel: 'Jefe y Consejos:', notePh: 'Notas personales para esta zona...',
+        wpnCalcTitle: 'Calculadora de Infusión y Buff', wpnCalcSub: 'Estima el daño base tras imbuir en McDuff + Buff.',
+        baseDmgLbl: 'Daño Físico Base (Normal)', infTypeLbl: 'Tipo de Infusión', infBuffLbl: 'Buff de Arma',
+        noBuff: 'Sin Buff', physLabel: 'Físico', totalBuffLabel: 'Total + Buff', stoneLabel: 'Piedra:', effectLabel: 'Efecto:', bestFor: 'Ideal para:',
+        wpnDbTitle: 'Base de Datos de Armas DS2', wpnDbSub: 'Filtra por categoría o busca nombre/ubicación.',
+        wpnSearchPh: 'Buscar arma / ubicación...', allCat: 'Todas las Categorías',
+        thWpnName: 'Arma', thWpnCat: 'Categoría', thWpnDmg: 'Daño Base/Máx', thWpnScale: 'Escalado (S/D/I/F)', thWpnReq: 'Req Stat', thWpnLoc: 'Ubicación y Notas',
+        infRefTitle: 'Referencia de Infusiones',
+        gearTitle: 'Armaduras, Escudos y Anillos Esenciales', gearSub: 'Mejor equipo desde el inicio hasta los DLCs.',
+        gearSearchPh: 'Buscar equipo...', allTypes: 'Todos los Tipos',
+        armorSecTitle: 'Armaduras y Escudos', ringsSecTitle: 'Anillos Imprescindibles',
+        defLabel: 'Def:', weightLabel: 'Peso:', locLabel: 'Ubicación:',
+        spellsTitle: 'Base de Datos de Hechizos y Buffs', spellsSubPrefix: 'Completo:', spellsSubSuffix: 'hechizos DS2: SotFS (Base + 3 DLCs).',
+        spellSearchPh: 'Buscar hechizo / ubicación...', buffBadge: 'Buff de Arma',
+        spellInfo: '<strong class="text-purple-200">Usos y Sinergia de Buffs:</strong> Los usos se <strong>acumulan</strong> si equipas varias copias. El bono (+15% a +35%) multiplica el <strong>daño elemental total</strong> del arma.',
+        thSpName: 'Hechizo', thSpType: 'Tipo', thSpReq: 'Req Stat', thSpSc: 'Ranura/Usos', thSpEff: 'Efecto y Duración', thSpLoc: 'Ubicación',
+        mechBuildsTitle: 'Builds Recomendadas (Principiantes)', mechAglTitle: 'Agilidad (AGL) y Fotogramas', mechAglBadge: 'AGL sube con ADP y ATN',
+        thStStat: 'Stat', thStFunc: 'Función', thStCap: 'Tope Suave', thStTip: 'Consejo',
+        mechElemTitle: 'Elementos y Estados',
+        footerText: 'DS2: SotFS Guía Interactiva • HTML único • Guardado automático.',
+        aiFab: 'Asistente IA', aiTitle: 'Asistente IA', aiClear: 'Borrar', aiClose: 'Cerrar',
+        aiInputPh: 'Pregunta sobre rutas, misiones, jefes, builds...', aiSend: 'Enviar',
+        aiWelcome: '¡Hola! ¿Necesitas ayuda en <strong>Dark Souls 2: SotFS</strong>? Pregúntame sobre rutas, NPCs, objetos o builds.',
+        authTitle: 'Cuenta y Sincronización', authSub: 'Inicia sesión para guardar un respaldo local por usuario.',
+        authPh: 'Nombre / correo', authBtn: 'Acceder y Sync', authSyncNow: 'Sincronizar', authLogout: 'Cerrar sesión',
+        resetTitle: '¿Reiniciar todo el progreso?', resetSub: 'Se borrarán todas las casillas, notas y el chat. ¿Seguro?',
+        cancel: 'Cancelar', confirmReset: 'Sí, reiniciar',
+        toastExport: '¡Progreso exportado!', toastImport: '¡Progreso importado!', toastInvalidJson: 'Archivo JSON inválido.',
+        toastReset: '¡Progreso reiniciado!', toastChatClear: 'Historial borrado.', toastSynced: '¡Progreso sincronizado!',
+        groups: { 'Part 1': 'Parte 1: 4 Grandes Almas', 'Part 2': 'Parte 2: Drangleic y Final', 'Part 3': 'Parte 3: Jefe Final', 'Part 4': 'Parte 4: 3 DLCs' },
+        chips: [
+          { label: 'Misión Lucatiel', prompt: '¿Cómo completo la misión de Lucatiel de Mirrah?' },
+          { label: 'Ascua Mortecina', prompt: '¿Dónde está el Dull Ember en mi plataforma?' },
+          { label: 'Majula → Heide', prompt: '¿Cómo llego de Majula a Torre de la Llama de Heide?' },
+          { label: 'Arma Oscura', prompt: 'Explica la fórmula de Dark Weapon y la mejor infusión.' }
+        ]
+      },
+      fr: {
+        titleSuffix: 'Wiki & Guide', subtitlePrefix: 'Interactif', areasBtn: 'Zones', progress: 'Progrès',
+        resume: 'Reprendre', import: 'Importer', loginSync: 'Connexion / Sync', synced: 'Synchronisé',
+        tabWalkthrough: '1. Guide (21 Zones)', tabWeapons: '2. Armes & Infusion', tabGear: '3. Armures, Boucliers & Anneaux',
+        tabSpells: '4. Sorts & Buffs', tabMechanics: '5. Stats & Guide',
+        mobWalkthrough: 'Route', mobWeapons: 'Armes', mobGear: 'Équip.', mobSpells: 'Sorts', mobMechanics: 'Guide',
+        sidebarTitle: 'Aller à la zone', close: 'Fermer',
+        wtSearch: 'Chercher zone, clé, boss, objet...', wtAll: 'Tout', wtTodo: 'Restant', wtDone: 'Terminé', noAreaMatch: 'Aucune zone trouvée.',
+        platPs3Tag: 'PS3 / Xbox 360', platPcTag: 'PC / PS4 / Xbox One',
+        platPs3Title: 'Placement Original + Clés DLC Auto', platPcTitle: 'Placement SotFS Mis à Jour',
+        platPs3Desc: '<strong>Dull Ember</strong> est dans <em>Iron Keep</em>. Les clés DLC sont ajoutées automatiquement.',
+        platPcDesc: '<strong>Dull Ember</strong> est dans <em>The Lost Bastille</em>. Les clés DLC doivent être trouvées.',
+        resumeArea: 'Reprendre :', routeHeader: 'Route & Conditions',
+        fromPrev: 'Depuis précédente :', keyReq: 'Clé / Condition :', nextTo: 'Zone suivante :',
+        mainMission: 'Quête Principale', optMission: 'Trésors, Clés & Secrets',
+        npcLabel: 'PNJ & Quêtes :', bossLabel: 'Boss & Conseils :', notePh: 'Notes personnelles...',
+        wpnCalcTitle: 'Calculateur d\'Infusion & Buff', wpnCalcSub: 'Estimez les dégâts après infusion chez McDuff + Buff.',
+        baseDmgLbl: 'Dégâts Physiques de Base', infTypeLbl: 'Type d\'Infusion', infBuffLbl: 'Buff d\'Arme',
+        noBuff: 'Sans Buff', physLabel: 'Physique', totalBuffLabel: 'Total + Buff', stoneLabel: 'Pierre :', effectLabel: 'Effet :', bestFor: 'Idéal :',
+        wpnDbTitle: 'Base de Données d\'Armes', wpnDbSub: 'Filtrez par catégorie ou recherchez un nom.',
+        wpnSearchPh: 'Rechercher arme...', allCat: 'Toutes Catégories',
+        thWpnName: 'Arme', thWpnCat: 'Catégorie', thWpnDmg: 'Dégâts Base/Max', thWpnScale: 'Scaling (S/D/I/F)', thWpnReq: 'Req Stat', thWpnLoc: 'Emplacement & Notes',
+        infRefTitle: 'Référence des Infusions',
+        gearTitle: 'Armures, Boucliers & Anneaux Essentiels', gearSub: 'Meilleur équipement du début aux DLCs.',
+        gearSearchPh: 'Rechercher équipement...', allTypes: 'Tous Types',
+        armorSecTitle: 'Armures & Boucliers', ringsSecTitle: 'Anneaux Indispensables',
+        defLabel: 'Déf :', weightLabel: 'Poids :', locLabel: 'Lieu :',
+        spellsTitle: 'Base de Données des Sorts & Buffs', spellsSubPrefix: 'Complet :', spellsSubSuffix: 'sorts DS2: SotFS (Base + 3 DLCs).',
+        spellSearchPh: 'Rechercher sort...', buffBadge: 'Buff d\'Arme',
+        spellInfo: '<strong class="text-purple-200">Utilisations & Synergie :</strong> Les utilisations se <strong>cumulent</strong> avec plusieurs copies. Le bonus (+15% à +35%) multiplie les <strong>dégâts élémentaires totaux</strong>.',
+        thSpName: 'Sort', thSpType: 'Type', thSpReq: 'Req Stat', thSpSc: 'Empl./Uses', thSpEff: 'Effet & Durée', thSpLoc: 'Lieu',
+        mechBuildsTitle: 'Builds de Départ Recommandés', mechAglTitle: 'Agilité (AGL) & I-Frames', mechAglBadge: 'AGL monte avec ADP et ATN',
+        thStStat: 'Stat', thStFunc: 'Fonction', thStCap: 'Soft Cap', thStTip: 'Conseil',
+        mechElemTitle: 'Éléments & États',
+        footerText: 'DS2: SotFS Guide Interactif • HTML unique • Sauvegarde auto.',
+        aiFab: 'Assistant IA', aiTitle: 'Assistant IA', aiClear: 'Effacer', aiClose: 'Fermer',
+        aiInputPh: 'Posez une question sur routes, quêtes, boss...', aiSend: 'Envoyer',
+        aiWelcome: 'Bonjour ! Bloqué dans <strong>Dark Souls 2: SotFS</strong> ? Demandez-moi des infos sur les routes, PNJ, objets ou builds.',
+        authTitle: 'Compte & Synchronisation', authSub: 'Connectez-vous pour sauvegarder un profil local.',
+        authPh: 'Nom / email', authBtn: 'Connexion & Sync', authSyncNow: 'Synchroniser', authLogout: 'Déconnexion',
+        resetTitle: 'Réinitialiser la progression ?', resetSub: 'Toutes les cases, notes et le chat seront effacés.',
+        cancel: 'Annuler', confirmReset: 'Oui, réinitialiser',
+        toastExport: 'Progrès exporté !', toastImport: 'Progrès importé !', toastInvalidJson: 'Fichier JSON invalide.',
+        toastReset: 'Progrès réinitialisé !', toastChatClear: 'Historique effacé.', toastSynced: 'Progrès synchronisé !',
+        groups: { 'Part 1': 'Partie 1 : 4 Grandes Âmes', 'Part 2': 'Partie 2 : Drangleic & Fin', 'Part 3': 'Partie 3 : Boss Final', 'Part 4': 'Partie 4 : 3 DLCs' },
+        chips: [
+          { label: 'Quête Lucatiel', prompt: 'Comment terminer la quête de Lucatiel de Mirrah ?' },
+          { label: 'Braise Terne', prompt: 'Où se trouve la Dull Ember sur ma plateforme ?' },
+          { label: 'Majula → Heide', prompt: 'Comment aller de Majula à la Tour des Flammes de Heide ?' },
+          { label: 'Arme Sombre', prompt: 'Explique la formule de Dark Weapon et la meilleure infusion.' }
+        ]
+      }
+    };
+
+    function t(key) {
+      return (UI_I18N[state.lang] && UI_I18N[state.lang][key]) || UI_I18N.en[key] || key;
+    }
+
+    // =========================================================================
+    // DATA: 21 AREAS (Complete English Default + Full Indonesian Translations)
+    // =========================================================================
+    const AREAS = [
+      { id: 'things-betwixt', num: '01', groupKey: 'Part 1', title: 'Things Betwixt', colors: { border: 'border-slate-500/50', bg: 'from-slate-900/90 to-slate-950', badge: 'bg-slate-500/20 text-slate-200', accent: '#cbd5e1' }, banner: makeBanner('things-betwixt', 'Things Betwixt', 'Tutorial Area', '#1e293b', '#090b10', '#cbd5e1'),
+        en: { routeFrom: 'Starting cave. Follow the torch-lit path straight into the wooden hut.', keyReq: 'No key required.', nextTo: 'Exit the back door of the Fire Keepers hut → follow the canyon cliff straight into <strong>Majula</strong>.', mainTasks: ['Walk forward across the stone bridge and light the 1st Bonfire (Fire Keepers\' Dwelling).', 'Enter the hut, speak to the 3 old Fire Keepers to create your character (pick Healing Wares gift for extra Lifegems).', 'Exit the back door and follow the sunlit tunnel straight to Majula.'], optionalTasks: ['Enter all 3 fog gates along the left path to learn combat basics and loot a Dagger.', 'Climb the ladder above the 2nd fog gate to find the crow nest — trade <em>Smooth &amp; Silky Stones</em> for upgrade materials.', 'Defeat the two Ogres near the coffin beach (far side) to loot the <strong>Stone Ring</strong> (great poise damage) and change gender in the coffin if desired.'], npc: 'Fire Keepers (Strowen, Griant, Morrel) &amp; Milibeth inside the hut.', boss: 'None. (Ogres are tough early mini-bosses — lure one at a time or come back later.)', diff: { ps3: 'No petrified statue blocking the coffin beach.', pc: 'A petrified Hollow blocks the coffin beach (requires a Fragrant Branch of Yore).' } },
+        id: { routeFrom: 'Gua awal permainan. Ikuti jalur obor lurus ke dalam gubuk kayu.', keyReq: 'Tidak butuh kunci.', nextTo: 'Keluar pintu belakang gubuk Fire Keepers → ikuti tebing ngarai lurus ke <strong>Majula</strong>.', mainTasks: ['Jalan maju melewati jembatan batu & nyalakan Bonfire pertama (Fire Keepers\' Dwelling).', 'Masuk gubuk, ngobrol dengan 3 nenek Fire Keepers untuk buat karakter (pilih gift Healing Wares untuk Lifegem ekstra).', 'Keluar pintu belakang & ikuti terowongan terang lurus ke Majula.'], optionalTasks: ['Masuki 3 fog wall di jalur kiri untuk tutorial bertarung & ambil Dagger.', 'Naik tangga di atas fog gate ke-2 menuju sarang burung — tukar <em>Smooth &amp; Silky Stone</em> untuk material upgrade.', 'Kalahkan dua Ogre di pantai peti mati untuk dapat <strong>Stone Ring</strong> (poise damage bagus) & peti mati pengubah gender.'], npc: 'Fire Keepers (Strowen, Griant, Morrel) &amp; Milibeth di dalam gubuk.', boss: 'Tidak ada. (Ogre cukup keras di awal — pancing satu-satu atau kembali nanti.)', diff: { ps3: 'Tidak ada patung batu penghalang di jalur peti mati.', pc: 'Ada patung batu penghalang (butuh Fragrant Branch of Yore).' } }
+      },
+      { id: 'majula', num: '02', groupKey: 'Part 1', title: 'Majula', colors: { border: 'border-amber-500/55', bg: 'from-amber-950/35 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#fbbf24' }, banner: makeBanner('majula', 'Majula', 'Main Hub', '#451a03', '#0b0c10', '#fbbf24'),
+        en: { routeFrom: 'Exit the sunlit tunnel from Things Betwixt.', keyReq: 'Optional: <em>Lenigrast\'s Key</em> (bought from Melentia) &amp; <em>House Key</em> (from Cale).', nextTo: '4 Main Branches: <strong>Forest of Fallen Giants</strong> (cliff path near hut), <strong>Heide\'s Tower of Flame</strong> (right stone tunnel), <strong>The Gutter</strong> (big pit), or <strong>Shaded Woods</strong> (left stone door).', mainTasks: ['Light the Majula bonfire (The Far Fire) right by the cliff edge.', 'Speak to the <strong>Emerald Herald</strong> (green cloak) repeatedly to receive your <strong>Estus Flask</strong> and unlock leveling up.', 'Talk to Blacksmith Lenigrast sitting by the locked hut (remember to buy his key later in Forest of Fallen Giants).'], optionalTasks: ['Hit the rock resting on the small well near the mansion to pull up a corpse with an <strong>Estus Flask Shard</strong>.', 'Drop onto the ledge near the sea cliff to loot the Morning Star and Binoculars.', 'Unlock the mansion with Cale\'s House Key for an Estus Flask Shard &amp; Soul Vessel (respec item).'], npc: 'Emerald Herald, Lenigrast, Maughlin the Armorer, Sweet Shalquoir (cat), Cale, Melentia &amp; Lucatiel (after meeting them).', boss: 'None.', diff: { ps3: 'Standard early item placement.', pc: 'Slightly adjusted item & enemy placement (3 pigs by the mansion are tougher).' } },
+        id: { routeFrom: 'Keluar terowongan terang dari Things Betwixt.', keyReq: 'Opsional: <em>Lenigrast\'s Key</em> (beli di Melentia) &amp; <em>House Key</em> (dari Cale).', nextTo: '4 Cabang Utama: <strong>Forest of Fallen Giants</strong> (tebing dekat gubuk), <strong>Heide\'s Tower</strong> (terowongan kanan), <strong>The Gutter</strong> (sumur besar), atau <strong>Shaded Woods</strong> (pintu batu kiri).', mainTasks: ['Nyalakan bonfire Majula (The Far Fire) di tepi tebing.', 'Ngobrol dengan <strong>Emerald Herald</strong> (jubah hijau) sampai dapat <strong>Estus Flask</strong> &amp; fitur level up.', 'Bicara dengan Blacksmith Lenigrast di depan gubuk terkunci (beli kuncinya nanti di Forest of Fallen Giants).'], optionalTasks: ['Pukul batu di sumur kecil dekat rumah besar untuk menarik mayat berisi <strong>Estus Flask Shard</strong>.', 'Turun ke tepian tebing dekat laut untuk ambil Morning Star &amp; Binoculars.', 'Buka rumah besar pakai House Key dari Cale untuk Estus Flask Shard &amp; Soul Vessel (reset stat).'], npc: 'Emerald Herald, Lenigrast, Maughlin, Sweet Shalquoir (kucing), Cale, Melentia &amp; Lucatiel (setelah ditemui).', boss: 'Tidak ada.', diff: { ps3: 'Penempatan item standar.', pc: 'Penempatan item sedikit berbeda.' } }
+      },
+      { id: 'forest-of-fallen-giants', num: '03', groupKey: 'Part 1', title: 'Forest of Fallen Giants', colors: { border: 'border-emerald-500/50', bg: 'from-emerald-950/35 to-slate-950', badge: 'bg-emerald-500/20 text-emerald-200', accent: '#34d399' }, banner: makeBanner('forest-of-fallen-giants', 'Forest of Fallen Giants', 'Fortress & Woods', '#064e3b', '#080e0b', '#34d399'),
+        en: { routeFrom: 'From Majula, take the cliff path leading down to the left of the wooden hut.', keyReq: '<strong>Soldier Key</strong> (dropped by The Last Giant) &amp; <em>Iron Key</em> (later from Iron Keep for the Salamander pit).', nextTo: 'After defeating The Pursuer, inspect the crow\'s nest on the far cliff edge to fly to <strong>The Lost Bastille</strong>.', mainTasks: ['Light <em>Cardinal Tower</em> bonfire &amp; buy <strong>Lenigrast\'s Key</strong> (1,000 souls) from Merchant Hag Melentia.', 'Take the elevator down, defeat <strong>The Last Giant</strong> to get the <strong>Soldier Key</strong>.', 'Use the Soldier Key upstairs to reach and defeat <strong>The Pursuer</strong> (you can shoot him with the arena ballistas!).', 'Examine the crow\'s nest behind The Pursuer\'s arena to fly to The Lost Bastille.'], optionalTasks: ['Loot the <strong>Fire Longsword</strong> inside the fiery cave under the scaffolding (watch out for the Salamander).', 'Drop into the crack right after The Pursuer\'s arena to grab the <strong>Drangleic Set &amp; Shield</strong> (100% physical block).', 'Speak to Cale the Cartographer inside the cave to get the <strong>House Key</strong> for Majula.', 'Unlock the door with the Soldier Key near Cardinal Tower for the Ring of Restoration &amp; Bastille shortcut.'], npc: 'Merchant Hag Melentia (moves to Majula after exhausting dialogue), Cale the Cartographer, Mild-Mannered Pate.', boss: 'The Last Giant &amp; The Pursuer.', diff: { ps3: 'Fewer Hollows near the Crestfallen Retreat bonfire.', pc: 'More Hollows, added Heide Knight replaced, and shortcut near Cardinal Tower.' } },
+        id: { routeFrom: 'Dari Majula, ambil tebing kiri turun dekat gubuk kayu.', keyReq: '<strong>Soldier Key</strong> (dari The Last Giant) &amp; <em>Iron Key</em> (nanti dari Iron Keep untuk gua Salamander).', nextTo: 'Setelah kalahkan The Pursuer, periksa sarang burung di ujung tebing untuk terbang ke <strong>The Lost Bastille</strong>.', mainTasks: ['Nyalakan bonfire <em>Cardinal Tower</em> &amp; beli <strong>Lenigrast\'s Key</strong> (1.000 souls) dari Melentia.', 'Naik lift ke bawah, kalahkan <strong>The Last Giant</strong> untuk dapat <strong>Soldier Key</strong>.', 'Gunakan Soldier Key di lantai atas untuk lawan &amp; kalahkan <strong>The Pursuer</strong> (bisa pakai ballista arena!).', 'Periksa sarang burung di belakang arena Pursuer untuk terbang ke The Lost Bastille.'], optionalTasks: ['Ambil <strong>Fire Longsword</strong> di gua api bawah perancah (hati-hati semburan Salamander).', 'Lompat ke lubang setelah arena Pursuer untuk ambil <strong>Drangleic Set &amp; Shield</strong> (100% phys block).', 'Ngobrol dengan Cale di gua untuk dapat <strong>House Key</strong> (buka rumah Majula).'], npc: 'Melentia (pindah ke Majula), Cale the Cartographer, Mild-Mannered Pate.', boss: 'The Last Giant &amp; The Pursuer.', diff: { ps3: 'Lebih sedikit Hollow di awal.', pc: 'Lebih banyak Hollow & shortcut tambahan.' } }
+      },
+      { id: 'heides-tower-of-flame', num: '04', groupKey: 'Part 1', title: "Heide's Tower of Flame", colors: { border: 'border-teal-500/50', bg: 'from-teal-950/35 to-slate-950', badge: 'bg-teal-500/20 text-teal-200', accent: '#2dd4bf' }, banner: makeBanner('heides-tower-of-flame', "Heide's Tower", 'Sea Ruins', '#134e4a', '#061111', '#5eead4'),
+        en: { routeFrom: 'From Majula, go through the right/north stone tunnel leading downhill.', keyReq: 'No key required.', nextTo: 'After Dragonrider, take the descending stone passage past the bonfire into <strong>No-Man\'s Wharf</strong>.', mainTasks: ['Pull the levers to expand the boss arena platform, then defeat <strong>Dragonrider</strong>.', 'Climb the stairs behind the boss room, light the bonfire, and exhaust dialogue with <strong>Licia of Lindelt</strong> (she moves to Majula).'], optionalTasks: ['Loot the <strong>Ring of Binding</strong> in the chest right in front of the Cathedral of Blue (limits hollow HP loss to 75% instead of 50%).', 'Defeat the optional boss <strong>Old Dragonslayer</strong> inside the Cathedral of Blue to unlock Blue Sentinels covenant.'], npc: 'Licia of Lindelt (moves to Majula rotunda to open Huntsman\'s Copse).', boss: 'Dragonrider (and optional Old Dragonslayer).', diff: { ps3: 'No red dragon guarding the bridge to Old Dragonslayer.', pc: 'A red dragon guards the Cathedral bridge & Heide Knights turn hostile after Dragonrider dies.' } },
+        id: { routeFrom: 'Dari Majula, masuk terowongan batu kanan/utara menurun.', keyReq: 'Tidak butuh kunci.', nextTo: 'Setelah Dragonrider, turun lorong batu samping bonfire menuju <strong>No-Man\'s Wharf</strong>.', mainTasks: ['Tarik tuas untuk memperluas arena boss, lalu kalahkan <strong>Dragonrider</strong>.', 'Naik tangga belakang arena, nyalakan bonfire &amp; ajak bicara <strong>Licia of Lindelt</strong> (pindah ke Majula).'], optionalTasks: ['Ambil <strong>Ring of Binding</strong> di peti depan Cathedral of Blue (batasi HP Hollow min 75%).', 'Kalahkan boss opsional <strong>Old Dragonslayer</strong> untuk akses covenant Blue Sentinels.'], npc: 'Licia of Lindelt (pindah ke ruangan bundar Majula untuk buka Huntsman\'s Copse).', boss: 'Dragonrider (&amp; opsional Old Dragonslayer).', diff: { ps3: 'Tidak ada naga merah di jembatan.', pc: 'Ada naga merah &amp; Heide Knight jadi agresif setelah Dragonrider mati.' } }
+      },
+      { id: 'no-mans-wharf', num: '05', groupKey: 'Part 1', title: "No-Man's Wharf", colors: { border: 'border-cyan-500/55', bg: 'from-cyan-950/40 to-slate-950', badge: 'bg-cyan-500/20 text-cyan-200', accent: '#22d3ee' }, banner: makeBanner('no-mans-wharf', "No-Man's Wharf", 'Dark Pier', '#164e63', '#050d12', '#67e8f9'),
+        en: { routeFrom: 'From Heide\'s Tower bonfire, follow the descending flooded stone tunnel to the pier.', keyReq: 'Pull the bell lever at the top of the cliff to summon the ghost ship.', nextTo: 'After defeating Flexile Sentry on the ship, inspect the compass at the bow to sail to <strong>The Lost Bastille</strong>.', mainTasks: ['Fight up the cliff stairs, pull the bell lever to call the ship.', 'Board the ship and defeat <strong>Flexile Sentry</strong>.', 'Inspect the glowing compass inside the cabin to sail to The Lost Bastille.'], optionalTasks: ['Loot the <strong>Greatsword</strong> (Ultra Greatsword) from an iron chest on the upper house filled with Dark Stalkers.', 'Meet <strong>Gavlan</strong> (sells poison arrows/buys items) and <strong>Carhillion of the Fold</strong> (sells Magic Weapon &amp; Sorceries).', 'Grab the <strong>Estus Flask Shard</strong> and <strong>Royal Soldier\'s Ring</strong>.'], npc: 'Carhillion, Gavlan, Lucatiel of Mirrah (summonable for boss!).', boss: 'Flexile Sentry.', diff: { ps3: 'No wooden bridge shortcut at the pier.', pc: 'Adds a kickable wooden bridge shortcut near the start.' } },
+        id: { routeFrom: 'Dari bonfire Heide, turun lorong batu ke dermaga gelap.', keyReq: 'Tarik tuas lonceng di atas tebing untuk memanggil kapal.', nextTo: 'Setelah kalahkan Flexile Sentry, periksa kompas di kapal untuk berlayar ke <strong>The Lost Bastille</strong>.', mainTasks: ['Naik tangga tebing, tarik tuas lonceng pemanggil kapal.', 'Masuk kapal &amp; kalahkan <strong>Flexile Sentry</strong>.', 'Periksa kompas di dalam kabin kapal untuk berlayar ke The Lost Bastille.'], optionalTasks: ['Ambil <strong>Greatsword</strong> di peti besi rumah atas.', 'Temui <strong>Gavlan</strong> &amp; <strong>Carhillion</strong> (jual Magic Weapon &amp; Sorcery).', 'Ambil <strong>Estus Flask Shard</strong> &amp; <strong>Royal Soldier\'s Ring</strong>.'], npc: 'Carhillion, Gavlan, Lucatiel of Mirrah (bisa di-summon!).', boss: 'Flexile Sentry.', diff: { ps3: 'Tidak ada shortcut jembatan kayu.', pc: 'Ada shortcut jembatan kayu di awal dermaga.' } }
+      },
+      { id: 'the-lost-bastille', num: '06', groupKey: 'Part 1', title: 'The Lost Bastille', colors: { border: 'border-sky-500/50', bg: 'from-sky-950/35 to-slate-950', badge: 'bg-sky-500/20 text-sky-200', accent: '#38bdf8' }, banner: makeBanner('the-lost-bastille', 'The Lost Bastille', 'Stone Prison', '#1e3a5f', '#080c14', '#7dd3fc'),
+        en: { routeFrom: 'Arrive via The Pursuer\'s crow nest (Forest of Fallen Giants) OR the ship from No-Man\'s Wharf.', keyReq: 'Optional: <em>Bastille Key</em> &amp; <em>Fragrant Branch of Yore</em> (to unpetrify Straid).', nextTo: 'Cross the long stone bridge past Servants\' Quarters to enter <strong>Sinner\'s Rise</strong>.', mainTasks: ['Roll the explosive barrel down the stairs into the cracked wall to unlock <strong>Steady Hand McDuff</strong> (infusion blacksmith).', 'Defeat the <strong>Ruin Sentinels</strong> boss (or skip via the ship route + Servants\' Quarters).'], optionalTasks: ['Loot the <strong>Craftsman\'s Hammer</strong> in the chest beside McDuff.', 'Unpetrify <strong>Straid of Olaphis</strong> (boss soul weapons &amp; spells trader) on the upper cell floor.', 'Ring the bell in optional Belfry Luna and defeat Belfry Gargoyles for the Bastille Key.'], npc: 'Steady Hand McDuff, Straid of Olaphis, Lucatiel of Mirrah.', boss: 'Ruin Sentinels (and optional Belfry Gargoyles).', diff: { ps3: '<strong>Dull Ember is NOT here</strong> (it is in Iron Keep).', pc: '<strong>Dull Ember IS HERE</strong> (chest near Tower Apart bonfire).' } },
+        id: { routeFrom: 'Lewat sarang burung Pursuer ATAU kapal dari No-Man\'s Wharf.', keyReq: 'Opsional: <em>Bastille Key</em> &amp; <em>Fragrant Branch of Yore</em> (bebaskan Straid).', nextTo: 'Seberangi jembatan batu menuju <strong>Sinner\'s Rise</strong>.', mainTasks: ['Gelindingkan tong mesiu ke tembok retak untuk membuka bengkel <strong>McDuff</strong> (infusion).', 'Kalahkan boss <strong>Ruin Sentinels</strong>.'], optionalTasks: ['Ambil <strong>Craftsman\'s Hammer</strong> di peti dekat McDuff.', 'Bebaskan <strong>Straid of Olaphis</strong> (penukar Boss Soul) dengan Fragrant Branch.', 'Area opsional Belfry Luna &amp; Belfry Gargoyles untuk Bastille Key.'], npc: 'McDuff, Straid, Lucatiel.', boss: 'Ruin Sentinels.', diff: { ps3: '<strong>Dull Ember TIDAK di sini</strong> (ada di Iron Keep).', pc: '<strong>Dull Ember ADA DI SINI</strong> (Tower Apart).' } }
+      },
+      { id: 'sinners-rise', num: '07', groupKey: 'Part 1', title: "Sinner's Rise (Great Soul #1)", colors: { border: 'border-indigo-500/55', bg: 'from-indigo-950/40 to-slate-950', badge: 'bg-indigo-500/20 text-indigo-200', accent: '#818cf8' }, banner: makeBanner('sinners-rise', "Sinner's Rise", 'Great Soul #1', '#1e1b4b', '#060610', '#a5b4fc'),
+        en: { routeFrom: 'Stone bridge leading out from The Lost Bastille.', keyReq: '<em>Bastille Key</em> (highly recommended to light the boss arena oil troughs).', nextTo: 'Light the <strong>Primal Bonfire</strong> behind the boss to warp straight back to <strong>Majula</strong>.', mainTasks: ['Ride the elevator down, cross the flooded hallway, and light the two oil troughs outside the boss door.', 'Defeat <strong>The Lost Sinner</strong> (Great Soul #1).', 'Light the Primal Bonfire to return to Majula.'], optionalTasks: ['Burn a Bonfire Ascetic at Saltfort bonfire later (NG+) to get <em>Old Witch Soul</em> for <strong>Flame Weapon</strong>.'], npc: 'Lucatiel of Mirrah (summon sign at the bottom of the elevator).', boss: 'The Lost Sinner.', diff: { ps3: 'Standard flooded hallway enemies.', pc: 'Adds a Flexile Sentry in the flooded basement.' } },
+        id: { routeFrom: 'Jembatan luar The Lost Bastille.', keyReq: '<em>Bastille Key</em> (untuk menyalakan obor arena boss).', nextTo: 'Nyalakan <strong>Primal Bonfire</strong> di belakang boss untuk kembali ke <strong>Majula</strong>.', mainTasks: ['Turun lift, lewati lorong air &amp; nyalakan 2 obor luar arena boss.', 'Kalahkan <strong>The Lost Sinner</strong> (Great Soul #1).', 'Nyalakan Primal Bonfire untuk balik ke Majula.'], optionalTasks: ['Pakai Bonfire Ascetic nanti di Saltfort untuk <strong>Flame Weapon</strong>.'], npc: 'Lucatiel (summon sign di bawah lift).', boss: 'The Lost Sinner.', diff: { ps3: 'Lorong air standar.', pc: 'Ada Flexile Sentry di lorong air.' } }
+      },
+      { id: 'huntsmans-copse', num: '08', groupKey: 'Part 1', title: "Huntsman's Copse", colors: { border: 'border-lime-600/50', bg: 'from-lime-950/35 to-slate-950', badge: 'bg-lime-500/20 text-lime-200', accent: '#a3e635' }, banner: makeBanner('huntsmans-copse', "Huntsman's Copse", 'Dusk Forest', '#365314', '#090d05', '#bef264'),
+        en: { routeFrom: 'Round rotunda room between Majula &amp; Heide\'s Tower (pay Licia 2,000 souls to rotate the path).', keyReq: '2,000 Souls.', nextTo: 'Cross the suspension bridge after Skeleton Lords → <strong>Harvest Valley</strong>.', mainTasks: ['Lower the bridge lever near the cliff and cross toward the boss cave.', 'Defeat the <strong>Skeleton Lords</strong>.'], optionalTasks: ['Meet <strong>Felkin the Outcast</strong> right by the 1st bonfire (sells <strong>Dark Weapon</strong> &amp; Dark Orb; gives free Sunset Staff + Hexer\'s Set at 20 INT / 20 FTH!).', 'Loot <strong>Soul Spear</strong> inside the locked hut.'], npc: 'Felkin the Outcast, Creighton of Mirrah.', boss: 'Skeleton Lords (and optional Executioner\'s Chariot in Undead Purgatory).', diff: { ps3: 'Classic enemy placement.', pc: 'Adds extra red phantoms near Undead Purgatory.' } },
+        id: { routeFrom: 'Ruangan bundar Majula–Heide (bayar Licia 2.000 souls untuk putar jalan).', keyReq: '2.000 Souls.', nextTo: 'Jembatan gantung belakang Skeleton Lords → <strong>Harvest Valley</strong>.', mainTasks: ['Turunkan tuas jembatan &amp; kalahkan <strong>Skeleton Lords</strong>.'], optionalTasks: ['Temui <strong>Felkin</strong> dekat bonfire ke-1 (jual <strong>Dark Weapon</strong> &amp; kasih Sunset Staff gratis di 20 INT / 20 FTH!).', 'Ambil <strong>Soul Spear</strong> di gubuk terkunci.'], npc: 'Felkin, Creighton.', boss: 'Skeleton Lords.', diff: { ps3: 'Penempatan klasik.', pc: 'Ada red phantom ekstra.' } }
+      },
+      { id: 'harvest-valley-earthen-peak', num: '09', groupKey: 'Part 1', title: 'Harvest Valley & Earthen Peak', colors: { border: 'border-yellow-600/50', bg: 'from-yellow-950/35 to-slate-950', badge: 'bg-yellow-500/20 text-yellow-200', accent: '#facc15' }, banner: makeBanner('harvest-valley-earthen-peak', 'Earthen Peak', 'Windmill', '#422006', '#0e0b04', '#facc15'),
+        en: { routeFrom: 'Walk through the cave behind the Skeleton Lords arena.', keyReq: '<em>Torch / Flame Butterfly</em> (essential to burn the windmill and drain poison in Mytha\'s room!).', nextTo: 'Take the iron elevator up behind Mytha → <strong>Iron Keep</strong>.', mainTasks: ['Cross Harvest Valley and defeat <strong>Covetous Demon</strong>.', 'At Central Earthen Peak bonfire, light a torch and <strong>burn the spinning windmill shaft</strong>.', 'Defeat <strong>Mytha, the Baneful Queen</strong> (without poison!).'], optionalTasks: ['Meet Stone Trader Chloanne &amp; Laddersmith Gilligan (both move to Majula).'], npc: 'Chloanne, Gilligan, Lucatiel (summonable for boss).', boss: 'Mytha, the Baneful Queen.', diff: { ps3: 'Same as PC/PS4.', pc: 'Same as PS3.' } },
+        id: { routeFrom: 'Belakang arena Skeleton Lords.', keyReq: '<em>Torch / Flame Butterfly</em> (wajib untuk bakar kincir angin &amp; keringkan racun Mytha!).', nextTo: 'Lift besi belakang Mytha → <strong>Iron Keep</strong>.', mainTasks: ['Lewati Harvest Valley &amp; kalahkan <strong>Covetous Demon</strong>.', 'Bakar poros kincir angin dekat bonfire Central Earthen Peak.', 'Kalahkan <strong>Mytha, the Baneful Queen</strong>.'], optionalTasks: ['Temui Gilligan &amp; Chloanne (pindah ke Majula).'], npc: 'Gilligan, Chloanne, Lucatiel.', boss: 'Mytha, the Baneful Queen.', diff: { ps3: 'Sama persis.', pc: 'Sama persis.' } }
+      },
+      { id: 'iron-keep', num: '10', groupKey: 'Part 1', title: 'Iron Keep (Great Soul #2)', colors: { border: 'border-orange-500/60', bg: 'from-orange-950/45 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#fb923c' }, banner: makeBanner('iron-keep', 'Iron Keep', 'Great Soul #2', '#7c2d12', '#140703', '#fb923c'),
+        en: { routeFrom: 'Ride the long iron elevator up from Earthen Peak.', keyReq: 'Pull 2 levers to lower the lava bridge.', nextTo: 'Light the <strong>Primal Bonfire</strong> behind Old Iron King → <strong>Majula</strong>.', mainTasks: ['Defeat optional <strong>Smelter Demon</strong> (unlocks shortcut bonfire).', 'Turn off the furnace flame inside the tower &amp; defeat <strong>Old Iron King</strong> (Great Soul #2).', 'Light the Primal Bonfire.'], optionalTasks: ['Loot the <strong>Zweihander</strong> near the furnace.', 'Return to Smelter Demon\'s room later to fight The Pursuer for <strong>Ring of Blades +1</strong>.'], npc: 'Magerold of Lanafir.', boss: 'Old Iron King (and optional Smelter Demon).', diff: { ps3: '<strong>Dull Ember IS HERE</strong> (jump to the broken staircase ledge in front of Smelter Demon).', pc: 'Dull Ember was moved to The Lost Bastille.' } },
+        id: { routeFrom: 'Lift besi dari Earthen Peak.', keyReq: 'Tarik 2 tuas jembatan lava.', nextTo: 'Primal Bonfire belakang Old Iron King → <strong>Majula</strong>.', mainTasks: ['Kalahkan Smelter Demon (opsional, buka bonfire shortcut).', 'Kalahkan <strong>Old Iron King</strong> (Great Soul #2) &amp; nyalakan Primal Bonfire.'], optionalTasks: ['Ambil Zweihander.', 'Balik ke ruang Smelter Demon untuk lawan Pursuer (drop Ring of Blades +1).'], npc: 'Magerold of Lanafir.', boss: 'Old Iron King.', diff: { ps3: '<strong>Dull Ember ADA DI SINI</strong> (lompat depan fog wall Smelter Demon).', pc: 'Dull Ember dipindah ke Bastille.' } }
+      },
+      { id: 'gutter-black-gulch', num: '11', groupKey: 'Part 1', title: 'The Gutter & Black Gulch (Great Soul #3)', colors: { border: 'border-green-500/55', bg: 'from-green-950/40 to-slate-950', badge: 'bg-green-500/20 text-green-200', accent: '#4ade80' }, banner: makeBanner('gutter-black-gulch', 'Black Gulch', 'Great Soul #3', '#14532d', '#040c06', '#4ade80'),
+        en: { routeFrom: 'Drop down the giant pit in the center of Majula.', keyReq: '<em>Silvercat Ring</em> (from Shalquoir) OR Gilligan\'s ladder.', nextTo: 'Light the <strong>Primal Bonfire</strong> behind The Rotten → <strong>Majula</strong>.', mainTasks: ['Drop safely down the wooden platforms through The Gutter (carry a Torch!).', 'Navigate the poison statues in Black Gulch &amp; defeat <strong>The Rotten</strong> (Great Soul #3).'], optionalTasks: ['Loot <strong>Great Magic Weapon</strong> in Black Gulch.', 'Drop onto the hidden cliff ledge to fight 2 Giants for the <strong>Forgotten Key</strong>.'], npc: 'Darkdiver Grandahl, Lucatiel of Mirrah.', boss: 'The Rotten.', diff: { ps3: 'Classic enemy placement.', pc: 'Extra red phantom invader in Black Gulch.' } },
+        id: { routeFrom: 'Lubang besar di tengah Majula.', keyReq: '<em>Silvercat Ring</em> / tangga Gilligan.', nextTo: 'Primal Bonfire belakang The Rotten → <strong>Majula</strong>.', mainTasks: ['Turun platform kayu melewati The Gutter (bawa obor!).', 'Lewati patung racun Black Gulch &amp; kalahkan <strong>The Rotten</strong> (Great Soul #3).'], optionalTasks: ['Ambil Great Magic Weapon.', 'Ambil Forgotten Key dari 2 Giant di tebing tersembunyi.'], npc: 'Grandahl, Lucatiel.', boss: 'The Rotten.', diff: { ps3: 'Penempatan klasik.', pc: 'Ada red phantom ekstra.' } }
+      },
+      { id: 'shaded-woods-tseldora', num: '12', groupKey: 'Part 1', title: 'Shaded Woods & Tseldora (Great Soul #4)', colors: { border: 'border-stone-500/55', bg: 'from-stone-900/60 to-slate-950', badge: 'bg-stone-500/25 text-stone-200', accent: '#d6d3d1' }, banner: makeBanner('shaded-woods-tseldora', 'Tseldora', 'Great Soul #4', '#292524', '#0b0a09', '#a8a29e'),
+        en: { routeFrom: 'Left stone door path from Majula.', keyReq: '<em>Fragrant Branch of Yore</em> (to unpetrify Rosabeth).', nextTo: 'After Freja, warp back to <strong>Ruined Fork Road</strong> and take the LEFT path to <strong>Drangleic Castle</strong>.', mainTasks: ['Unpetrify Rosabeth, pull the lever, and pass the foggy woods (hug the left wall!).', 'Defeat <strong>Scorpioness Najka</strong>, cross Doors of Pharros into Brightstone Cove Tseldora.', 'Defeat <strong>The Duke\'s Dear Freja</strong> — <strong>pick up the glowing red orb</strong> on the floor after the fight!'], optionalTasks: ['Loot <strong>Clear Bluestone Ring +1</strong> &amp; <strong>Lion Mage Set</strong> in Shaded Ruins.', 'Free Weaponsmith Ornifex (she moves to Tseldora).'], npc: 'Rosabeth, Head of Vengarl, Ornifex.', boss: 'The Duke\'s Dear Freja.', diff: { ps3: 'Fewer petrified statues.', pc: 'More petrified statues blocking loot.' } },
+        id: { routeFrom: 'Pintu batu kiri dari Majula.', keyReq: '<em>Fragrant Branch of Yore</em> (bebaskan Rosabeth).', nextTo: 'Kembali ke <strong>Ruined Fork Road</strong> (jalan kiri) → <strong>Drangleic Castle</strong>.', mainTasks: ['Bebaskan Rosabeth &amp; lewati hutan kabut.', 'Kalahkan Najka &amp; <strong>The Duke\'s Dear Freja</strong>.', '<strong>Wajib ambil cahaya merah</strong> di lantai setelah Freja mati!'], optionalTasks: ['Ambil Clear Bluestone Ring +1, Lion Mage Set &amp; bebaskan Ornifex.'], npc: 'Rosabeth, Vengarl, Ornifex.', boss: 'The Duke\'s Dear Freja.', diff: { ps3: 'Lebih sedikit patung batu.', pc: 'Lebih banyak patung batu.' } }
+      },
+      { id: 'drangleic-castle', num: '13', groupKey: 'Part 2', title: 'Shrine of Winter & Drangleic Castle', colors: { border: 'border-purple-500/55', bg: 'from-purple-950/40 to-slate-950', badge: 'bg-purple-500/20 text-purple-200', accent: '#c084fc' }, banner: makeBanner('drangleic-castle', 'Drangleic Castle', 'Night Castle', '#3b0764', '#08040f', '#c084fc'),
+        en: { routeFrom: 'Take the LEFT path from Ruined Fork Road bonfire (Shaded Woods).', keyReq: '4 Great Souls OR 1,000,000 Soul Memory (NG) + kill enemies near the 2 giant door statues.', nextTo: 'Take the elevator behind Looking Glass Knight down into <strong>Shrine of Amana</strong>.', mainTasks: ['Open Shrine of Winter and feed souls to the two stone golems to open the main castle gate.', 'Defeat <strong>Twin Dragonriders</strong> and <strong>Looking Glass Knight</strong>.'], optionalTasks: ['Talk to Chancellor Wellager (ghost) on the main stairs.'], npc: 'Chancellor Wellager.', boss: 'Looking Glass Knight.', diff: { ps3: 'Fewer Syan Knights.', pc: 'Updated enemy placement near the King\'s Gate.' } },
+        id: { routeFrom: 'Jalan KIRI dari bonfire Ruined Fork Road (Shaded Woods).', keyReq: '4 Great Souls ATAU 1M Soul Memory + bunuh musuh dekat 2 patung gerbang.', nextTo: 'Naik lift belakang Looking Glass Knight → <strong>Shrine of Amana</strong>.', mainTasks: ['Buka gerbang kastil dengan jiwa musuh.', 'Kalahkan <strong>Twin Dragonriders</strong> &amp; <strong>Looking Glass Knight</strong>.'], optionalTasks: ['Bicara dengan Chancellor Wellager (hantu) di tangga utama.'], npc: 'Chancellor Wellager.', boss: 'Looking Glass Knight.', diff: { ps3: 'Lebih sedikit Syan Knight.', pc: 'Penempatan musuh diperbarui.' } }
+      },
+      { id: 'shrine-of-amana', num: '14', groupKey: 'Part 2', title: 'Shrine of Amana', colors: { border: 'border-blue-400/55', bg: 'from-blue-950/40 to-slate-950', badge: 'bg-blue-500/20 text-blue-200', accent: '#60a5fa' }, banner: makeBanner('shrine-of-amana', 'Shrine of Amana', 'Glowing Marsh', '#1e3a8a', '#050a16', '#93c5fd'),
+        en: { routeFrom: 'Elevator down behind Looking Glass Knight.', keyReq: 'Bow &amp; arrows highly recommended for the homing mages!', nextTo: 'Exit the tunnel behind Demon of Song → <strong>Undead Crypt</strong>.', mainTasks: ['Carefully snipe the priestesses and defeat <strong>Demon of Song</strong>.'], optionalTasks: ['Loot <strong>Sunlight Blade</strong> in the iron chest near the 3rd bonfire (watch for the hidden cliff edge).'], npc: 'Milfanito.', boss: 'Demon of Song.', diff: { ps3: 'Standard placement.', pc: 'Different Ogre & hollow placement.' } },
+        id: { routeFrom: 'Lift belakang Looking Glass Knight.', keyReq: 'Disarankan bawa busur &amp; panah untuk mage!', nextTo: 'Terowongan belakang Demon of Song → <strong>Undead Crypt</strong>.', mainTasks: ['Snipe penyihir &amp; kalahkan <strong>Demon of Song</strong>.'], optionalTasks: ['Ambil <strong>Sunlight Blade</strong> di peti besi dekat bonfire ke-3.'], npc: 'Milfanito.', boss: 'Demon of Song.', diff: { ps3: 'Sama persis.', pc: 'Penempatan ogre berbeda.' } }
+      },
+      { id: 'undead-crypt', num: '15', groupKey: 'Part 2', title: 'Undead Crypt', colors: { border: 'border-violet-500/55', bg: 'from-violet-950/45 to-slate-950', badge: 'bg-violet-500/20 text-violet-200', accent: '#a78bfa' }, banner: makeBanner('undead-crypt', 'Undead Crypt', 'Vendrick Tomb', '#2e1065', '#06030d', '#a78bfa'),
+        en: { routeFrom: 'Tunnel behind Demon of Song.', keyReq: 'Do NOT light a torch near Agdayne and stop Hollows from ringing the bell.', nextTo: 'Warp to <strong>Ruined Fork Road</strong> and take the CENTER path (with King\'s Ring equipped) → <strong>Aldia\'s Keep</strong>.', mainTasks: ['Defeat <strong>Velstadt, the Royal Aegis</strong>.', 'Walk into the room behind him and loot the <strong>King\'s Ring</strong> from Vendrick\'s clothing pile.'], optionalTasks: ['Talk to Aldia when he appears at the bonfire.'], npc: 'Grave Warden Agdayne, Aldia.', boss: 'Velstadt (and optional King Vendrick).', diff: { ps3: '<em>Staff of Wisdom</em> is in Dragon Shrine.', pc: '<em>Staff of Wisdom</em> is in a mimic chest right here.' } },
+        id: { routeFrom: 'Terowongan belakang Demon of Song.', keyReq: 'Jangan nyalakan obor dekat Agdayne &amp; cegah lonceng dibunyikan.', nextTo: 'Warp ke <strong>Ruined Fork Road</strong> (jalan TENGAH pakai King\'s Ring) → <strong>Aldia\'s Keep</strong>.', mainTasks: ['Kalahkan <strong>Velstadt</strong> &amp; ambil <strong>King\'s Ring</strong> dari tumpukan baju Vendrick.'], optionalTasks: ['Ngobrol dengan Aldia di bonfire.'], npc: 'Agdayne, Aldia.', boss: 'Velstadt (opsional King Vendrick).', diff: { ps3: 'Staff of Wisdom di Dragon Shrine.', pc: 'Staff of Wisdom ada di sini.' } }
+      },
+      { id: 'aldias-keep-dragon-shrine', num: '16', groupKey: 'Part 2', title: "Aldia's Keep, Dragon Aerie & Shrine", colors: { border: 'border-red-500/50', bg: 'from-red-950/35 to-slate-950', badge: 'bg-red-500/20 text-red-200', accent: '#f87171' }, banner: makeBanner('aldias-keep-dragon-shrine', 'Dragon Shrine', 'Dragon Peak', '#7f1d1d', '#120505', '#f87171'),
+        en: { routeFrom: 'CENTER path from Ruined Fork Road (equip King\'s Ring to open the black door).', keyReq: '<em>King\'s Ring</em>.', nextTo: 'Warp to <strong>Cardinal Tower</strong> (Forest of Fallen Giants) → black King\'s door → <strong>Memory of Jeigh</strong>.', mainTasks: ['Defeat <strong>Guardian Dragon</strong> in Aldia\'s Keep.', 'Climb Dragon Aerie &amp; Dragon Shrine to receive the <strong>Ashen Mist Heart</strong> from the Ancient Dragon.'], optionalTasks: ['Loot <strong>Crystal Magic Weapon</strong> (Dragon Aerie) and <strong>Third Dragon Ring</strong> (Dragon Shrine).'], npc: 'Ancient Dragon, Royal Sorcerer Navlaan, Lucatiel (final step!).', boss: 'Guardian Dragon.', diff: { ps3: '<em>Staff of Wisdom</em> is in Dragon Shrine.', pc: 'Moved to Undead Crypt.' } },
+        id: { routeFrom: 'Jalan TENGAH Ruined Fork Road (pakai King\'s Ring).', keyReq: '<em>King\'s Ring</em>.', nextTo: 'Warp ke <strong>Cardinal Tower</strong> → pintu hitam → <strong>Memory of Jeigh</strong>.', mainTasks: ['Kalahkan <strong>Guardian Dragon</strong> &amp; ambil <strong>Ashen Mist Heart</strong> dari Ancient Dragon.'], optionalTasks: ['Ambil <strong>Crystal Magic Weapon</strong> &amp; <strong>Third Dragon Ring</strong>.'], npc: 'Ancient Dragon, Navlaan, Lucatiel (langkah akhir!).', boss: 'Guardian Dragon.', diff: { ps3: 'Staff of Wisdom di sini.', pc: 'Dipindah ke Undead Crypt.' } }
+      },
+      { id: 'memory-of-jeigh', num: '17', groupKey: 'Part 2', title: 'Memory of Jeigh (Giant Lord)', colors: { border: 'border-amber-600/55', bg: 'from-amber-950/40 to-slate-950', badge: 'bg-amber-500/20 text-amber-200', accent: '#fbbf24' }, banner: makeBanner('memory-of-jeigh', 'Memory of Jeigh', 'Giant Memory', '#451a03', '#0b0804', '#fbbf24'),
+        en: { routeFrom: 'Cardinal Tower bonfire → open the black King\'s door → inspect the giant tree.', keyReq: '<em>King\'s Ring</em> &amp; <em>Ashen Mist Heart</em>.', nextTo: 'Warp to <strong>King\'s Gate</strong> (Drangleic Castle, left door) → <strong>Throne of Want</strong>.', mainTasks: ['Defeat the <strong>Giant Lord</strong> to receive the <strong>Giant\'s Kinship</strong> (key to the final boss).'], optionalTasks: ['Best soul-farming spot in DS2 using a Bonfire Ascetic on The Place Unbeknownst bonfire.'], npc: 'Captain Drummond.', boss: 'Giant Lord.', diff: { ps3: 'Same as PC/PS4.', pc: 'Same as PS3.' } },
+        id: { routeFrom: 'Cardinal Tower → pintu hitam King\'s Ring → periksa pohon raksasa.', keyReq: '<em>King\'s Ring</em> &amp; <em>Ashen Mist Heart</em>.', nextTo: 'King\'s Gate (pintu kiri) → <strong>Throne of Want</strong>.', mainTasks: ['Kalahkan <strong>Giant Lord</strong> → dapat <strong>Giant\'s Kinship</strong>.'], optionalTasks: ['Tempat farming soul terbaik pakai Bonfire Ascetic.'], npc: 'Captain Drummond.', boss: 'Giant Lord.', diff: { ps3: 'Sama persis.', pc: 'Sama persis.' } }
+      },
+      { id: 'throne-of-want', num: '18', groupKey: 'Part 3', title: 'Throne of Want (Ending + Aldia)', colors: { border: 'border-rose-500/60', bg: 'from-rose-950/45 to-slate-950', badge: 'bg-rose-500/25 text-rose-200', accent: '#fb7185' }, banner: makeBanner('throne-of-want', 'Throne of Want', 'Final Boss', '#4c0519', '#090306', '#fb7185'),
+        en: { routeFrom: 'King\'s Gate bonfire in Drangleic Castle (equip King\'s Ring).', keyReq: '<em>King\'s Ring</em> &amp; <em>Giant\'s Kinship</em>.', nextTo: '<strong>ENDING!</strong> You can stay in NG to finish the 3 DLCs.', mainTasks: ['Defeat <strong>Throne Watcher &amp; Throne Defender</strong>, then <strong>Nashandra</strong>, and <strong>Aldia</strong> (if you killed Vendrick &amp; spoke to Aldia 3 times).'], optionalTasks: ['Collect 4–5 <em>Soul of a Giant</em> before fighting King Vendrick to lower his huge defense.'], npc: 'Aldia.', boss: 'Throne Watcher/Defender, Nashandra &amp; Aldia.', diff: { ps3: 'Aldia is available via patch.', pc: 'Aldia is included.' } },
+        id: { routeFrom: 'King\'s Gate di Drangleic Castle (pakai King\'s Ring).', keyReq: '<em>King\'s Ring</em> &amp; <em>Giant\'s Kinship</em>.', nextTo: '<strong>TAMAT!</strong> Lanjut selesaikan 3 DLC sebelum NG+.', mainTasks: ['Kalahkan Throne Watcher/Defender, Nashandra &amp; Aldia (jika syarat terpenuhi).'], optionalTasks: ['Kumpulkan 4–5 Soul of a Giant untuk lawan Vendrick.'], npc: 'Aldia.', boss: 'Nashandra &amp; Aldia.', diff: { ps3: 'Aldia tersedia.', pc: 'Aldia tersedia.' } }
+      },
+      { id: 'dlc-sunken-king', num: 'DLC1', groupKey: 'Part 4', title: 'Crown of the Sunken King', colors: { border: 'border-emerald-500/55', bg: 'from-emerald-950/40 to-slate-950', badge: 'bg-emerald-500/25 text-emerald-200', accent: '#34d399' }, banner: makeBanner('dlc-sunken-king', 'Shulva', 'DLC 1', '#064e3b', '#040c08', '#34d399'),
+        en: { routeFrom: 'Primal Bonfire room behind The Rotten (Black Gulch).', keyReq: '<em>Dragon Talon</em>.', nextTo: 'Continue to DLC 2.', mainTasks: ['Navigate Shulva, defeat <strong>Elana, the Squalid Queen</strong> and <strong>Sinh, the Slumbering Dragon</strong>.'], optionalTasks: ['Loot <strong>Flynn\'s Ring</strong> (up to +50 Physical damage at ≤60 max equip load!).'], npc: 'Benhart of Jugo (summon).', boss: 'Elana &amp; Sinh.', diff: { ps3: 'Dragon Talon added automatically to inventory.', pc: 'Found behind the Forgotten Key door in Majula pit.' } },
+        id: { routeFrom: 'Primal Bonfire belakang The Rotten (Black Gulch).', keyReq: '<em>Dragon Talon</em>.', nextTo: 'Lanjut DLC 2.', mainTasks: ['Kalahkan Elana &amp; Sinh.'], optionalTasks: ['Ambil <strong>Flynn\'s Ring</strong>.'], npc: 'Benhart.', boss: 'Elana &amp; Sinh.', diff: { ps3: 'Otomatis di Inventory.', pc: 'Diambil di sumur Majula.' } }
+      },
+      { id: 'dlc-old-iron-king', num: 'DLC2', groupKey: 'Part 4', title: 'Crown of the Old Iron King', colors: { border: 'border-orange-500/55', bg: 'from-orange-950/40 to-slate-950', badge: 'bg-orange-500/25 text-orange-200', accent: '#fb923c' }, banner: makeBanner('dlc-old-iron-king', 'Brume Tower', 'DLC 2', '#7c2d12', '#120703', '#fb923c'),
+        en: { routeFrom: 'Primal Bonfire room behind Old Iron King (Iron Keep).', keyReq: '<em>Heavy Iron Key</em>.', nextTo: 'Continue to DLC 3.', mainTasks: ['Destroy Ashen Idols with Smelter Wedges and defeat <strong>Fume Knight</strong>.'], optionalTasks: ['Defeat optional <strong>Sir Alonne</strong> &amp; grab the <strong>Simpleton\'s Ring</strong>.'], npc: 'Steelheart Ellie (summon).', boss: 'Fume Knight &amp; Sir Alonne.', diff: { ps3: 'Heavy Iron Key added automatically.', pc: 'Found in the Salamander pit (Forest of Fallen Giants).' } },
+        id: { routeFrom: 'Primal Bonfire Iron Keep.', keyReq: '<em>Heavy Iron Key</em>.', nextTo: 'Lanjut DLC 3.', mainTasks: ['Hancurkan Ashen Idol &amp; kalahkan Fume Knight.'], optionalTasks: ['Sir Alonne &amp; Simpleton\'s Ring.'], npc: 'Ellie.', boss: 'Fume Knight &amp; Sir Alonne.', diff: { ps3: 'Otomatis di Inventory.', pc: 'Diambil di gua Salamander Forest.' } }
+      },
+      { id: 'dlc-ivory-king', num: 'DLC3', groupKey: 'Part 4', title: 'Crown of the Ivory King', colors: { border: 'border-cyan-400/55', bg: 'from-cyan-950/40 to-slate-950', badge: 'bg-cyan-500/25 text-cyan-200', accent: '#67e8f9' }, banner: makeBanner('dlc-ivory-king', 'Eleum Loyce', 'DLC 3', '#083344', '#040b10', '#67e8f9'),
+        en: { routeFrom: 'Shrine of Winter (interact with the fountain inside).', keyReq: '<em>Frozen Flower</em>.', nextTo: 'Collect all 3 Crowns + Vendrick\'s Crown for the <strong>Blessing of the Crowns</strong>!', mainTasks: ['Grab the Eye of the Priestess, defeat <strong>Aava</strong>, free the 3 Eleum Loyce Knights, and defeat the <strong>Burnt Ivory King</strong>.'], optionalTasks: ['Optional Frigid Outskirts &amp; Lud &amp; Zallen.'], npc: 'Alsanna, Silent Oracle.', boss: 'Aava &amp; Burnt Ivory King.', diff: { ps3: 'Frozen Flower added automatically.', pc: 'Found in Drangleic Castle (first hall).' } },
+        id: { routeFrom: 'Shrine of Winter.', keyReq: '<em>Frozen Flower</em>.', nextTo: 'Kumpulkan 3 Crown untuk <strong>Blessing of the Crowns</strong>!', mainTasks: ['Kalahkan Aava, kumpulkan 3 Knight &amp; kalahkan Burnt Ivory King.'], optionalTasks: ['Lud &amp; Zallen.'], npc: 'Alsanna.', boss: 'Burnt Ivory King.', diff: { ps3: 'Otomatis di Inventory.', pc: 'Diambil di Drangleic Castle.' } }
+      }
+    ];
+
+    function getAreaData(area) {
+      return area[state.lang] || area.en;
+    }
+
+    const INFUSIONS = [
+      { id: 'normal', name: 'Normal', stone: 'No Stone', phys: 1.0, elem: 0.0, eName: '—', note: '100% original physical scaling', best: 'STR / DEX / Quality' },
+      { id: 'raw', name: 'Raw', stone: 'Raw Stone', phys: 1.15, elem: 0.0, eName: '—', note: 'Base dmg +15%, lower scaling', best: 'Early / Sorcerer & Hexer' },
+      { id: 'magic', name: 'Magic', stone: 'Faintstone', phys: 0.70, elem: 0.70, eName: 'Magic', note: 'Scales with INT', best: 'Sorcerer + CMW' },
+      { id: 'dark', name: 'Dark', stone: 'Darknight Stone', phys: 0.70, elem: 0.70, eName: 'Dark', note: 'Scales with lowest of INT/FTH', best: 'Hexer + Dark Weapon' },
+      { id: 'lightning', name: 'Lightning', stone: 'Boltstone', phys: 0.70, elem: 0.70, eName: 'Lightning', note: 'Scales with FTH', best: 'Cleric + Sunlight Blade' },
+      { id: 'fire', name: 'Fire', stone: 'Firedrake Stone', phys: 0.70, elem: 0.70, eName: 'Fire', note: 'Scales with INT+FTH', best: 'Pyromancer + Flame Weapon' },
+      { id: 'enchanted', name: 'Enchanted', stone: 'Magic Stone', phys: 0.85, elem: 0.0, eName: 'Phys (INT)', note: 'Physical damage scaling with INT', best: 'DLC anti-magic' },
+      { id: 'mundane', name: 'Mundane', stone: 'Old Mundane Stone', phys: 0.50, elem: 0.0, eName: 'All-Stat', note: 'Scales with lowest stat', best: 'Balanced build' }
+    ];
+
+    const WEAPONS = [
+      { name: 'Broadsword', cat: 'Straight Sword', dmg: '115 / 230 (+10)', scale: 'C / D / — / —', req: '11 STR, 6 DEX', loc: 'Knight / Lenigrast.' },
+      { name: 'Longsword', cat: 'Straight Sword', dmg: '112 / 225 (+10)', scale: 'C / C / — / —', req: '10 STR, 9 DEX', loc: 'Lenigrast / Fire Longsword.' },
+      { name: 'Rapier', cat: 'Thrusting Sword', dmg: '115 / 230 (+10)', scale: 'D / B / — / —', req: '5 STR, 12 DEX', loc: 'Lenigrast. High boss DPS.' },
+      { name: 'Mace', cat: 'Hammer', dmg: '120 / 240 (+10)', scale: 'B / — / — / —', req: '12 STR, 5 DEX', loc: 'Lenigrast. Strike dmg.' },
+      { name: 'Craftsman\'s Hammer', cat: 'Hammer', dmg: '140 / 280 (+5)', scale: 'B / — / — / —', req: '20 STR, 10 DEX', loc: 'McDuff (Bastille).' },
+      { name: 'Greatsword', cat: 'Greatsword', dmg: '200 / 400 (+10)', scale: 'A / D / — / —', req: '28 STR, 10 DEX', loc: 'No-Man\'s Wharf / Vengarl.' },
+      { name: 'Zweihander', cat: 'Greatsword', dmg: '180 / 360 (+10)', scale: 'C / D / — / —', req: '24 STR, 12 DEX', loc: 'Iron Keep.' },
+      { name: 'Uchigatana', cat: 'Katana', dmg: '115 / 230 (+10)', scale: 'E / B / — / —', req: '10 STR, 16 DEX', loc: 'McDuff.' },
+      { name: 'Red Iron Twinblade', cat: 'Twinblade', dmg: '170 / 340 (+10)', scale: 'A / — / — / —', req: '26 STR, 20 DEX', loc: 'Shrine of Amana.' },
+      { name: 'Sunset Staff', cat: 'Staff / Chime', dmg: 'Dark S', scale: '— / — / A→S / A→S', req: '22 INT, 18 FTH', loc: 'Felkin (20/20).' },
+      { name: 'Staff of Wisdom', cat: 'Staff / Chime', dmg: 'Magic S', scale: '— / — / S / —', req: '50 INT', loc: 'PS3: Dragon Shrine | PC: Crypt.' },
+      { name: 'Dragon Chime', cat: 'Staff / Chime', dmg: 'Lightning S', scale: '— / — / — / S', req: '50 FTH', loc: 'Grandahl.' }
+    ];
+
+    const ARMOR_SHIELDS = [
+      { type: 'Armor', name: 'Hexer\'s Set (Hood)', def: 'Light', weight: '~10.8', effect: 'Hood: +1 INT, +1 FTH, extra spell casts.', loc: 'Felkin (20/20).' },
+      { type: 'Armor', name: 'Lion Mage Set', def: 'Cloth', weight: '~7.0', effect: 'Faster Cast Speed.', loc: 'Shaded Ruins.' },
+      { type: 'Armor', name: 'Tseldora Set', def: 'Cloth', weight: '~8.2', effect: '+22% Souls bonus.', loc: 'Tseldora / Maughlin.' },
+      { type: 'Armor', name: 'Drangleic Set', def: 'Med-Heavy', weight: '~38.0', effect: 'Solid early-mid game armor.', loc: 'Below Pursuer arena.' },
+      { type: 'Shield', name: 'Drangleic Shield', def: '100% Phys', weight: '6.0', effect: '100% physical damage block.', loc: 'Below Pursuer arena.' },
+      { type: 'Shield', name: 'Blossom Kite Shield', def: '75% Phys', weight: '4.0', effect: '+5% Stamina regeneration.', loc: 'Sinner\'s Rise / Gutter.' }
+    ];
+
+    const RINGS = [
+      { name: 'Ring of Binding', effect: 'Hollow HP capped at 75% min.', loc: 'Heide (in front of Old Dragonslayer).' },
+      { name: 'Ring of Blades (+1/+2)', effect: '+20/+35/+50 Phys Dmg.', loc: 'Pursuer / Iron Keep / Drangleic.' },
+      { name: 'Third Dragon Ring', effect: '+HP, +Stamina, +Equip Load.', loc: 'Dragon Shrine.' },
+      { name: 'Flynn\'s Ring', effect: 'Up to +50 Phys Dmg (max load ≤60).', loc: 'DLC 1 (Shulva).' },
+      { name: 'Silvercat Ring', effect: 'Reduces fall damage.', loc: 'Majula (13,400 souls).' },
+      { name: 'Clear Bluestone Ring (+1)', effect: 'Faster Cast Speed.', loc: 'Carhillion / Shaded Woods.' }
+    ];
+
+    const SPELLS = [
+      { name: 'Soul Arrow', type: 'Sorcery', buff: false, req: '10 INT', sc: '1 / 30 cast', effect: 'Fast basic magic projectile, high cast count.', loc: 'Starting Sorcerer / Melentia / Carhillion.' },
+      { name: 'Great Soul Arrow', type: 'Sorcery', buff: false, req: '14 INT', sc: '1 / 15 cast', effect: 'Stronger version of Soul Arrow.', loc: 'Carhillion / Forest of Fallen Giants.' },
+      { name: 'Heavy Soul Arrow', type: 'Sorcery', buff: false, req: '12 INT', sc: '1 / 15 cast', effect: 'Slower cast, higher damage.', loc: 'Carhillion / Magerold (Iron Keep).' },
+      { name: 'Great Heavy Soul Arrow', type: 'Sorcery', buff: false, req: '16 INT', sc: '1 / 10 cast', effect: 'Solid Magic damage for early–mid game.', loc: 'Carhillion / Earthen Peak.' },
+      { name: 'Homing Soul Arrow', type: 'Sorcery', buff: false, req: '25 INT', sc: '1 / 12 cast', effect: 'Projectile tracks target.', loc: 'Straid / Ornifex.' },
+      { name: 'Heavy Homing Soul Arrow', type: 'Sorcery', buff: false, req: '35 INT', sc: '1 / 8 cast', effect: 'High damage homing arrow.', loc: 'Ruin Sentinel Soul → Straid.' },
+      { name: 'Homing Soulmass', type: 'Sorcery', buff: false, req: '24 INT', sc: '1 / 5 cast', effect: 'Floating orbs auto-fire at enemies.', loc: 'Straid / Ornifex.' },
+      { name: 'Homing Crystal Soulmass', type: 'Sorcery', buff: false, req: '40 INT', sc: '1 / 4 cast', effect: 'Crystal version, very high damage.', loc: 'Shrine of Amana (chest).' },
+      { name: 'Soul Spear', type: 'Sorcery', buff: false, req: '40 INT', sc: '1 / 2 cast', effect: 'Piercing magic spear.', loc: 'Locked hut Huntsman\'s Copse / Grave of Saints.' },
+      { name: 'Crystal Soul Spear', type: 'Sorcery', buff: false, req: '53 INT', sc: '2 / 2 cast', effect: 'Strongest single-target Sorcery.', loc: 'Old Paledrake Soul (Freja NG+/Ascetic) → Straid.' },
+      { name: 'Shockwave', type: 'Sorcery', buff: false, req: '13 INT', sc: '1 / 5 cast', effect: 'Knockdown shockwave.', loc: 'Carhillion (No-Man\'s Wharf).' },
+      { name: 'Soul Spear Barrage', type: 'Sorcery', buff: false, req: '17 INT', sc: '1 / 4 cast', effect: 'Rapid volley of projectiles.', loc: 'Carhillion / Huntsman\'s Copse.' },
+      { name: 'Soul Greatsword', type: 'Sorcery', buff: false, req: '27 INT', sc: '1 / 3 cast', effect: 'Giant magic sword sweep through walls.', loc: 'Drangleic Castle (near King\'s Gate).' },
+      { name: 'Soul Vortex', type: 'Sorcery', buff: false, req: '37 INT', sc: '1 / 2 cast', effect: 'Multi-hit vortex great vs large bosses.', loc: 'Tseldora / The Pit.' },
+      { name: 'Soul Bolt', type: 'Sorcery', buff: false, req: '45 INT', sc: '1 / 3 cast', effect: 'Long-range magic laser beam.', loc: 'Drangleic Castle.' },
+      { name: 'Soul Geyser', type: 'Sorcery', buff: false, req: '64 INT', sc: '2 / 1 cast', effect: '4-spear burst vs giant bosses.', loc: 'Aldia\'s Keep (Acid Pool).' },
+      { name: 'Magic Weapon', type: 'Sorcery', buff: true, req: '10 INT', sc: '1 / 8 cast', effect: '<strong>+50 Magic &amp; +15%</strong> total Magic dmg.', loc: 'Carhillion (No-Man\'s Wharf).' },
+      { name: 'Great Magic Weapon', type: 'Sorcery', buff: true, req: '18 INT', sc: '1 / 3 cast', effect: '<strong>+50 Magic &amp; +20%</strong> total Magic dmg.', loc: 'Black Gulch / Navlaan.' },
+      { name: 'Crystal Magic Weapon', type: 'Sorcery', buff: true, req: '28 INT', sc: '1 / 3 cast', effect: '<strong>+50 Magic &amp; +30%</strong> total Magic dmg (max 99s @ 42 INT).', loc: 'Iron chest in Dragon Aerie.' },
+      { name: 'Strong Magic Shield', type: 'Sorcery', buff: false, req: '18 INT', sc: '1 / 4 cast', effect: 'Temp 100% block & high stability.', loc: 'Drangleic Castle / Straid.' },
+      { name: 'Yearn', type: 'Sorcery', buff: false, req: '19 INT', sc: '1 / 4 cast', effect: 'Lures enemies away (OP for running!).', loc: 'Carhillion (No-Man\'s Wharf).' },
+      { name: 'Hush', type: 'Sorcery', buff: false, req: '15 INT', sc: '1 / 3 cast', effect: 'Silences footsteps.', loc: 'The Lost Bastille (illusory wall).' },
+      { name: 'Fall Control', type: 'Sorcery', buff: false, req: '15 INT', sc: '1 / 3 cast', effect: 'Negates non-lethal fall damage.', loc: 'Magerold (Iron Keep).' },
+      { name: 'Hidden Weapon', type: 'Sorcery', buff: false, req: '14 INT', sc: '1 / 6 cast', effect: 'Turns weapon invisible (PvP).', loc: 'Bell Keepers Rank 2.' },
+      { name: 'Repair', type: 'Sorcery', buff: false, req: '15 INT', sc: '1 / 3 cast', effect: 'Repairs all equipped gear.', loc: 'Shaded Ruins (Shaded Woods).' },
+      { name: 'Cast Light', type: 'Sorcery', buff: false, req: '14 INT', sc: '1 / 3 cast', effect: 'Creates orbiting light.', loc: 'Straid / Grandahl.' },
+      { name: 'Chameleon', type: 'Sorcery', buff: false, req: '14 INT', sc: '1 / 11 cast', effect: 'Disguises as map prop.', loc: 'Harvest Valley.' },
+      { name: 'Unleash Magic', type: 'Sorcery', buff: false, req: '58 INT', sc: '3 / 1 cast', effect: '+20% spell dmg, -30% max HP.', loc: 'Navlaan questline.' },
+      { name: 'Soul Shower (DLC)', type: 'Sorcery', buff: false, req: '22 INT', sc: '1 / 3 cast', effect: 'Rain of magic orbs.', loc: 'DLC 2: Brume Tower.' },
+      { name: 'Soul Flash (DLC)', type: 'Sorcery', buff: false, req: '26 INT', sc: '1 / 3 cast', effect: 'AoE Magic burst.', loc: 'DLC 3: Frozen Eleum Loyce.' },
+      { name: 'Focus Souls (DLC)', type: 'Sorcery', buff: false, req: '40 INT', sc: '1 / 2 cast', effect: '4 converging Magic beams.', loc: 'DLC 1: Shulva.' },
+      { name: 'Heal', type: 'Miracle', buff: false, req: '12 FTH', sc: '1 / 3 cast', effect: 'Basic HP heal.', loc: 'Cleric / Melentia / Licia.' },
+      { name: 'Med Heal', type: 'Miracle', buff: false, req: '18 FTH', sc: '1 / 3 cast', effect: 'Moderate HP heal.', loc: 'Licia of Lindelt.' },
+      { name: 'Great Heal Excerpt', type: 'Miracle', buff: false, req: '14 FTH', sc: '1 / 1 cast', effect: 'Fast big heal, 1 cast.', loc: 'Licia / The Gutter.' },
+      { name: 'Great Heal', type: 'Miracle', buff: false, req: '28 FTH', sc: '1 / 3 cast', effect: 'Large HP heal (AoE).', loc: 'Cromwell / Grave of Saints.' },
+      { name: 'Soothing Sunlight', type: 'Miracle', buff: false, req: '52 FTH', sc: '2 / 2 cast', effect: 'Massive AoE heal.', loc: 'Invade Licia (Crushed Eye Orb).' },
+      { name: 'Replenishment', type: 'Miracle', buff: false, req: '16 FTH', sc: '1 / 2 cast', effect: 'Gradual HP regen.', loc: 'Licia / Forest of Fallen Giants.' },
+      { name: 'Resplendent Life', type: 'Miracle', buff: false, req: '25 FTH', sc: '1 / 2 cast', effect: 'Faster HP regen.', loc: 'Licia / Straid.' },
+      { name: 'Bountiful Sunlight', type: 'Miracle', buff: false, req: '38 FTH', sc: '2 / 1 cast', effect: 'AoE HP regen.', loc: 'Wellager (NG++) / Blue Sentinels R3.' },
+      { name: 'Caressing Prayer', type: 'Miracle', buff: false, req: '15 FTH', sc: '1 / 3 cast', effect: 'Cures Poison/Toxic.', loc: 'Licia / Cromwell.' },
+      { name: 'Force', type: 'Miracle', buff: false, req: '12 FTH', sc: '1 / 3 cast', effect: 'Push/stagger shockwave.', loc: 'Licia / Cromwell.' },
+      { name: 'Wrath of the Gods', type: 'Miracle', buff: false, req: '30 FTH', sc: '1 / 1 cast', effect: 'Massive AoE blast.', loc: 'Wellager (NG++) / Blue Sentinels R2.' },
+      { name: 'Emit Force', type: 'Miracle', buff: false, req: '20 FTH', sc: '1 / 3 cast', effect: 'Lightning shockwave projectile.', loc: 'Targray / Cromwell / No-Man\'s Wharf.' },
+      { name: 'Heavenly Thunder', type: 'Miracle', buff: false, req: '17 FTH', sc: '1 / 3 cast', effect: 'Random lightning bolts (OP vs big bosses!).', loc: 'Targray / Cromwell.' },
+      { name: 'Lightning Spear', type: 'Miracle', buff: false, req: '22 FTH', sc: '1 / 3 cast', effect: 'Throws lightning bolt.', loc: 'Licia / Earthen Peak.' },
+      { name: 'Great Lightning Spear', type: 'Miracle', buff: false, req: '42 FTH', sc: '1 / 2 cast', effect: 'Strong lightning bolt.', loc: 'Straid / Undead Crypt / The Pit.' },
+      { name: 'Sunlight Spear', type: 'Miracle', buff: false, req: '55 FTH', sc: '2 / 2 cast', effect: 'Strongest offensive Miracle.', loc: 'Heirs of the Sun Rank 3.' },
+      { name: 'Soul Appease', type: 'Miracle', buff: false, req: '19 FTH', sc: '1 / 3 cast', effect: 'Huge dmg vs Hollows.', loc: 'Chloanne / Agdayne.' },
+      { name: 'Blinding Bolt', type: 'Miracle', buff: false, req: '65 FTH', sc: '2 / 3 cast', effect: 'Multi-directional lightning orb.', loc: 'Old King Soul → Straid.' },
+      { name: 'Magic Barrier', type: 'Miracle', buff: false, req: '14 FTH', sc: '1 / 2 cast', effect: '+150 elemental defense.', loc: 'Vengarl / Felkin.' },
+      { name: 'Great Magic Barrier', type: 'Miracle', buff: false, req: '28 FTH', sc: '1 / 1 cast', effect: '+250 elemental defense.', loc: 'Wellager / Aldia\'s Keep.' },
+      { name: 'Homeward', type: 'Miracle', buff: false, req: '18 FTH', sc: '1 / 1 cast', effect: 'Return to last bonfire.', loc: 'Licia of Lindelt.' },
+      { name: 'Guidance', type: 'Miracle', buff: false, req: '12 FTH', sc: '1 / 4 cast', effect: 'Reveals hidden messages.', loc: 'Licia of Lindelt.' },
+      { name: 'Sacred Oath', type: 'Miracle', buff: false, req: '28 FTH', sc: '4 / 2 cast', effect: '+50 Phys dmg &amp; +75 Defense.', loc: 'Velstadt Soul → Straid.' },
+      { name: 'Unveil', type: 'Miracle', buff: false, req: '13 FTH', sc: '1 / 4 cast', effect: 'Tracks nearest enemy.', loc: 'Straid.' },
+      { name: 'Perseverance', type: 'Miracle', buff: false, req: '16 FTH', sc: '1 / 4 cast', effect: 'Boosts status resistances.', loc: 'Cromwell.' },
+      { name: 'Sunlight Blade', type: 'Miracle', buff: true, req: '36 FTH', sc: '1 / 1 cast', effect: '<strong>+50 Lightning &amp; +30%</strong> total Lightning dmg (max 99s @ 54 FTH).', loc: 'Shrine of Amana iron chest.' },
+      { name: 'Denial (DLC)', type: 'Miracle', buff: false, req: '24 FTH', sc: '2 / 1 cast', effect: 'Survive 1 fatal hit with 1 HP.', loc: 'DLC 1: Shulva.' },
+      { name: 'Splintering Lightning Spear (DLC)', type: 'Miracle', buff: false, req: '38 FTH', sc: '1 / 2 cast', effect: 'Splitting lightning spear.', loc: 'DLC 3: Frozen Eleum Loyce.' },
+      { name: 'Dark Orb', type: 'Hex', buff: false, req: '12 INT / 10 FTH', sc: '1 / 20 cast', effect: 'OP PvE Hex: high cast count &amp; poise break.', loc: 'Felkin &amp; Straid.' },
+      { name: 'Dark Hail', type: 'Hex', buff: false, req: '19 INT / 12 FTH', sc: '1 / 4 cast', effect: 'Dark shotgun blast vs big bosses.', loc: 'Magerold / Straid.' },
+      { name: 'Dark Fog', type: 'Hex', buff: false, req: '25 INT / 14 FTH', sc: '1 / 2 cast', effect: 'Fastest ranged poison cloud.', loc: 'The Gutter / Straid.' },
+      { name: 'Affinity', type: 'Hex', buff: false, req: '40 INT / 24 FTH', sc: '3 / 3 cast', effect: 'Dark Homing Soulmass.', loc: 'Straid / drop.' },
+      { name: 'Dead Again', type: 'Hex', buff: false, req: '22 INT / 20 FTH', sc: '1 / 3 cast', effect: 'Detonates nearby corpses.', loc: 'Chloanne / Aldia\'s Keep.' },
+      { name: 'Dark Weapon', type: 'Hex', buff: true, req: '16 INT / 14 FTH', sc: '1 / 4 cast', effect: '<strong>+50 Dark &amp; +30%</strong> total Dark dmg (max 99s @ 24 INT).', loc: 'Felkin (Huntsman\'s Copse).' },
+      { name: 'Whisper of Despair', type: 'Hex', buff: false, req: '24 INT / 18 FTH', sc: '1 / 2 cast', effect: 'Lowers enemy Phys Defense.', loc: 'Grave of Saints.' },
+      { name: 'Repel', type: 'Hex', buff: false, req: '35 INT / 27 FTH', sc: '2 / 2 cast', effect: 'Temp invincibility (~1.5s).', loc: 'Giant Lord Soul → Straid.' },
+      { name: 'Twisted Barricade', type: 'Hex', buff: false, req: '38 INT / 25 FTH', sc: '2 / 3 cast', effect: 'Deflects enemy spells.', loc: 'Doors of Pharros.' },
+      { name: 'Numbness', type: 'Hex', buff: false, req: '42 INT / 30 FTH', sc: '2 / 2 cast', effect: '-35% dmg taken, narrows vision.', loc: 'Old Dead One Soul → Straid.' },
+      { name: 'Scraps of Life', type: 'Hex', buff: false, req: '8 INT / 12 FTH', sc: '1 / 4 cast', effect: 'AoE dark pillars knockdown.', loc: 'Cromwell / The Gutter.' },
+      { name: 'Darkstorm', type: 'Hex', buff: false, req: '12 INT / 21 FTH', sc: '2 / 3 cast', effect: 'AoE dark orb storm.', loc: 'Magerold / Grave of Saints.' },
+      { name: 'Resonant Soul', type: 'Hex', buff: false, req: '10 INT / 18 FTH', sc: '1 / 20 cast', effect: 'Fast Dark orb (100 souls/cast).', loc: 'Felkin.' },
+      { name: 'Great Resonant Soul', type: 'Hex', buff: false, req: '13 INT / 26 FTH', sc: '2 / 8 cast', effect: 'Brutal Dark nuke (500 souls/cast).', loc: 'Felkin / Pilgrims R1.' },
+      { name: 'Climax', type: 'Hex', buff: false, req: '30 INT / 47 FTH', sc: '4 / 3 cast', effect: 'Strongest 1-hit Hex (up to 5000 souls).', loc: 'Pilgrims of Dark R3.' },
+      { name: 'Resonant Flesh', type: 'Hex', buff: false, req: '11 INT / 19 FTH', sc: '2 / 2 cast', effect: 'Boosts max HP temporarily.', loc: 'Felkin.' },
+      { name: 'Resonant Weapon', type: 'Hex', buff: true, req: '15 INT / 24 FTH', sc: '2 / 4 cast', effect: '<strong>+50 Dark &amp; +35%</strong> (60s, 2000 souls/cast).', loc: 'Felkin.' },
+      { name: 'Lifedrain Patch', type: 'Hex', buff: false, req: '20 INT / 35 FTH', sc: '2 / 1 cast', effect: 'DoT dark circle (hurts self too!).', loc: 'Darklurker Soul → Straid.' },
+      { name: 'Profound Still', type: 'Hex', buff: false, req: '20 INT / 42 FTH', sc: '2 / 1 cast', effect: 'Silences nearby casters.', loc: 'Grandahl / Dark Chasm.' },
+      { name: 'Dark Greatsword (DLC)', type: 'Hex', buff: false, req: '55 INT / 29 FTH', sc: '2 / 2 cast', effect: 'Giant dark blade + wave.', loc: 'DLC 3: Frozen Eleum Loyce.' },
+      { name: 'Recollection (DLC)', type: 'Hex', buff: false, req: '22 INT / 22 FTH', sc: '1 / 3 cast', effect: 'Volley of homing dark orbs.', loc: 'DLC 2: Brume Tower.' },
+      { name: 'Dark Dance (DLC)', type: 'Hex', buff: false, req: '24 INT / 38 FTH', sc: '2 / 2 cast', effect: 'Circular dark orb blast.', loc: 'DLC 3: Frozen Eleum Loyce.' },
+      { name: 'Promised Walk of Peace (DLC)', type: 'Hex', buff: false, req: '28 INT / 40 FTH', sc: '2 / 1 cast', effect: 'Weighs down nearby enemies.', loc: 'DLC 1: Shulva.' },
+      { name: 'Fireball', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 8 cast', effect: 'Basic fireball, no stat req.', loc: 'Rosabeth / No-Man\'s Wharf.' },
+      { name: 'Fire Orb', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 5 cast', effect: 'Stronger fireball.', loc: 'Rosabeth / Huntsman\'s Copse.' },
+      { name: 'Great Fireball', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 3 cast', effect: 'Large fire explosion.', loc: 'Tseldora.' },
+      { name: 'Great Chaos Fireball', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '2 / 3 cast', effect: 'Fireball + lava pool.', loc: 'Wellager (NG++) / BoB R3.' },
+      { name: 'Firestorm', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 3 cast', effect: 'Random fire pillars.', loc: 'Titchy Gren.' },
+      { name: 'Fire Tempest', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'Stronger Firestorm.', loc: 'Shrine of Amana.' },
+      { name: 'Chaos Storm', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '2 / 1 cast', effect: 'Strongest fire + lava pillars.', loc: 'Iron Keep (lava chest).' },
+      { name: 'Combustion', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 12 cast', effect: 'Fast close-range fire blast.', loc: 'Rosabeth / Huntsman\'s Copse.' },
+      { name: 'Great Combustion', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 5 cast', effect: 'High damage Combustion.', loc: 'Titchy Gren / Drangleic Castle.' },
+      { name: 'Fire Whip', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 4 cast', effect: 'Multi-hit fire stream.', loc: 'Titchy Gren / Belfry Sol.' },
+      { name: 'Poison Mist', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'AoE poison cloud.', loc: 'Rosabeth / Harvest Valley.' },
+      { name: 'Toxic Mist', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 1 cast', effect: 'Faster Toxic cloud.', loc: 'Royal Rat Vanguard Soul → Straid.' },
+      { name: 'Acid Surge', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'Degrades armor durability.', loc: 'Royal Rat Authority Soul → Straid.' },
+      { name: 'Lingering Flame', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 3 cast', effect: 'Floating proximity fire mine.', loc: 'Straid.' },
+      { name: 'Flame Swathe', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'Delayed high-damage blast.', loc: 'Straid / Belfry Sol.' },
+      { name: 'Forbidden Sun', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '3 / 1 cast', effect: 'Fastest nuke fireball.', loc: 'Navlaan questline.' },
+      { name: 'Flame Weapon', type: 'Pyromancy', buff: true, req: '0 INT / 0 FTH', sc: '1 / 4 cast', effect: '<strong>+50 Fire &amp; +15%</strong> total Fire dmg (99s flat).', loc: 'Old Witch Soul (Lost Sinner NG+) → Straid.' },
+      { name: 'Flash Sweat', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: '+300 Fire Defense (OP for Iron Keep!).', loc: 'Rosabeth.' },
+      { name: 'Iron Flesh', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'Huge armor &amp; poise, slows movement.', loc: 'Rosabeth.' },
+      { name: 'Warmth', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 4 cast', effect: 'Creates healing fire orb.', loc: 'Grave of Saints / Agdayne.' },
+      { name: 'Immolation', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 2 cast', effect: 'Burns self to damage nearby foes.', loc: 'Belfry Sol.' },
+      { name: 'Dance of Fire (DLC)', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 4 cast', effect: 'Sweeping fire wall.', loc: 'DLC 2: Brume Tower.' },
+      { name: 'Fire Snake (DLC)', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '1 / 3 cast', effect: 'Line of erupting fire pillars.', loc: 'DLC 2: Brume Tower.' },
+      { name: 'Outcry (DLC)', type: 'Pyromancy', buff: false, req: '0 INT / 0 FTH', sc: '2 / 1 cast', effect: 'Strongest Dark+Fire pillar storm.', loc: 'Soul of Nadalia → Straid.' }
+    ];
+
+    const STATS = [
+      { s: 'VGR', f: 'Max HP', c: '20 / 50', t: 'Reach 20 early.' },
+      { s: 'END', f: 'Stamina', c: '20', t: 'Soft cap 20.' },
+      { s: 'VIT', f: 'Equip Load', c: '29 / 49', t: 'Keep ≤60 max load for Flynn\'s Ring.' },
+      { s: 'ATN', f: 'Slots & Cast Speed', c: '20 / 30 / 40', t: 'Essential for casters.' },
+      { s: 'ADP', f: 'Agility (i-frames)', c: '96–105 AGL', t: 'Most important beginner stat.' },
+      { s: 'INT / FTH', f: 'Magic / Miracle / Dark', c: '30 / 40 / 50', t: 'Dark scales with the lower one.' }
+    ];
+
+    const ELEMENTS = [
+      { n: 'Magic (INT)', c: 'border-sky-500/40 from-sky-950/35 to-slate-950 text-sky-300', d: 'Great in base game; resisted in DLCs.' },
+      { n: 'Lightning (FTH)', c: 'border-yellow-500/40 from-yellow-950/35 to-slate-950 text-yellow-300', d: 'Most consistent in base game.' },
+      { n: 'Fire (INT+FTH)', c: 'border-orange-500/40 from-orange-950/35 to-slate-950 text-orange-300', d: 'Flexible with no stat req.' },
+      { n: 'Dark (Min INT/FTH)', c: 'border-purple-500/40 from-purple-950/35 to-slate-950 text-purple-300', d: 'Brutal damage via Hexes.' }
+    ];
+
+    // =========================================================================
+    // GEMINI LIVE ASSISTANT: CLOUDFLARE WORKER PROXY
+    // =========================================================================
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    const GEMINI_PROXY_URL = 'https://ds2-gemini-proxy.marigamingstore.workers.dev/';
+
+    const STORE_KEY = 'ds2_sotfs_github_wiki_v4';
+    let state = {
+      platform: 'ps3',
+      lang: 'en',
+      activeTab: 'walkthrough',
+      lastAreaId: 'things-betwixt',
+      checks: {},
+      notes: {},
+      chatHistory: [],
+      lastKeyIndex: -1,
+      user: null,
+      lastSync: null
+    };
+    let wtFilter = 'all';
+    let currentSpellFilter = 'all';
+
+    function pickRandomNonRepeatingKeyIndex(excludeIndex = -1) {
+      return 0;
+    }
+
+    function buildSystemPrompt() {
+      const area = AREAS.find(a => a.id === state.lastAreaId) || AREAS[0];
+      const platformText = state.platform === 'ps3' ? 'PS3 / Xbox 360 (Original)' : 'PC / PS4 / Xbox One (SotFS Updated)';
+      const langName = LANG_NAMES[state.lang] || 'English';
+      return [
+        `You are an accurate, concise, friendly Dark Souls 2: Scholar of the First Sin walkthrough assistant. ALWAYS reply strictly in ${langName}.`,
+        `Active platform: ${platformText}. Current area: ${area.title} (Step ${area.num}).`,
+        'Important lore fact: Lucatiel of Mirrah moves to Majula/progresses after talking to her at her locations (No-Man\'s Wharf, Lost Bastille, Earthen Peak, Black Gulch) and summoning her for 3 surviving boss fights, then speaking to her at Aldia\'s Keep.',
+        'Always mention PS3 vs PC/PS4/XOne differences when relevant (e.g., Dull Ember is in Iron Keep on PS3 vs The Lost Bastille on PC/PS4/XOne; DLC keys are auto-granted on PS3).'
+      ].join(' ');
+    }
+
+    function getLocalFallbackAnswer(question) {
+      const q = question.toLowerCase();
+      if (q.includes('lucatiel') || q.includes('milenia') || q.includes('majula')) {
+        return state.lang === 'id'
+          ? '<strong>Quest Lucatiel of Mirrah:</strong> Ajak bicara di lokasinya (<em>No-Man\'s Wharf</em>, <em>Lost Bastille</em>, <em>Earthen Peak</em>, <em>Black Gulch</em>), summon &amp; menangkan 3 boss bersamanya (pastikan hidup), lalu temui di <em>Aldia\'s Keep</em> untuk dapat armor &amp; pedangnya.'
+          : '<strong>Lucatiel of Mirrah Quest:</strong> Speak to her at her locations (<em>No-Man\'s Wharf</em>, <em>Lost Bastille</em>, <em>Earthen Peak</em>, <em>Black Gulch</em>), summon her and win 3 boss fights with her alive, then speak to her at <em>Aldia\'s Keep</em> for her armor &amp; sword.';
+      }
+      if (q.includes('dull ember')) {
+        return state.platform === 'ps3'
+          ? 'PS3: <strong>Dull Ember</strong> is in <strong>Iron Keep</strong> (jump to the broken staircase ledge outside Smelter Demon).'
+          : 'PC / PS4 / XOne: <strong>Dull Ember</strong> is in <strong>The Lost Bastille</strong> (chest near Tower Apart bonfire).';
+      }
+      if (q.includes('dark weapon') || q.includes('infuse') || q.includes('buff')) {
+        return '<strong>Dark Weapon</strong> (Felkin, 16 INT / 14 FTH): +50 Dark &amp; +30% total Dark dmg (max 99s @ 24 INT). Cast counts stack per attuned copy.';
+      }
+      return 'Offline/fallback mode active. Check the Walkthrough, Weapons, or Spells tabs for complete details on your active area.';
+    }
+
+    async function callGeminiWithRotation(userText) {
+      const payload = {
+        systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+        contents: [
+          ...state.chatHistory.slice(-8).map(m => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.text }]
+          })),
+          { role: 'user', parts: [{ text: userText }] }
+        ]
+      };
+
+      const attempt = async () => {
+        const res = await fetch(GEMINI_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = new Error(`HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return res.json();
+      };
+
+      try {
+        const data = await attempt();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response');
+        updateAssistantBadges();
+        return text;
+      } catch (err) {
+        updateAssistantBadges();
+        return getLocalFallbackAnswer(userText);
+      }
+    }
+
+    function updateAssistantBadges() {
+      const area = AREAS.find(a => a.id === state.lastAreaId) || AREAS[0];
+      document.getElementById('ai-platform-badge').textContent = state.platform === 'ps3' ? 'PS3 / X360' : 'PC / PS4 / XOne';
+      document.getElementById('ai-area-badge').textContent = area.title;
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('ai-messages');
+      if (!state.chatHistory.length) {
+        box.innerHTML = `<div class="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5 text-xs leading-relaxed text-emerald-100">${t('aiWelcome')}</div>`;
+        return;
+      }
+      box.innerHTML = state.chatHistory.map(m => {
+        const isUser = m.role === 'user';
+        return `<div class="flex ${isUser ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${isUser ? 'bg-amber-500/20 border border-amber-500/40 text-amber-100' : 'bg-slate-900 border border-slate-700/80 text-slate-200'}">${m.text.replace(/\n/g, '<br/>')}</div></div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // STORAGE, AUTH SYNC, FULL-APP LANGUAGE SWITCH & RENDERERS
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state = {
+            ...state,
+            platform: p.platform === 'pc' ? 'pc' : 'ps3',
+            lang: UI_I18N[p.lang] ? p.lang : 'en',
+            activeTab: p.activeTab || 'walkthrough',
+            lastAreaId: p.lastAreaId || 'things-betwixt',
+            checks: p.checks || {},
+            notes: p.notes || {},
+            chatHistory: Array.isArray(p.chatHistory) ? p.chatHistory : [],
+            lastKeyIndex: typeof p.lastKeyIndex === 'number' ? p.lastKeyIndex : -1,
+            user: p.user || null,
+            lastSync: p.lastSync || null
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        if (state.user) {
+          localStorage.setItem(`${STORE_KEY}_user_${state.user}`, JSON.stringify(state));
+        }
+      } catch (e) {}
+    }
+
+    function updateAuthUI() {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('auth-btn-label');
+      const loggedOut = document.getElementById('auth-logged-out');
+      const loggedIn = document.getElementById('auth-logged-in');
+      if (state.user) {
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+        label.textContent = state.user;
+        loggedOut.classList.add('hidden');
+        loggedIn.classList.remove('hidden');
+        document.getElementById('auth-user-display').textContent = state.user;
+        document.getElementById('auth-last-sync').textContent = `${t('synced')}: ${state.lastSync || 'Just now'}`;
+      } else {
+        dot.className = 'h-2 w-2 rounded-full bg-slate-500';
+        label.textContent = t('loginSync');
+        loggedOut.classList.remove('hidden');
+        loggedIn.classList.add('hidden');
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function getAreaStats(area) {
+      const d = getAreaData(area);
+      const total = d.mainTasks.length + d.optionalTasks.length;
+      let done = 0;
+      d.mainTasks.forEach((_, i) => { if (state.checks[`${area.id}-m-${i}`]) done++; });
+      d.optionalTasks.forEach((_, i) => { if (state.checks[`${area.id}-o-${i}`]) done++; });
+      return { total, done };
+    }
+
+    function updateOverallProgress() {
+      let total = 0, done = 0;
+      AREAS.forEach(a => { const s = getAreaStats(a); total += s.total; done += s.done; });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('overall-progress-text').textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = UI_I18N[lang] ? lang : 'en';
+      document.documentElement.lang = state.lang;
+      document.getElementById('lang-select').value = state.lang;
+      saveState();
+
+      // Static text bindings
+      document.getElementById('header-title-suffix').textContent = t('titleSuffix');
+      document.getElementById('header-subtitle-prefix').textContent = t('subtitlePrefix');
+      document.getElementById('mob-areas-btn-label').textContent = t('areasBtn');
+      document.getElementById('lbl-progress').textContent = t('progress');
+      document.getElementById('resume-btn').textContent = t('resume');
+      document.getElementById('lbl-import').textContent = t('import');
+      document.getElementById('tab-lbl-walkthrough').textContent = t('tabWalkthrough');
+      document.getElementById('tab-lbl-weapons').textContent = t('tabWeapons');
+      document.getElementById('tab-lbl-gear').textContent = t('tabGear');
+      document.getElementById('tab-lbl-spells').textContent = t('tabSpells');
+      document.getElementById('tab-lbl-mechanics').textContent = t('tabMechanics');
+      document.getElementById('mob-lbl-walkthrough').textContent = t('mobWalkthrough');
+      document.getElementById('mob-lbl-weapons').textContent = t('mobWeapons');
+      document.getElementById('mob-lbl-gear').textContent = t('mobGear');
+      document.getElementById('mob-lbl-spells').textContent = t('mobSpells');
+      document.getElementById('mob-lbl-mechanics').textContent = t('mobMechanics');
+      document.getElementById('sidebar-title').textContent = t('sidebarTitle');
+      document.getElementById('close-sidebar-btn').textContent = t('close');
+      document.getElementById('wt-search').placeholder = t('wtSearch');
+      document.getElementById('wt-flt-all').textContent = t('wtAll');
+      document.getElementById('wt-flt-todo').textContent = t('wtTodo');
+      document.getElementById('wt-flt-done').textContent = t('wtDone');
+      document.getElementById('wpn-calc-title').textContent = t('wpnCalcTitle');
+      document.getElementById('wpn-calc-sub').textContent = t('wpnCalcSub');
+      document.getElementById('lbl-base-dmg').textContent = t('baseDmgLbl');
+      document.getElementById('lbl-inf-type').textContent = t('infTypeLbl');
+      document.getElementById('lbl-inf-buff').textContent = t('infBuffLbl');
+      document.querySelector('#inf-buff option[value="none"]').textContent = t('noBuff');
+      document.getElementById('wpn-db-title').textContent = t('wpnDbTitle');
+      document.getElementById('wpn-db-sub').textContent = t('wpnDbSub');
+      document.getElementById('wpn-search').placeholder = t('wpnSearchPh');
+      document.querySelector('#wpn-filter option[value="all"]').textContent = t('allCat');
+      document.getElementById('th-wpn-name').textContent = t('thWpnName');
+      document.getElementById('th-wpn-cat').textContent = t('thWpnCat');
+      document.getElementById('th-wpn-dmg').textContent = t('thWpnDmg');
+      document.getElementById('th-wpn-scale').textContent = t('thWpnScale');
+      document.getElementById('th-wpn-req').textContent = t('thWpnReq');
+      document.getElementById('th-wpn-loc').textContent = t('thWpnLoc');
+      document.getElementById('inf-ref-title').textContent = t('infRefTitle');
+      document.getElementById('gear-title').textContent = t('gearTitle');
+      document.getElementById('gear-sub').textContent = t('gearSub');
+      document.getElementById('gear-search').placeholder = t('gearSearchPh');
+      document.querySelector('#gear-filter option[value="all"]').textContent = t('allTypes');
+      document.getElementById('armor-sec-title').textContent = t('armorSecTitle');
+      document.getElementById('rings-sec-title').textContent = t('ringsSecTitle');
+      document.getElementById('spells-title').textContent = t('spellsTitle');
+      document.getElementById('spell-search').placeholder = t('spellSearchPh');
+      document.querySelector('.spell-filter-btn[data-spell-filter="all"]').textContent = t('wtAll');
+      document.querySelector('.spell-filter-btn[data-spell-filter="Buff"]').textContent = t('buffBadge');
+      document.getElementById('spell-info-box').innerHTML = t('spellInfo');
+      document.getElementById('th-sp-name').textContent = t('thSpName');
+      document.getElementById('th-sp-type').textContent = t('thSpType');
+      document.getElementById('th-sp-req').textContent = t('thSpReq');
+      document.getElementById('th-sp-sc').textContent = t('thSpSc');
+      document.getElementById('th-sp-eff').textContent = t('thSpEff');
+      document.getElementById('th-sp-loc').textContent = t('thSpLoc');
+      document.getElementById('mech-builds-title').textContent = t('mechBuildsTitle');
+      document.getElementById('mech-agl-title').textContent = t('mechAglTitle');
+      document.getElementById('mech-agl-badge').textContent = t('mechAglBadge');
+      document.getElementById('th-st-stat').textContent = t('thStStat');
+      document.getElementById('th-st-func').textContent = t('thStFunc');
+      document.getElementById('th-st-cap').textContent = t('thStCap');
+      document.getElementById('th-st-tip').textContent = t('thStTip');
+      document.getElementById('mech-elem-title').textContent = t('mechElemTitle');
+      document.getElementById('footer-text').textContent = t('footerText');
+      document.getElementById('ai-fab-label').textContent = t('aiFab');
+      document.getElementById('ai-panel-title').textContent = t('aiTitle');
+      document.getElementById('ai-clear-btn').textContent = t('aiClear');
+      document.getElementById('ai-close-btn').textContent = t('aiClose');
+      document.getElementById('ai-input').placeholder = t('aiInputPh');
+      document.getElementById('ai-send-btn').textContent = t('aiSend');
+      document.getElementById('auth-modal-title').textContent = t('authTitle');
+      document.getElementById('auth-modal-sub').textContent = t('authSub');
+      document.getElementById('auth-name-input').placeholder = t('authPh');
+      document.getElementById('auth-login-submit').textContent = t('authBtn');
+      document.getElementById('auth-sync-now').textContent = t('authSyncNow');
+      document.getElementById('auth-logout-btn').textContent = t('authLogout');
+      document.getElementById('auth-close-btn').textContent = t('close');
+      document.getElementById('reset-modal-title').textContent = t('resetTitle');
+      document.getElementById('reset-modal-sub').textContent = t('resetSub');
+      document.getElementById('cancel-reset').textContent = t('cancel');
+      document.getElementById('confirm-reset').textContent = t('confirmReset');
+
+      // Re-render AI quick chips in current language
+      const chipsBar = document.getElementById('ai-chips-bar');
+      chipsBar.innerHTML = t('chips').map(c => `<button data-prompt="${c.prompt.replace(/"/g, '&quot;')}" class="ai-chip shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-200 hover:border-emerald-500/50 hover:text-emerald-200">${c.label}</button>`).join('');
+      chipsBar.querySelectorAll('.ai-chip').forEach(ch => ch.addEventListener('click', () => window.__sendPrompt && window.__sendPrompt(ch.dataset.prompt)));
+
+      // Re-render every dynamic section
+      updateAuthUI();
+      applyPlatformUI();
+      renderWalkthrough();
+      initInfusionCalc();
+      renderWeapons();
+      renderGear();
+      renderSpells();
+      renderMechanics();
+      renderChatMessages();
+    }
+
+    function applyPlatformUI() {
+      const isPs3 = state.platform === 'ps3';
+      document.getElementById('header-platform-label').textContent = isPs3 ? t('platPs3Tag') : t('platPcTag');
+      document.querySelectorAll('.platform-btn').forEach(b => b.classList.toggle('active', b.dataset.platform === state.platform));
+      const lastArea = AREAS.find(a => a.id === state.lastAreaId) || AREAS[0];
+      document.getElementById('platform-overview-box').innerHTML = `
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">${isPs3 ? t('platPs3Tag') : t('platPcTag')}</span>
+            <h2 class="font-souls mt-1 text-base font-bold text-white sm:text-lg">${isPs3 ? t('platPs3Title') : t('platPcTitle')}</h2>
+            <p class="mt-0.5 text-xs text-slate-300">${isPs3 ? t('platPs3Desc') : t('platPcDesc')}</p>
+          </div>
+          <button id="banner-resume-btn" class="shrink-0 rounded-xl border border-amber-500/60 bg-amber-500/20 px-3.5 py-2.5 text-xs font-bold text-amber-200 hover:bg-amber-500/30">${t('resumeArea')} ${lastArea.title}</button>
+        </div>
+      `;
+      document.getElementById('banner-resume-btn').addEventListener('click', () => jumpToArea(state.lastAreaId));
+      document.getElementById('calc-dull-ember-badge').textContent = isPs3 ? 'Dull Ember (PS3): Iron Keep' : 'Dull Ember (PC/PS4): Bastille';
+      updateAssistantBadges();
+    }
+
+    function renderSidebar() {
+      const box = document.getElementById('sidebar-links');
+      box.innerHTML = AREAS.map(a => {
+        const { total, done } = getAreaStats(a);
+        const full = done === total && total > 0;
+        return `<button data-jump="${a.id}" class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs transition hover:bg-slate-800/80 ${state.lastAreaId === a.id ? 'bg-amber-500/15 text-amber-200' : 'text-slate-300'}"><span class="truncate"><span class="mr-1.5 font-mono text-[10px] text-slate-500">${a.num}</span>${a.title}</span><span class="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${full ? 'bg-amber-500/25 text-amber-200' : 'bg-slate-800 text-slate-400'}">${done}/${total}</span></button>`;
+      }).join('');
+      box.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => { jumpToArea(btn.dataset.jump); closeMobileSidebar(); }));
+    }
+
+    function jumpToArea(id) {
+      switchTab('walkthrough');
+      state.lastAreaId = id;
+      saveState();
+      renderSidebar();
+      updateAssistantBadges();
+      setTimeout(() => { const el = document.getElementById(`area-${id}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+
+    function renderWalkthrough() {
+      const container = document.getElementById('walkthrough-container');
+      const q = (document.getElementById('wt-search').value || '').toLowerCase().trim();
+      container.innerHTML = '';
+      const filtered = AREAS.filter(a => {
+        const d = getAreaData(a);
+        const { total, done } = getAreaStats(a);
+        const isDone = done === total && total > 0;
+        if (wtFilter === 'todo' && isDone) return false;
+        if (wtFilter === 'done' && !isDone) return false;
+        if (!q) return true;
+        return [a.title, d.routeFrom, d.keyReq, d.nextTo, d.npc, d.boss, d.diff.ps3, d.diff.pc, ...d.mainTasks, ...d.optionalTasks].join(' ').toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center text-sm text-slate-400">${t('noAreaMatch')}</div>`;
+        updateOverallProgress();
+        renderSidebar();
+        return;
+      }
+
+      filtered.forEach(a => {
+        const d = getAreaData(a);
+        const groupLabel = t('groups')[a.groupKey] || a.groupKey;
+        const { total, done } = getAreaStats(a);
+        const allDone = done === total && total > 0;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const card = document.createElement('article');
+        card.id = `area-${a.id}`;
+        card.className = `area-card scroll-mt-32 overflow-hidden rounded-2xl border bg-gradient-to-br shadow-xl transition ${a.colors.border} ${a.colors.bg} ${allDone ? 'all-done' : ''}`;
+        const mainHtml = d.mainTasks.map((task, i) => `<label class="flex cursor-pointer items-start gap-2.5 rounded-xl bg-black/25 p-2.5 text-xs leading-relaxed text-slate-200 hover:bg-black/40"><input type="checkbox" class="sub-check mt-0.5 h-4 w-4 shrink-0 accent-amber-500" data-area="${a.id}" data-key="${a.id}-m-${i}" ${state.checks[`${a.id}-m-${i}`] ? 'checked' : ''} /><span>${task}</span></label>`).join('');
+        const optHtml = d.optionalTasks.map((task, i) => `<label class="flex cursor-pointer items-start gap-2.5 rounded-xl bg-sky-950/20 p-2.5 text-xs leading-relaxed text-slate-200 hover:bg-sky-950/35"><input type="checkbox" class="sub-check mt-0.5 h-4 w-4 shrink-0 accent-sky-400" data-area="${a.id}" data-key="${a.id}-o-${i}" ${state.checks[`${a.id}-o-${i}`] ? 'checked' : ''} /><span>${task}</span></label>`).join('');
+        card.innerHTML = `
+          <div class="relative overflow-hidden border-b border-white/10">
+            <img src="${a.banner}" alt="${a.title}" class="banner-svg-img h-36 w-full object-cover sm:h-44" />
+            <span class="absolute left-3 top-3 rounded-lg px-2.5 py-1 text-xs font-bold backdrop-blur-sm ${a.colors.badge}">AREA ${a.num}</span>
+            <span class="absolute right-3 top-3 rounded-full border border-white/20 bg-slate-950/80 px-3 py-1 text-[11px] font-bold ${allDone ? 'text-amber-300' : 'text-slate-200'}">${done}/${total} (${pct}%)</span>
+          </div>
+          <div class="space-y-4 p-4 sm:p-5">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div><span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${groupLabel}</span><h3 class="font-souls text-xl font-bold text-white">${a.title}</h3></div>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800 sm:w-32"><div class="h-full rounded-full" style="width:${pct}%;background:${a.colors.accent}"></div></div>
+            </div>
+            <div class="rounded-xl border border-amber-500/30 bg-black/35 p-3.5 text-xs leading-relaxed space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-amber-300">${t('routeHeader')}</div>
+              <div><strong class="text-emerald-300">${t('fromPrev')}</strong> ${d.routeFrom}</div>
+              <div><strong class="text-amber-200">${t('keyReq')}</strong> ${d.keyReq}</div>
+              <div><strong class="text-sky-300">${t('nextTo')}</strong> ${d.nextTo}</div>
+            </div>
+            <div class="grid gap-4 lg:grid-cols-2">
+              <div><h4 class="mb-2 text-[11px] font-bold uppercase tracking-wider text-amber-200">${t('mainMission')}</h4><div class="space-y-1.5">${mainHtml}</div></div>
+              <div><h4 class="mb-2 text-[11px] font-bold uppercase tracking-wider text-sky-300">${t('optMission')}</h4><div class="space-y-1.5">${optHtml}</div></div>
+            </div>
+            <div class="grid gap-3 md:grid-cols-2 text-xs">
+              <div class="rounded-xl border border-white/10 bg-slate-950/60 p-3"><span class="font-bold text-emerald-300">${t('npcLabel')}</span> <span class="text-slate-300">${d.npc}</span></div>
+              <div class="rounded-xl border border-rose-500/25 bg-rose-950/20 p-3"><span class="font-bold text-rose-300">${t('bossLabel')}</span> <span class="text-slate-300">${d.boss}</span></div>
+            </div>
+            <div class="rounded-xl border border-amber-500/35 bg-amber-950/25 p-3 text-xs text-amber-100"><strong class="text-amber-300">${state.platform === 'ps3' ? 'PS3 / X360:' : 'PC / PS4 / XOne:'}</strong> ${state.platform === 'ps3' ? d.diff.ps3 : d.diff.pc}</div>
+            <textarea data-note="${a.id}" rows="2" class="area-note w-full rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:border-amber-500/60 focus:outline-none" placeholder="${t('notePh')}">${state.notes[a.id] || ''}</textarea>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.sub-check').forEach(cb => cb.addEventListener('change', e => {
+        state.checks[e.target.dataset.key] = e.target.checked;
+        state.lastAreaId = e.target.dataset.area;
+        saveState();
+        renderWalkthrough();
+        applyPlatformUI();
+      }));
+      container.querySelectorAll('.area-note').forEach(ta => ta.addEventListener('input', e => {
+        state.notes[e.target.dataset.note] = e.target.value;
+        state.lastAreaId = e.target.dataset.note;
+        saveState();
+      }));
+      updateOverallProgress();
+      renderSidebar();
+    }
+
+    function initInfusionCalc() {
+      const sel = document.getElementById('inf-type');
+      const prevVal = sel.value || 'dark';
+      sel.innerHTML = INFUSIONS.map(i => `<option value="${i.id}" ${i.id === prevVal ? 'selected' : ''}>${i.name} (${i.stone})</option>`).join('');
+      document.getElementById('infusion-grid').innerHTML = INFUSIONS.map(i => `<div class="rounded-xl border border-slate-800 bg-slate-950/85 p-3.5 text-xs"><div class="mb-1 flex justify-between"><span class="font-bold text-amber-200">${i.name}</span><span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">${i.stone}</span></div><p class="text-slate-300">${i.note}</p><p class="mt-1.5 text-[11px] text-emerald-300"><strong>${t('bestFor')}</strong> ${i.best}</p></div>`).join('');
+      const calc = () => {
+        const base = Math.max(10, Number(document.getElementById('inf-base-dmg').value) || 230);
+        const type = document.getElementById('inf-type').value;
+        const buff = document.getElementById('inf-buff').value;
+        const inf = INFUSIONS.find(x => x.id === type) || INFUSIONS[0];
+        const phys = Math.round(base * inf.phys), elem = Math.round(base * inf.elem);
+        let bFlat = 0, bPct = 0, bElem = '';
+        if (buff === 'dark') { bFlat = 50; bPct = 0.30; bElem = 'dark'; }
+        if (buff === 'cmw') { bFlat = 50; bPct = 0.30; bElem = 'magic'; }
+        if (buff === 'slb') { bFlat = 50; bPct = 0.30; bElem = 'lightning'; }
+        if (buff === 'flame') { bFlat = 50; bPct = 0.15; bElem = 'fire'; }
+        if (buff === 'resonant') { bFlat = 50; bPct = 0.35; bElem = 'dark'; }
+        const match = buff !== 'none' && inf.id === bElem;
+        const total = phys + (match ? 0 : elem) + (buff === 'none' ? 0 : Math.round(((match ? elem : 0) + bFlat) * (1 + bPct)));
+        document.getElementById('inf-result').innerHTML = `<div class="grid grid-cols-3 gap-2.5 text-center"><div class="rounded-xl border border-slate-800 bg-slate-900 p-3"><div class="text-[10px] text-slate-400">${t('physLabel')}</div><div class="font-souls mt-1 text-xl font-bold text-white">${phys}</div></div><div class="rounded-xl border border-slate-800 bg-slate-900 p-3"><div class="text-[10px] text-slate-400">${inf.eName}</div><div class="font-souls mt-1 text-xl font-bold text-sky-300">${elem}</div></div><div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3"><div class="text-[10px] text-amber-200">${t('totalBuffLabel')}</div><div class="font-souls mt-1 text-xl font-bold text-amber-300">${total}</div></div></div><div class="mt-3 rounded-lg bg-black/30 p-3 text-xs text-slate-300"><strong>${t('stoneLabel')}</strong> ${inf.stone} • <strong>${t('effectLabel')}</strong> ${inf.note}</div>`;
+      };
+      if (!window.__calcBound) {
+        ['inf-base-dmg', 'inf-type', 'inf-buff'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+        window.__calcBound = true;
+      }
+      calc();
+    }
+
+    function renderWeapons() {
+      const q = (document.getElementById('wpn-search').value || '').toLowerCase();
+      const c = document.getElementById('wpn-filter').value;
+      document.getElementById('weapons-tbody').innerHTML = WEAPONS.filter(w => (c === 'all' || w.cat === c) && (!q || (w.name + w.cat + w.loc).toLowerCase().includes(q))).map(w => `<tr class="hover:bg-slate-900/70"><td class="px-4 py-3 font-semibold text-amber-200">${w.name}</td><td class="px-4 py-3 text-slate-300">${w.cat}</td><td class="px-4 py-3 text-slate-200">${w.dmg}</td><td class="px-4 py-3 font-mono text-sky-300">${w.scale}</td><td class="px-4 py-3 text-slate-300">${w.req}</td><td class="px-4 py-3 text-slate-300">${w.loc}</td></tr>`).join('');
+    }
+
+    function renderGear() {
+      const q = (document.getElementById('gear-search').value || '').toLowerCase();
+      const f = document.getElementById('gear-filter').value;
+      const aList = ARMOR_SHIELDS.filter(x => (f === 'all' || x.type === f) && (!q || (x.name + x.effect + x.loc).toLowerCase().includes(q)));
+      const rList = RINGS.filter(x => (f === 'all' || f === 'Ring') && (!q || (x.name + x.effect + x.loc).toLowerCase().includes(q)));
+      document.getElementById('armor-sec').classList.toggle('hidden', !aList.length);
+      document.getElementById('rings-sec').classList.toggle('hidden', !rList.length);
+      document.getElementById('armor-grid').innerHTML = aList.map(x => `<div class="rounded-xl border border-sky-500/30 bg-slate-950/85 p-4 text-xs"><div class="mb-1 flex justify-between"><span class="font-bold text-sky-200">${x.name}</span><span class="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] text-sky-300">${x.type}</span></div><div class="mb-1.5 text-[11px] text-slate-400">${t('defLabel')} ${x.def} • ${t('weightLabel')} ${x.weight}</div><p class="text-slate-200">${x.effect}</p><p class="mt-1.5 text-[11px] text-amber-200"><strong>${t('locLabel')}</strong> ${x.loc}</p></div>`).join('');
+      document.getElementById('rings-grid').innerHTML = rList.map(x => `<div class="rounded-xl border border-amber-500/30 bg-slate-950/85 p-4 text-xs"><h4 class="mb-1 font-bold text-amber-200">${x.name}</h4><p class="text-slate-200">${x.effect}</p><p class="mt-1.5 text-[11px] text-slate-400"><strong class="text-slate-300">${t('locLabel')}</strong> ${x.loc}</p></div>`).join('');
+    }
+
+    function renderSpells() {
+      const q = (document.getElementById('spell-search').value || '').toLowerCase();
+      const f = currentSpellFilter;
+      const badge = { Sorcery: 'bg-sky-500/20 text-sky-300', Hex: 'bg-purple-500/20 text-purple-300', Miracle: 'bg-yellow-500/20 text-yellow-300', Pyromancy: 'bg-orange-500/20 text-orange-300' };
+      const filtered = SPELLS.filter(s => (f === 'all' || (f === 'Buff' ? s.buff : s.type === f)) && (!q || (s.name + s.type + s.effect + s.loc).toLowerCase().includes(q)));
+      const subEl = document.getElementById('spells-sub');
+      if (subEl) subEl.innerHTML = `${t('spellsSubPrefix')} <span id="spell-count-label" class="font-semibold text-amber-300">${filtered.length}/${SPELLS.length}</span> ${t('spellsSubSuffix')}`;
+      document.getElementById('spells-tbody').innerHTML = filtered.map(s => `<tr class="hover:bg-slate-900/70"><td class="px-4 py-3 font-semibold text-white">${s.name}${s.buff ? '<span class="ml-1.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">BUFF</span>' : ''}</td><td class="px-4 py-3"><span class="rounded px-2 py-0.5 text-[10px] font-bold ${badge[s.type]}">${s.type}</span></td><td class="px-4 py-3 text-slate-300">${s.req}</td><td class="px-4 py-3 text-slate-300">${s.sc}</td><td class="px-4 py-3 text-slate-200">${s.effect}</td><td class="px-4 py-3 text-slate-300">${s.loc}</td></tr>`).join('');
+    }
+
+    function renderMechanics() {
+      const isId = state.lang === 'id';
+      document.getElementById('mech-builds-grid').innerHTML = isId ? `
+        <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-950/30 to-slate-950 p-4"><span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Paling Aman</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Knight (Melee)</h3><p class="mt-1 text-xs text-slate-300">HP awal tebal, armor bagus, enak buat belajar timing dodge &amp; shield.</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Gift:</strong> Healing Wares.</li><li><strong>Senjata:</strong> Broadsword / Mace / Rapier.</li><li><strong>Stat:</strong> VGR 20 → END 20 → ADP (96–105 AGL).</li></ul></div>
+        <div class="rounded-2xl border border-sky-500/35 bg-gradient-to-br from-sky-950/30 to-slate-950 p-4"><span class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-300">Jarak Jauh</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Sorcerer (Magic)</h3><p class="mt-1 text-xs text-slate-300">Enak buat bersihin area awal pakai Soul Arrow, bawa senjata cadangan di DLC.</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Gift:</strong> Healing Wares.</li><li><strong>Senjata:</strong> Longsword / Rapier (Raw / Magic).</li><li><strong>Stat:</strong> ATN 20 → INT 30–50 → VGR 20.</li></ul></div>
+        <div class="rounded-2xl border border-purple-500/35 bg-gradient-to-br from-purple-950/30 to-slate-950 p-4"><span class="rounded bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-purple-300">Paling OP Base Game</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Hexer (Dark)</h3><p class="mt-1 text-xs text-slate-300">Naikin INT + FTH seimbang sampai 20/20 (dapat Sunset Staff gratis di Felkin!).</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Combo:</strong> Dark Orb + <strong>Dark-infused + Dark Weapon</strong>.</li><li><strong>Target:</strong> 30 INT / 30 FTH.</li></ul></div>
+      ` : `
+        <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-950/30 to-slate-950 p-4"><span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Safest Start</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Knight (Melee)</h3><p class="mt-1 text-xs text-slate-300">High starting HP and solid armor; ideal for learning dodge timing &amp; shields.</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Gift:</strong> Healing Wares.</li><li><strong>Weapon:</strong> Broadsword / Mace / Rapier.</li><li><strong>Stats:</strong> VGR 20 → END 20 → ADP (96–105 AGL).</li></ul></div>
+        <div class="rounded-2xl border border-sky-500/35 bg-gradient-to-br from-sky-950/30 to-slate-950 p-4"><span class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-300">Ranged</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Sorcerer (Magic)</h3><p class="mt-1 text-xs text-slate-300">Great for clearing early areas with Soul Arrow; bring a physical backup in DLCs.</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Gift:</strong> Healing Wares.</li><li><strong>Backup:</strong> Longsword / Rapier (Raw / Magic).</li><li><strong>Stats:</strong> ATN 20 → INT 30–50 → VGR 20.</li></ul></div>
+        <div class="rounded-2xl border border-purple-500/35 bg-gradient-to-br from-purple-950/30 to-slate-950 p-4"><span class="rounded bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-purple-300">Most OP Base Game</span><h3 class="font-souls mt-2 text-lg font-bold text-white">Hexer (Dark)</h3><p class="mt-1 text-xs text-slate-300">Level INT &amp; FTH evenly to 20/20 to get free Sunset Staff from Felkin!</p><ul class="mt-3 list-disc space-y-1 pl-4 text-xs text-slate-300"><li><strong>Combo:</strong> Dark Orb + <strong>Dark-infused + Dark Weapon</strong>.</li><li><strong>Target:</strong> 30 INT / 30 FTH.</li></ul></div>
+      `;
+      document.getElementById('mech-agl-grid').innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-center"><div class="font-souls text-base font-bold text-slate-300">85 AGL</div><div class="mt-1 text-[11px] text-slate-400">5 i-frames</div></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-center"><div class="font-souls text-base font-bold text-amber-300">92 AGL</div><div class="mt-1 text-[11px] text-slate-400">10 i-frames</div></div>
+        <div class="rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-3 text-center"><div class="font-souls text-base font-bold text-emerald-300">96 AGL</div><div class="mt-1 text-[11px] text-emerald-100/80">11 i-frames (= DS1)</div></div>
+        <div class="rounded-xl border border-amber-500/40 bg-amber-950/30 p-3 text-center"><div class="font-souls text-base font-bold text-amber-300">99–100 AGL</div><div class="mt-1 text-[11px] text-amber-100/80">12 i-frames + Estus</div></div>
+        <div class="col-span-2 rounded-xl border border-sky-500/40 bg-sky-950/30 p-3 text-center sm:col-span-1"><div class="font-souls text-base font-bold text-sky-300">105 AGL</div><div class="mt-1 text-[11px] text-sky-100/80">13 i-frames (Sweet spot)</div></div>
+      `;
+      document.getElementById('stats-tbody').innerHTML = STATS.map(x => `<tr class="hover:bg-slate-900/60"><td class="px-4 py-3 font-bold text-sky-200">${x.s}</td><td class="px-4 py-3 text-slate-200">${x.f}</td><td class="px-4 py-3 font-semibold text-amber-300">${x.c}</td><td class="px-4 py-3 text-slate-300">${x.t}</td></tr>`).join('');
+      document.getElementById('elements-grid').innerHTML = ELEMENTS.map(e => `<div class="rounded-xl border bg-gradient-to-br p-4 text-xs ${e.c}"><h3 class="font-souls mb-1 text-base font-bold">${e.n}</h3><p class="text-slate-200">${e.d}</p></div>`).join('');
+      document.getElementById('mech-core-grid').innerHTML = `
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/85 p-4"><h3 class="font-souls mb-1.5 text-base font-bold text-amber-200">Hollowing &amp; Human Effigy</h3><p class="text-slate-300">${isId ? 'Max HP turun sampai <strong>50%</strong> saat Hollow (pakai <strong>Ring of Binding</strong> biar mentok <strong>75%</strong>). Pakai <em>Human Effigy</em> untuk summon.' : 'Max HP drops to <strong>50%</strong> when Hollow (use <strong>Ring of Binding</strong> to cap at <strong>75%</strong>). Use a <em>Human Effigy</em> to restore humanity &amp; summon.'}</p></div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/85 p-4"><h3 class="font-souls mb-1.5 text-base font-bold text-sky-200">Soul Memory (SM)</h3><p class="text-slate-300">${isId ? 'Total semua soul yang pernah didapat. Syarat alternatif buka <strong>Shrine of Winter</strong> adalah 1 juta SM di NG.' : 'Total souls ever acquired. Alternative requirement to open <strong>Shrine of Winter</strong> in NG is 1,000,000 SM.'}</p></div>
+        <div class="rounded-2xl border border-rose-500/40 bg-rose-950/25 p-4"><h3 class="font-souls mb-1.5 text-base font-bold text-rose-200">Bonfire Ascetic</h3><p class="text-slate-300">${isId ? 'Menaikkan area bonfire ke <strong>NG+ berikutnya secara permanen</strong>. Respawn boss, peti besi &amp; loot NG+.' : 'Permanently pushes that bonfire area to the <strong>next NG+ cycle</strong>. Respawns boss, iron chests &amp; NG+ loot.'}</p></div>
+      `;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-btn, .mob-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabId}`));
+    }
+
+    function closeMobileSidebar() {
+      const s = document.getElementById('area-sidebar');
+      s.classList.add('hidden'); s.classList.remove('flex');
+      document.getElementById('sidebar-overlay').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab(state.activeTab);
+      applyLanguage(state.lang);
+
+      document.getElementById('lang-select').addEventListener('change', e => applyLanguage(e.target.value));
+      document.querySelectorAll('.tab-btn, .mob-nav-btn').forEach(b => b.addEventListener('click', () => { switchTab(b.dataset.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      document.querySelectorAll('.platform-btn').forEach(b => b.addEventListener('click', () => { state.platform = b.dataset.platform; saveState(); applyPlatformUI(); renderWalkthrough(); toast(`Mode: ${state.platform.toUpperCase()}`); }));
+      document.getElementById('resume-btn').addEventListener('click', () => jumpToArea(state.lastAreaId));
+      document.getElementById('wt-search').addEventListener('input', renderWalkthrough);
+      document.querySelectorAll('.wt-filter-btn').forEach(b => b.addEventListener('click', () => {
+        wtFilter = b.dataset.wtFilter;
+        document.querySelectorAll('.wt-filter-btn').forEach(x => x.className = x.dataset.wtFilter === wtFilter ? 'wt-filter-btn rounded-xl border border-amber-500/50 bg-amber-500/20 px-3.5 py-2 font-semibold text-amber-200' : 'wt-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 font-medium text-slate-300 hover:text-white');
+        renderWalkthrough();
+      }));
+
+      ['wpn-search', 'wpn-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderWeapons));
+      ['gear-search', 'gear-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderGear));
+      document.getElementById('spell-search').addEventListener('input', renderSpells);
+      document.querySelectorAll('.spell-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentSpellFilter = btn.dataset.spellFilter;
+        document.querySelectorAll('.spell-filter-btn').forEach(x => {
+          x.className = x.dataset.spellFilter === currentSpellFilter
+            ? 'spell-filter-btn rounded-xl border border-amber-500/60 bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-200'
+            : 'spell-filter-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 hover:text-white';
+        });
+        renderSpells();
+      }));
+
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => { const s = document.getElementById('area-sidebar'); s.classList.remove('hidden'); s.classList.add('flex'); document.getElementById('sidebar-overlay').classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+
+      // Auth / Sync Modal
+      const authModal = document.getElementById('auth-modal');
+      document.getElementById('auth-open-btn').addEventListener('click', () => { updateAuthUI(); authModal.classList.remove('hidden'); authModal.classList.add('flex'); });
+      document.getElementById('auth-close-btn').addEventListener('click', () => { authModal.classList.add('hidden'); authModal.classList.remove('flex'); });
+      document.getElementById('auth-login-submit').addEventListener('click', () => {
+        const name = (document.getElementById('auth-name-input').value || '').trim();
+        if (!name) return;
+        const saved = localStorage.getItem(`${STORE_KEY}_user_${name}`);
+        if (saved) {
+          try { const p = JSON.parse(saved); state = { ...state, ...p, user: name, lastSync: new Date().toLocaleTimeString() }; } catch (e) {}
+        } else {
+          state.user = name;
+          state.lastSync = new Date().toLocaleTimeString();
+        }
+        saveState();
+        applyLanguage(state.lang);
+        toast(t('toastSynced'));
+      });
+      document.getElementById('auth-sync-now').addEventListener('click', () => {
+        state.lastSync = new Date().toLocaleTimeString();
+        saveState();
+        updateAuthUI();
+        toast(t('toastSynced'));
+      });
+      document.getElementById('auth-logout-btn').addEventListener('click', () => {
+        state.user = null;
+        state.lastSync = null;
+        saveState();
+        updateAuthUI();
+      });
+
+      // Floating Live Assistant Toggle
+      const aiPanel = document.getElementById('ai-panel');
+      document.getElementById('ai-fab').addEventListener('click', () => {
+        const isHidden = aiPanel.classList.contains('hidden');
+        aiPanel.classList.toggle('hidden', !isHidden);
+        aiPanel.classList.toggle('flex', isHidden);
+        if (isHidden) updateAssistantBadges();
+      });
+      document.getElementById('ai-close-btn').addEventListener('click', () => { aiPanel.classList.add('hidden'); aiPanel.classList.remove('flex'); });
+
+      const sendPrompt = async (text) => {
+        const cleaned = text.trim();
+        if (!cleaned) return;
+        const btn = document.getElementById('ai-send-btn');
+        btn.disabled = true;
+        btn.textContent = '...';
+        state.chatHistory.push({ role: 'user', text: cleaned });
+        saveState();
+        renderChatMessages();
+        const reply = await callGeminiWithRotation(cleaned);
+        state.chatHistory.push({ role: 'assistant', text: reply });
+        saveState();
+        renderChatMessages();
+        btn.disabled = false;
+        btn.textContent = t('aiSend');
+      };
+      window.__sendPrompt = sendPrompt;
+
+      document.getElementById('ai-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-input');
+        const val = inp.value;
+        inp.value = '';
+        sendPrompt(val);
+      });
+
+      document.getElementById('ai-clear-btn').addEventListener('click', () => {
+        state.chatHistory = [];
+        saveState();
+        renderChatMessages();
+        toast(t('toastChatClear'));
+      });
+
+      // Export / Import / Reset
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'ds2_sotfs_progress.json'; a.click();
+        URL.revokeObjectURL(url); toast(t('toastExport'));
+      });
+
+      document.getElementById('import-input').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const p = JSON.parse(ev.target.result);
+            state = { ...state, platform: p.platform === 'pc' ? 'pc' : 'ps3', lang: UI_I18N[p.lang] ? p.lang : state.lang, activeTab: p.activeTab || 'walkthrough', lastAreaId: p.lastAreaId || 'things-betwixt', checks: p.checks || {}, notes: p.notes || {}, chatHistory: Array.isArray(p.chatHistory) ? p.chatHistory : [] };
+            saveState(); applyLanguage(state.lang); switchTab(state.activeTab); toast(t('toastImport'));
+          } catch (err) { toast(t('toastInvalidJson')); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('reset-btn').addEventListener('click', () => { resetModal.classList.remove('hidden'); resetModal.classList.add('flex'); });
+      document.getElementById('cancel-reset').addEventListener('click', () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); });
+      document.getElementById('confirm-reset').addEventListener('click', () => {
+        state.checks = {}; state.notes = {}; state.chatHistory = []; state.lastAreaId = 'things-betwixt';
+        saveState(); applyPlatformUI(); renderWalkthrough(); renderChatMessages();
+        resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); toast(t('toastReset'));
+      });
+    });
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCA_y5aGzxSdCmQIlRk64w2c4evwpqP4Zw",
+      authDomain: "ds2-project-696e5.firebaseapp.com",
+      projectId: "ds2-project-696e5",
+      storageBucket: "ds2-project-696e5.firebasestorage.app",
+      messagingSenderId: "22987883039",
+      appId: "1:22987883039:web:a291a09baa84fe2ee58b2a",
+      measurementId: "G-DVTW9VMKCE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    let currentFirebaseUser = null;
+
+    function setFirebaseStatus(msg, isErr = false) {
+      const el = document.getElementById('firebase-auth-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `text-[11px] ${isErr ? 'text-rose-300' : 'text-emerald-300'}`;
+    }
+
+    async function syncStateToFirestore(user) {
+      if (!user || typeof state === 'undefined') return;
+      const ref = doc(db, 'ds2_sotfs_progress', user.uid);
+      const payload = {
+        platform: state.platform,
+        lang: state.lang,
+        activeTab: state.activeTab,
+        lastAreaId: state.lastAreaId,
+        checks: state.checks || {},
+        notes: state.notes || {},
+        chatHistory: (state.chatHistory || []).slice(-40),
+        updatedAt: new Date().toISOString()
+      };
+      await setDoc(ref, payload, { merge: true });
+      state.lastSync = new Date().toLocaleTimeString();
+      if (typeof saveState === 'function') saveState();
+      if (typeof updateAuthUI === 'function') updateAuthUI();
+    }
+
+    async function loadStateFromFirestore(user) {
+      if (!user || typeof state === 'undefined') return;
+      const ref = doc(db, 'ds2_sotfs_progress', user.uid);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        const d = snap.data();
+        state.platform = d.platform === 'pc' ? 'pc' : (state.platform || 'ps3');
+        state.lang = d.lang || state.lang;
+        state.activeTab = d.activeTab || state.activeTab;
+        state.lastAreaId = d.lastAreaId || state.lastAreaId;
+        state.checks = { ...(state.checks || {}), ...(d.checks || {}) };
+        state.notes = { ...(state.notes || {}), ...(d.notes || {}) };
+        if (Array.isArray(d.chatHistory) && d.chatHistory.length && (!state.chatHistory || !state.chatHistory.length)) {
+          state.chatHistory = d.chatHistory;
+        }
+      }
+      state.user = user.email || user.displayName || 'Google User';
+      state.lastSync = new Date().toLocaleTimeString();
+      if (typeof saveState === 'function') saveState();
+      if (typeof applyLanguage === 'function') applyLanguage(state.lang);
+      if (typeof switchTab === 'function') switchTab(state.activeTab);
+    }
+
+    document.getElementById('firebase-google-login-btn')?.addEventListener('click', async () => {
+      try {
+        setFirebaseStatus('Opening Google sign-in...');
+        const res = await signInWithPopup(auth, provider);
+        await loadStateFromFirestore(res.user);
+        await syncStateToFirestore(res.user);
+        setFirebaseStatus(`Signed in as ${res.user.email || res.user.displayName}`);
+      } catch (err) {
+        setFirebaseStatus(err?.message || 'Google sign-in failed.', true);
+      }
+    });
+
+    document.getElementById('auth-sync-now')?.addEventListener('click', async () => {
+      if (!currentFirebaseUser) return;
+      try {
+        await syncStateToFirestore(currentFirebaseUser);
+        setFirebaseStatus('Cloud sync complete.');
+      } catch (err) {
+        setFirebaseStatus(err?.message || 'Sync failed.', true);
+      }
+    });
+
+    document.getElementById('auth-logout-btn')?.addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+        setFirebaseStatus('Signed out.');
+      } catch (err) {}
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentFirebaseUser = user;
+      if (user) {
+        try {
+          await loadStateFromFirestore(user);
+          setFirebaseStatus(`Connected: ${user.email || user.displayName}`);
+        } catch (e) {}
+      }
+    });
+
+    // Auto-sync when checkboxes or notes change if signed in via Google
+    document.addEventListener('change', (e) => {
+      if (currentFirebaseUser && e.target?.matches('.sub-check')) {
+        syncStateToFirestore(currentFirebaseUser).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
